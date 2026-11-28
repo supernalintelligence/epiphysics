@@ -13,8 +13,8 @@ function lines(title: string): string[] {
   return result.length > 2 ? [result[0], `${result[1].slice(0, 28)}…`] : result;
 }
 
-export default function Neighborhood({ nodes, edges, selected }: {
-  nodes: MapNode[]; edges: MapEdge[]; selected: ClaimNode;
+export default function Neighborhood({ nodes, edges, selected, claimLabels }: {
+  nodes: MapNode[]; edges: MapEdge[]; selected: ClaimNode; claimLabels: Record<string, string>;
 }) {
   const marker = useId().replace(/:/g, '');
   const graph = neighborhood(nodes, edges, selected.id);
@@ -44,12 +44,12 @@ export default function Neighborhood({ nodes, edges, selected }: {
           </g>;
         })}
         <rect x="24" y={centerY - 43} width="271" height="86" rx="3" fill="#eef3ed" stroke="#30634e" />
-        <text x="42" y={centerY - 17} className={s.graphKind}>Selected claim</text>
+        <text x="42" y={centerY - 17} className={s.graphKind}>{claimLabels[selected.id]}</text>
         <text x="42" y={centerY + 6} className={s.graphTitle}>{lines(selected.title).map((line, i) => <tspan key={i} x="42" dy={i ? 18 : 0}>{line}</tspan>)}</text>
         {neighbors.map((node, index) => <g key={node.id}>
           <title>{node.title}</title>
           <rect x="500" y={32 + index * 100} width="276" height="76" rx="3" fill="#fff" stroke="#c8d1c9" />
-          <text x="516" y={52 + index * 100} className={s.graphKind}>{node.kind}</text>
+          <text x="516" y={52 + index * 100} className={s.graphKind}>{node.kind === 'claim' ? claimLabels[node.id] : node.kind}</text>
           <text x="516" y={73 + index * 100} className={s.graphTitle}>{lines(node.title).map((line, i) => <tspan key={i} x="516" dy={i ? 17 : 0}>{line}</tspan>)}</text>
         </g>)}
       </svg>
