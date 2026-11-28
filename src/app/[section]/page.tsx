@@ -180,7 +180,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
     <>
       <NavBars
         chapters={chapterNodes}
-        currentChapterTitle="Chapters"
+        currentChapterTitle={`All ${sectionInfo.name.replace(/\.md$/, "")} pages`}
         tocHtml={renderData.indexPost?.html || ''}
       />
 

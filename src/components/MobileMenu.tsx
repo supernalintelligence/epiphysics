@@ -7,6 +7,7 @@ import { ChevronDown, ChevronRight, X } from 'lucide-react';
 import { useMobileMenu } from '@/contexts/MobileMenuContext';
 import ThemeToggle from './ThemeToggle';
 import { BlogContext } from '@/app/providers';
+import { MORE_LINKS, SECTION_HINTS, START_LINK } from '@/config/navigation';
 
 interface MobileMenuProps {
   sections: Array<{
@@ -26,14 +27,14 @@ const FONT_STYLE_ID = 'ep-fontsize';
 const STATIC_SECTION_FALLBACKS: Record<string, Array<{ href: string; title: string }>> = {
   theory: [
     { href: '/theory/00_prelude', title: 'Prelude' },
-    { href: '/theory/01_generalized_mechanics', title: 'Part 1 — Generalized Mechanics' },
-    { href: '/theory/01_5_causors', title: 'Part 1.5 — Causors' },
-    { href: '/theory/01b_uncertainty_coordinates_relativity', title: 'Part 1b — Uncertainty' },
-    { href: '/theory/01c_thermodynamic_emergence_of_life', title: 'Part 1c — Emergence of Life' },
-    { href: '/theory/02_meta_entities', title: 'Part 2 — Meta-Entities' },
-    { href: '/theory/03_intelligence_consciousness_agency', title: 'Part 3 — Intelligence/Consciousness' },
-    { href: '/theory/04_time_and_soul', title: 'Part 4 — Time and Soul' },
-    { href: '/theory/05_ontology_and_open_questions', title: 'Part 5 — Open Questions' },
+    { href: '/theory/01_generalized_mechanics', title: 'Part 1: Generalized Mechanics' },
+    { href: '/theory/01_5_causors', title: 'Part 1.5: Causors' },
+    { href: '/theory/01b_uncertainty_coordinates_relativity', title: 'Part 1b: Uncertainty' },
+    { href: '/theory/01c_thermodynamic_emergence_of_life', title: 'Part 1c: Emergence of Life' },
+    { href: '/theory/02_meta_entities', title: 'Part 2: Meta-Entities' },
+    { href: '/theory/03_intelligence_consciousness_agency', title: 'Part 3: Intelligence/Consciousness' },
+    { href: '/theory/04_time_and_soul', title: 'Part 4: Time and Soul' },
+    { href: '/theory/05_ontology_and_open_questions', title: 'Part 5: Open Questions' },
     { href: '/theory/glossary', title: 'Glossary' },
   ],
 };
@@ -270,7 +271,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
           <h2 id="mobile-menu-title" className="text-lg font-semibold text-gray-900 dark:text-white">
-            Navigation
+            Menu
           </h2>
           <button
             onClick={closeMenu}
@@ -284,6 +285,19 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
         {/* Navigation Links */}
         <nav className="flex-1 overflow-y-auto py-4">
           <div className="px-4 space-y-2">
+            <Link
+              href={START_LINK.href}
+              onClick={closeMenu}
+              aria-current={pathname === START_LINK.href ? 'page' : undefined}
+              className={`block px-4 py-3 rounded-lg transition-colors duration-200 ${
+                pathname === START_LINK.href
+                  ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400'
+                  : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white'
+              }`}
+            >
+              <span className="block text-base font-medium">{START_LINK.title}</span>
+              <span className="block text-sm text-gray-500 dark:text-gray-400">{START_LINK.hint}</span>
+            </Link>
             {sections.map((section) => {
               const isActive = currentSection === section.id;
               const children = getSectionChildren(section.id);
@@ -303,8 +317,12 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
                         }
                       `}
                       onClick={closeMenu}
+                      aria-current={isActive ? 'page' : undefined}
                     >
-                      {section.title}
+                      <span className="block">{section.title}</span>
+                      {SECTION_HINTS[section.id] && (
+                        <span className="block text-sm font-normal text-gray-500 dark:text-gray-400">{SECTION_HINTS[section.id]}</span>
+                      )}
                     </Link>
 
                     {children.length > 0 && (
@@ -335,7 +353,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
                                 : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
                             }`}
                           >
-                            • {child.title}
+                            {child.title}
                           </Link>
                         );
                       })}
@@ -356,6 +374,21 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
                 {link.title} ↗
               </a>
             ))}
+            <div className="pt-4 mt-2 border-t border-gray-200 dark:border-gray-700">
+              <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">More</p>
+              {MORE_LINKS.map((link) => link.external ? (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" onClick={closeMenu}
+                  className="block px-4 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+                  {link.title} ↗
+                </a>
+              ) : (
+                <Link key={link.href} href={link.href} onClick={closeMenu}
+                  aria-current={pathname === link.href ? 'page' : undefined}
+                  className="block px-4 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800">
+                  {link.title}
+                </Link>
+              ))}
+            </div>
           </div>
         </nav>
 

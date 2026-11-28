@@ -1,0 +1,56 @@
+import React from 'react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import ResearchHome from './ResearchHome';
+import { researchStages } from './research-stages';
+
+jest.mock('./RepresentationLattice', () => ({ __esModule: true, default: ({ stage }: { stage: number }) => <div data-testid="lattice" data-stage={stage} /> }));
+
+describe('ResearchHome first screen', () => {
+  it('says what Epiphysics is in the first heading and lead', () => {
+    render(<ResearchHome />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Which description of a changing thing predicts it best?');
+    expect(screen.getByText(/Epiphysics is an open research project that tests which description helps predict what happens next/)).toBeInTheDocument();
+  });
+
+  it('labels the example as an illustration', () => {
+    render(<ResearchHome />);
+    expect(screen.getByText(/An illustration with made-up numbers/)).toBeInTheDocument();
+  });
+
+  it('steps through the example with Next, Back and the numbered steps, and moves the picture with it', () => {
+    render(<ResearchHome />);
+    const back = screen.getByRole('button', { name: 'Back' });
+    const next = screen.getByRole('button', { name: 'Next step' });
+    expect(back).toBeDisabled();
+    expect(screen.getByText(researchStages[0].example)).toBeInTheDocument();
+    expect(screen.getByTestId('lattice')).toHaveAttribute('data-stage', '0');
+
+    fireEvent.click(next);
+    expect(screen.getByText(researchStages[1].example)).toBeInTheDocument();
+    expect(screen.getByTestId('lattice')).toHaveAttribute('data-stage', '1');
+    expect(screen.getByText('Step 2 of 5')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /5\s*Revise/ }));
+    expect(screen.getByText(researchStages[4].example)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next step' })).toBeDisabled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByText(researchStages[3].example)).toBeInTheDocument();
+  });
+
+  it('keeps the pause control for the moving picture', () => {
+    render(<ResearchHome />);
+    const pause = screen.getByRole('button', { name: 'Pause motion' });
+    fireEvent.click(pause);
+    expect(screen.getByRole('button', { name: 'Resume motion' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('keeps every link the page had', () => {
+    const { container } = render(<ResearchHome />);
+    const hrefs = Array.from(container.querySelectorAll('a[href]')).map(a => a.getAttribute('href'));
+    ['#latest-evidence', '/overview', '/research-map', '/observatory', '/experiments/prospective-observatory',
+      '/research/recursive-research-program', '/research/recursive-research-program#temporal-evidence',
+      'https://github.com/supernalintelligence/epiphysics/issues', '/theory/series_map',
+      '/experiments/results/2026-11-26-first-evidence-reader'].forEach(h => expect(hrefs).toContain(h));
+  });
+});

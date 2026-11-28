@@ -2,7 +2,9 @@
 
 import React, { forwardRef, useState } from 'react';
 import { useToast } from '../hooks/useToast';
+import Link from 'next/link';
 import { SiteConfig } from '@/lib/server/config';
+import { MORE_LINKS, START_LINK } from '@/config/navigation';
 
 interface FooterProps {
   config: SiteConfig;
@@ -30,6 +32,19 @@ const Footer = forwardRef<HTMLElement, FooterProps>(({ config }, ref) => {
     <footer ref={ref} className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
       <div className="w-full px-4 py-12">
         <div className="flex flex-col items-center space-y-6">
+          <nav aria-label="More pages" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+            {[START_LINK, ...MORE_LINKS].map((link) => link.external ? (
+              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+                className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
+                {link.title}
+              </a>
+            ) : (
+              <Link key={link.href} href={link.href}
+                className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors">
+                {link.title}
+              </Link>
+            ))}
+          </nav>
           <div className="flex items-center justify-center space-x-6 pt-4">
             {/* Twitter/X */}
             <a

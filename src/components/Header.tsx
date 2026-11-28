@@ -12,6 +12,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { Search, QrCode, Menu, X, ChevronDown } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { useMobileMenu } from '@/contexts/MobileMenuContext';
+import { SECTION_HINTS, START_LINK } from '@/config/navigation';
 
 interface HeaderProps {
   sections: Array<{
@@ -286,23 +287,25 @@ const Header: React.FC<HeaderProps> = ({ sections, externalLinks = [], onMenuTog
             </div>
 
             {/* Desktop menu */}
-            <nav className="hidden md:flex items-center space-x-6">
-              {sections.filter((s) => !s.id.endsWith('.md')).map((section) => {
-                const isActive = section.id === currentSection;
-                return (
+            <nav aria-label="Main" className="hidden md:flex items-center self-stretch gap-6">
+              {[{ href: START_LINK.href, title: START_LINK.title, hint: START_LINK.hint, active: pathname === START_LINK.href },
+                ...sections.filter((s) => !s.id.endsWith('.md')).map((section) => ({
+                  href: `/${section.id}`, title: section.title, hint: SECTION_HINTS[section.id], active: section.id === currentSection,
+                }))].map((item) => (
                   <Link
-                    key={section.id}
-                    href={`/${section.id}`}
-                    className={`text-base font-medium transition-colors ${
-                      isActive 
-                        ? 'text-blue-600 dark:text-blue-400' 
-                        : 'text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
+                    key={item.href}
+                    href={item.href}
+                    title={item.hint}
+                    aria-current={item.active ? 'page' : undefined}
+                    className={`flex items-center h-full border-b-2 text-base font-medium transition-colors ${
+                      item.active
+                        ? 'border-blue-600 text-gray-900 dark:border-blue-400 dark:text-white'
+                        : 'border-transparent text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
                     }`}
                   >
-                    {section.title}
+                    {item.title}
                   </Link>
-                );
-              })}
+                ))}
               {externalLinks.map((link) => (
                 <a
                   key={link.href}
