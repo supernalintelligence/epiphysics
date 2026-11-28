@@ -12,8 +12,8 @@
 .glance strong { font-weight: 600; }
 .kiosk { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
 .site .kioskHeading { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
-.kioskSteps { display: flex; gap: 4px; padding: 12px 16px 0; overflow-x: auto; }
-.kioskStep { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; font-size: .875rem; }
+.kioskSteps { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 0; }
+.kioskStep { flex: 0 1 auto; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; font-size: .875rem; }
 .kioskStep span { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--rule); color: var(--ink); font-size: .75rem; font-weight: 600; }
 .kioskStep[aria-pressed=true] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
 .kioskStep[aria-pressed=true] span { background: var(--accent); color: var(--bg); }
@@ -122,7 +122,7 @@
   .container { width: calc(100% - 40px); }
   .hero { grid-template-columns: 1fr; padding: 28px 0 40px; gap: 28px; }
   .canvas { height: 200px; }
-  .kioskStep { flex: 0 0 auto; }
+  .kioskStep { flex: 0 1 auto; }
   .section { padding: 42px 0; }
   .resultRow { grid-template-columns: 130px 1fr; gap: 14px 24px; }
   .resultDetail { grid-column: 2; }
