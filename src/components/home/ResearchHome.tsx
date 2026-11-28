@@ -35,7 +35,7 @@ export default function ResearchHome() {
             <h2 id="kiosk-heading" className={s.kioskHeading}>Step through an example</h2>
             <button className={s.pause} onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Resume motion' : 'Pause motion'}</button>
           </div>
-          <div className={s.kioskSteps} aria-label="Research stages">
+          <div className={s.kioskSteps} role="group" aria-label="Research stages">
             {researchStages.map((item, i) => <button key={item.id} className={s.kioskStep} aria-pressed={stage === i} onClick={() => setStage(i)}><span>{i + 1}</span>{item.label}</button>)}
           </div>
           <div className={s.canvas}><RepresentationLattice stage={stage} paused={paused} /></div>

@@ -4,7 +4,7 @@
 .site :is(a,button):focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 :global(.dark) .site { --ink: #e4ebe7; --muted: #a5b0aa; --accent: #8fd1b0; --rule: #2b3532; --surface: #121a18; --bg: #0b1110; --lattice: 120,200,170; --lattice-dot: #6cc3a5; --lattice-mark: #e58a72; }
 .container { width: min(1100px, calc(100% - 80px)); margin: 0 auto; }
-.hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: start; gap: 56px; padding: 48px 0 56px; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 56px; padding: 48px 0 56px; }
 .heroCopy { padding-top: 8px; }
 .glance { list-style: none; counter-reset: glance; display: grid; gap: 8px; padding: 0; margin: 0 0 20px; }
 .glance li { counter-increment: glance; display: flex; align-items: baseline; gap: 12px; }
@@ -12,8 +12,8 @@
 .glance strong { font-weight: 600; }
 .kiosk { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
 .site .kioskHeading { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
-.kioskSteps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 12px 16px 0; }
-.kioskStep { min-width: 0; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px 4px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; font-size: .8125rem; }
+.kioskSteps { display: flex; gap: 4px; padding: 12px 16px 0; }
+.kioskStep { flex: 1 1 auto; min-width: 0; white-space: nowrap; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; font-size: .8125rem; }
 .kioskStep span { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--rule); color: var(--ink); font-size: .75rem; font-weight: 600; }
 .kioskStep[aria-pressed=true] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
 .kioskStep[aria-pressed=true] span { background: var(--accent); color: var(--bg); }
@@ -34,7 +34,9 @@
 .primary { font-weight: 600; }
 .secondary { color: var(--muted); border-bottom-color: var(--rule); }
 .primary:hover, .secondary:hover { color: var(--accent); border-bottom-color: var(--accent); }
-.secondary:disabled { opacity: .35; cursor: default; border-bottom-color: transparent; }
+.primary:disabled, .secondary:disabled { opacity: .35; cursor: default; border-bottom-color: transparent; }
+.primary:disabled:hover { color: var(--ink); border-bottom-color: transparent; }
+.secondary:disabled:hover { color: var(--muted); border-bottom-color: transparent; }
 .visual { position: relative; background: var(--surface); overflow: hidden; }
 .canvas { height: 240px; }
 .visualTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px 0; color: var(--muted); font-size: .8125rem; }
@@ -68,9 +70,6 @@
 .step { border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; text-align: left; padding: 12px 0; cursor: pointer; color: var(--muted); font-size: .9375rem; }
 .step span { display: none; }
 .step[aria-pressed=true] { border-bottom-color: var(--accent); color: var(--ink); }
-.stageDetail { min-height: 130px; max-width: 760px; }
-.stageDetail h3 { font-size: 1.125rem; font-weight: 600; margin: 0 0 10px; }
-.stageDetail p { color: var(--muted); margin: 0; }
 .dark { padding: 55px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--surface); }
 .dark p { color: var(--muted); max-width: 660px; margin-bottom: 16px; }
 .dark a { color: var(--accent); }
@@ -119,7 +118,7 @@
 .details { margin: 24px 0; }
 .details summary { cursor: pointer; color: var(--accent); padding: 8px 0; }
 /* Narrow example box: three buttons then two, so none sits alone. */
-@media(max-width: 1180px) { .kioskSteps { grid-template-columns: repeat(6, minmax(0, 1fr)); } .kioskStep { grid-column: span 2; } .kioskStep:nth-child(4) { grid-column: 2 / span 2; } }
+@media(max-width: 1180px) { .kioskSteps { display: grid; gap: 6px; grid-template-columns: repeat(6, minmax(0, 1fr)); } .kioskStep { grid-column: span 2; } .kioskStep:nth-child(4) { grid-column: 2 / span 2; } }
 @media(max-width: 800px) {
   .container { width: calc(100% - 40px); }
   .hero { grid-template-columns: 1fr; padding: 28px 0 40px; gap: 28px; }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import ResearchHome from './ResearchHome';
 import { researchStages } from './research-stages';
 
@@ -30,7 +30,7 @@ describe('ResearchHome first screen', () => {
     expect(screen.getByTestId('lattice')).toHaveAttribute('data-stage', '1');
     expect(screen.getByText('Step 2 of 5')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /5\s*Revise/ }));
+    fireEvent.click(within(screen.getByRole('group', { name: 'Research stages' })).getByRole('button', { name: /5\s*Revise/ }));
     expect(screen.getByText(researchStages[4].example)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Next step' })).toBeDisabled();
 

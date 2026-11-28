@@ -36,6 +36,16 @@ export default function RepresentationLattice({ stage, paused = false }: { stage
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = true, frame = 0, last = 0, rotation = .2, width = 400, height = 400;
     const positions = shapes[stageRef.current].map(p => [...p] as Point);
+    // Theme colours come from CSS variables; read them once and on theme change, not every frame.
+    const readColours = () => {
+      const css = getComputedStyle(el);
+      return {
+        line: css.getPropertyValue('--lattice').trim() || '19,110,102',
+        dot: css.getPropertyValue('--lattice-dot').trim() || '#136e66',
+        mark: css.getPropertyValue('--lattice-mark').trim() || '#cc654d',
+      };
+    };
+    let colours = readColours();
     const schedule = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw); };
     const draw = (time: number) => {
       frame = 0;
@@ -55,10 +65,7 @@ export default function RepresentationLattice({ stage, paused = false }: { stage
         const rz = z * Math.cos(rotation) - x * Math.sin(rotation);
         return [width / 2 + rx * scale, height / 2 - y * scale, rz] as Point;
       });
-      const css = getComputedStyle(el);
-      const line = css.getPropertyValue('--lattice').trim() || '19,110,102';
-      const dot = css.getPropertyValue('--lattice-dot').trim() || '#136e66';
-      const mark = css.getPropertyValue('--lattice-mark').trim() || '#cc654d';
+      const { line, dot, mark } = colours;
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < COUNT; i++) for (let j = i + 1; j < COUNT; j++) {
         const distance = Math.hypot(...positions[i].map((v, k) => v - positions[j][k]));
@@ -81,7 +88,7 @@ export default function RepresentationLattice({ stage, paused = false }: { stage
     });
     const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); });
     // Redraw when the site theme class changes, so a paused canvas recolours.
-    const theme = new MutationObserver(schedule);
+    const theme = new MutationObserver(() => { colours = readColours(); schedule(); });
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     resize.observe(el); visibility.observe(el);
     document.addEventListener('visibilitychange', schedule);

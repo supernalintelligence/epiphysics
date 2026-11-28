@@ -225,7 +225,7 @@ const Header: React.FC<HeaderProps> = ({ sections, externalLinks = [], onMenuTog
         <div className={`w-full px-4 sm:px-6 lg:px-8 py-0 ${mobileReaderActive ? 'hidden md:block' : 'block'}`}>
           <div className="flex justify-between items-center h-16">
             {/* Logo + Mobile section selector */}
-            <div className="flex items-center h-full gap-2">
+            <div className="flex items-center h-full gap-2 shrink-0">
               <Link href="/" className="site-title flex items-center h-full">
                 {/* Mobile: Show logo only */}
                 <div className="md:hidden flex items-center">
@@ -239,7 +239,7 @@ const Header: React.FC<HeaderProps> = ({ sections, externalLinks = [], onMenuTog
                   />
                 </div>
                 {/* Desktop: Show full text */}
-                <span className="hidden md:block text-lg md:text-xl font-bold truncate">
+                <span className="hidden md:block text-lg lg:text-xl font-bold whitespace-nowrap">
                   Epiphysics
                 </span>
               </Link>
@@ -287,7 +287,7 @@ const Header: React.FC<HeaderProps> = ({ sections, externalLinks = [], onMenuTog
             </div>
 
             {/* Desktop menu */}
-            <nav aria-label="Main" className="hidden md:flex items-center self-stretch gap-6">
+            <nav aria-label="Main" className="hidden md:flex items-center self-stretch gap-4 lg:gap-6">
               {[{ href: START_LINK.href, title: START_LINK.title, hint: START_LINK.hint, active: pathname === START_LINK.href },
                 ...sections.filter((s) => !s.id.endsWith('.md')).map((section) => ({
                   href: `/${section.id}`, title: section.title, hint: SECTION_HINTS[section.id], active: section.id === currentSection,
@@ -297,7 +297,7 @@ const Header: React.FC<HeaderProps> = ({ sections, externalLinks = [], onMenuTog
                     href={item.href}
                     title={item.hint}
                     aria-current={item.active ? 'page' : undefined}
-                    className={`flex items-center h-full border-b-2 text-base font-medium transition-colors ${
+                    className={`flex items-center h-full border-b-2 whitespace-nowrap text-sm lg:text-base font-medium transition-colors ${
                       item.active
                         ? 'border-blue-600 text-gray-900 dark:border-blue-400 dark:text-white'
                         : 'border-transparent text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
@@ -320,7 +320,7 @@ const Header: React.FC<HeaderProps> = ({ sections, externalLinks = [], onMenuTog
             </nav>
             
             {/* Desktop controls */}
-            <div className="flex items-center space-x-2 md:space-x-4">
+            <div className="flex items-center shrink-0 space-x-2 lg:space-x-4">
               {/* QR code button - always visible */}
               <button
                 type="button"
@@ -332,7 +332,7 @@ const Header: React.FC<HeaderProps> = ({ sections, externalLinks = [], onMenuTog
               </button>
               
               {/* Desktop-only controls */}
-              <div className="hidden md:flex items-center space-x-4">
+              <div className="hidden md:flex items-center space-x-2 lg:space-x-4">
                 <SearchBar posts={posts || []} />
                 <ThemeToggle />
               </div>
