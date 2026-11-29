@@ -12,6 +12,42 @@ const recordDate = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(`${progress.recordDate}T00:00:00Z`));
 
+// Everyday examples. Each one restates a published page in plain words; none claims a result the page lacks.
+export const everydayUses = [
+  {
+    id: 'habits',
+    status: 'Idea, not yet tested',
+    title: 'Why an old habit is hard to change',
+    body: 'In physics, a heavy object is hard to push. Epimechanics treats a belief or a habit the same way. The more it’s tied to your memories, your friends and your daily routine, the harder it is to move. The same idea applies to an institution that resists reform.',
+    href: '/theory/01_generalized_mechanics',
+    linkLabel: 'Read about resistance to change',
+  },
+  {
+    id: 'team-effort',
+    status: 'Idea, not yet tested',
+    title: 'Where a team’s effort goes',
+    body: 'Knowledge that nobody shares, two teams doing the same job, and long chains of meetings and approvals all use up effort. The project proposes that each kind of waste behaves like a different kind of lost heat. It also proposes that a team needs some coordination. With too little, work gets chaotic. With too much, it slows down.',
+    href: '/applications/efficiency_limits',
+    linkLabel: 'Read about limits on team efficiency',
+  },
+  {
+    id: 'choosing',
+    status: 'Idea, not yet tested',
+    title: 'Choosing before you know everything',
+    body: 'A person, a company or an AI agent often has to act before it can see the whole picture. The project describes a choice as acting on a best guess about what is going on, then changing that guess as news arrives.',
+    href: '/applications/decision_and_trajectory',
+    linkLabel: 'Read about decisions with partial information',
+  },
+  {
+    id: 'payment',
+    status: 'Test run once, on made-up cases',
+    title: 'Should an automated helper pay for finished work?',
+    body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two short summaries of the same records, using pretend credits and no real money. In a first run of twelve made-up cases, neither summary did better.',
+    href: '/experiments/control-exchange-decision-pilot',
+    linkLabel: 'Read how the test works',
+  },
+];
+
 export default function ResearchHome() {
   const [stage, setStage] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -50,6 +86,19 @@ export default function ResearchHome() {
           </div>
           <p className={s.caption}>An illustration with made-up numbers. The dots stand for the same facts, grouped differently at each step; they aren’t measured data.</p>
         </div>
+      </section>
+      <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
+        <h2 id="uses-heading">Where these ideas apply</h2>
+        <p className={s.intro}>Epimechanics borrows words from physics, such as mass, force and lost heat, and asks whether they help describe everyday things. Here are four places the project applies them. Each one is an idea to test or a test in progress.</p>
+        <div className={s.useGrid}>
+          {everydayUses.map(use => <article className={s.useCard} key={use.id}>
+            <span className={s.workStatus}>{use.status}</span>
+            <h3>{use.title}</h3>
+            <p>{use.body}</p>
+            <Link href={use.href}>{use.linkLabel}</Link>
+          </article>)}
+        </div>
+        <Link className={s.secondary} href="/applications">See every application</Link>
       </section>
       <section className={s.evidence} id="latest-evidence" aria-labelledby="evidence-heading">
         <div className={s.evidenceTop}><p>Latest published evidence</p><time dateTime={progress.recordDate}>{recordDate}</time></div>

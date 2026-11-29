@@ -1,6 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import ResearchHome from './ResearchHome';
+import ResearchHome, { everydayUses } from './ResearchHome';
 import { researchStages } from './research-stages';
 
 jest.mock('./RepresentationLattice', () => ({ __esModule: true, default: ({ stage }: { stage: number }) => <div data-testid="lattice" data-stage={stage} /> }));
@@ -52,5 +52,23 @@ describe('ResearchHome first screen', () => {
       '/research/recursive-research-program', '/research/recursive-research-program#temporal-evidence',
       'https://github.com/supernalintelligence/epiphysics/issues', '/theory/series_map',
       '/experiments/results/2026-11-26-first-evidence-reader'].forEach(h => expect(hrefs).toContain(h));
+  });
+  it('shows everyday examples above the evidence, each linked to its page', () => {
+    const { container } = render(<ResearchHome />);
+    const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
+    const evidence = container.querySelector('#latest-evidence')!;
+    expect(uses.compareDocumentPosition(evidence) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(uses).getAllByRole('article')).toHaveLength(everydayUses.length);
+    everydayUses.forEach(use => {
+      expect(within(uses).getByRole('heading', { name: use.title })).toBeInTheDocument();
+      expect(within(uses).getByRole('link', { name: use.linkLabel })).toHaveAttribute('href', use.href);
+    });
+    expect(within(uses).getByRole('link', { name: 'See every application' })).toHaveAttribute('href', '/applications');
+  });
+
+  it('marks the made-up cases and keeps the examples to ideas and tests', () => {
+    render(<ResearchHome />);
+    expect(screen.getByText(/twelve made-up cases, neither summary did better/)).toBeInTheDocument();
+    everydayUses.forEach(use => expect(use.status).toMatch(/not yet tested|made-up cases/));
   });
 });
