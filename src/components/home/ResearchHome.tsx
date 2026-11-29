@@ -17,6 +17,7 @@ export const everydayUses = [
   {
     id: 'habits',
     status: 'Idea, not yet tested',
+    saying: 'Old habits die hard.',
     title: 'Why an old habit is hard to change',
     body: 'In physics, a heavy object is hard to push. Epimechanics treats a belief or a habit the same way. The more it’s tied to your memories, your friends and your daily routine, the harder it is to move. The same idea applies to an institution that resists reform.',
     href: '/theory/01_generalized_mechanics',
@@ -25,6 +26,7 @@ export const everydayUses = [
   {
     id: 'team-effort',
     status: 'Idea, not yet tested',
+    saying: 'The left hand doesn’t know what the right hand is doing.',
     title: 'Where a team’s effort goes',
     body: 'Knowledge that nobody shares, two teams doing the same job, and long chains of meetings and approvals all use up effort. The project compares these losses to heat that escapes, to disorder piling up, and to friction. It also proposes that a team needs some coordination. With too little, work gets chaotic. With too much, it slows down.',
     href: '/applications/efficiency_limits',
@@ -33,6 +35,7 @@ export const everydayUses = [
   {
     id: 'choosing',
     status: 'Idea, not yet tested',
+    saying: 'Hindsight is 20/20.',
     title: 'Choosing before you know everything',
     body: 'A person, a company or an AI agent often has to act before it can see the whole picture. The project describes a choice as acting on a best guess about what is going on, then changing that guess as news arrives.',
     href: '/applications/decision_and_trajectory',
@@ -41,6 +44,7 @@ export const everydayUses = [
   {
     id: 'payment',
     status: 'Tested twice, on made-up cases',
+    saying: 'Look before you leap.',
     title: 'Should an automated helper pay for finished work?',
     body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two short summaries of the same records, using pretend credits and no real money. It ran twice, first on twelve made-up cases and then on 24 new ones. Both runs ended level: neither summary did better.',
     href: '/experiments/control-exchange-decision-pilot',
@@ -94,11 +98,12 @@ export default function ResearchHome() {
       </section>
       <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Where these ideas apply</h2>
-        <p className={s.intro}>Epimechanics borrows words from physics, such as mass, force and lost heat, and asks whether they help describe everyday things. Here are four examples. Each one is an idea to test or a test in progress.</p>
+        <p className={s.intro}>Epimechanics does more than borrow words from physics. It uses models guided by physics: the same math, applied to things that aren’t physical objects, such as a habit or a team. Then it asks whether those models help describe everyday things. Whether the match goes deep or is only a comparison is still an open question. Here are four examples. Each one is an idea to test or a test in progress.</p>
         <div className={s.useGrid}>
           {everydayUses.map(use => <article className={s.useCard} key={use.id}>
             <span className={s.workStatus}>{use.status}</span>
             <h3>{use.title}</h3>
+            <figure className={s.saying}><figcaption>As people say</figcaption><blockquote>“{use.saying}”</blockquote></figure>
             <p>{use.body}</p>
             <div className={s.useLinks}><Link href={use.href}>{use.linkLabel}</Link>{use.results?.map(r => <Link key={r.href} href={r.href}>{r.label}</Link>)}</div>
           </article>)}

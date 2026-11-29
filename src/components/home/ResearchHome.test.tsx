@@ -76,6 +76,28 @@ describe('ResearchHome first screen', () => {
     expect(within(uses).getByRole('link', { name: 'Second run: 24 new cases' })).toHaveAttribute('href', '/experiments/results/2026-11-26-fresh-decision-comparison');
   });
 
+  it('shows one common saying inside each everyday example card', () => {
+    render(<ResearchHome />);
+    const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
+    const cards = within(uses).getAllByRole('article');
+    expect(cards).toHaveLength(4);
+    cards.forEach((card, i) => {
+      const saying = everydayUses[i].saying;
+      expect(saying).toMatch(/\S/);
+      expect(within(card).getByText('As people say')).toBeVisible();
+      expect(card.querySelector('blockquote')?.textContent).toBe(`\u201c${saying}\u201d`);
+    });
+    expect(everydayUses.map(u => u.saying)).toEqual(['Old habits die hard.', 'The left hand doesn\u2019t know what the right hand is doing.', 'Hindsight is 20/20.', 'Look before you leap.']);
+  });
+
+  it('says the ideas use models guided by physics, without saying they only borrow words', () => {
+    render(<ResearchHome />);
+    const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
+    expect(uses.textContent).not.toMatch(/borrows words/);
+    expect(within(uses).getByText(/does more than borrow words from physics\. It uses models guided by physics/)).toBeInTheDocument();
+    expect(within(uses).getByText(/still an open question/)).toBeInTheDocument();
+  });
+
   it('points to the everyday examples from the top of the page', () => {
     render(<ResearchHome />);
     expect(screen.getByRole('link', { name: 'See four everyday examples' })).toHaveAttribute('href', '#everyday-uses');
