@@ -71,33 +71,35 @@ describe('ResearchHome first screen', () => {
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     const statuses = within(uses).getAllByRole('article').map(card => card.querySelector('span')?.textContent);
     expect(statuses).toEqual(['Idea, not yet tested', 'Idea, not yet tested', 'Idea, not yet tested', 'Tested twice, on made-up cases']);
-    expect(within(uses).getByText(/twelve made-up cases and then on 24 new ones\. Both runs ended level: neither summary did better/)).toBeInTheDocument();
+    expect(within(uses).getByText(/twelve made-up cases and then on 24 new ones\. Both runs ended level: neither method did better/)).toBeInTheDocument();
     expect(within(uses).getByRole('link', { name: 'First run: twelve cases' })).toHaveAttribute('href', '/experiments/results/2026-11-26-decision-pilot');
     expect(within(uses).getByRole('link', { name: 'Second run: 24 new cases' })).toHaveAttribute('href', '/experiments/results/2026-11-26-fresh-decision-comparison');
   });
 
-  it('shows one common saying inside each everyday example card', () => {
+  it('shows no saying or proverb markup in the everyday examples', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
-    const expected: Record<string, string> = {
-      'Why an old habit is hard to change': 'Old habits die hard.',
-      'Where a team\u2019s effort goes': 'The left hand doesn\u2019t know what the right hand is doing.',
-      'Choosing before you know everything': 'Hindsight is 20/20.',
-      'Should an automated helper pay for finished work?': 'Better safe than sorry.',
-    };
-    expect(within(uses).getAllByRole('article')).toHaveLength(4);
-    Object.entries(expected).forEach(([title, saying]) => {
-      const card = within(uses).getByRole('heading', { name: title }).closest('article')!;
-      expect(card.querySelector('blockquote')?.textContent).toBe(`\u201c${saying}\u201d`);
-      expect(within(card).getByText('As people say')).toHaveAttribute('aria-hidden', 'true');
-    });
+    expect(uses.querySelector('figure, figcaption, blockquote')).toBeNull();
+    expect(uses.textContent).not.toMatch(/As people say|Old habits die hard|Hindsight|Better safe than sorry|left hand/);
+    everydayUses.forEach(use => expect(use).not.toHaveProperty('saying'));
+  });
+
+  it('bases the first example on the belief and institution examples of the theory page', () => {
+    render(<ResearchHome />);
+    const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
+    const card = within(uses).getByRole('heading', { name: 'Why a deeply held belief is hard to change' }).closest('article')!;
+    expect(card.textContent).toMatch(/Epimechanics gives a deeply held belief a high mass, because it\u2019s tied to many other things: a person\u2019s identity, memories, feelings, habits and social commitments\./);
+    expect(card.textContent).toMatch(/An institution\u2019s inertia works the same way\. A new startup has low mass and can change course quickly\. As it grows, it gets harder to redirect\./);
+    expect(card.querySelector('span')?.textContent).toBe('Idea, not yet tested');
+    expect(within(card).getByRole('link', { name: 'Read about mass and resistance to change' })).toHaveAttribute('href', '/theory/01_generalized_mechanics');
+    expect(uses.textContent).not.toMatch(/old habit/);
   });
 
   it('says the ideas use models guided by physics, with the open question stated', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     expect(uses.textContent).not.toMatch(/borrow/);
-    expect(within(uses).getByText(/^Epimechanics uses models guided by physics: the same math, applied to things that aren\u2019t physical objects/)).toBeInTheDocument();
+    expect(within(uses).getByText(/^Epimechanics uses models guided by physics: the same math, applied to things that aren\u2019t physical objects, such as a belief, an institution or a team\./)).toBeInTheDocument();
     expect(within(uses).getByText(/Whether the match reflects a deeper identity or is only a formal analogy is still an open question\. Here are four examples\./)).toBeInTheDocument();
   });
 

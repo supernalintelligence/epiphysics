@@ -15,38 +15,34 @@ const recordDate = new Intl.DateTimeFormat('en-GB', {
 // Everyday examples. Each one restates a published page in plain words; none claims a result the page lacks.
 export const everydayUses = [
   {
-    id: 'habits',
+    id: 'belief-mass',
     status: 'Idea, not yet tested',
-    saying: 'Old habits die hard.',
-    title: 'Why an old habit is hard to change',
-    body: 'In physics, a heavy object is hard to push. Epimechanics treats a belief or a habit the same way. The more it’s tied to your memories, your friends and your daily routine, the harder it is to move. The same idea applies to an institution that resists reform.',
+    title: 'Why a deeply held belief is hard to change',
+    body: 'In physics, a body with more mass is harder to push off course. Epimechanics gives a deeply held belief a high mass, because it’s tied to many other things: a person’s identity, memories, feelings, habits and social commitments. To change the belief, all of those links have to change at once. An institution’s inertia works the same way. A new startup has low mass and can change course quickly. As it grows, it gets harder to redirect.',
     href: '/theory/01_generalized_mechanics',
-    linkLabel: 'Read about resistance to change',
+    linkLabel: 'Read about mass and resistance to change',
   },
   {
     id: 'team-effort',
     status: 'Idea, not yet tested',
-    saying: 'The left hand doesn’t know what the right hand is doing.',
     title: 'Where a team’s effort goes',
-    body: 'Knowledge that nobody shares, two teams doing the same job, and long chains of meetings and approvals all use up effort. The project compares these losses to heat that escapes, to disorder piling up, and to friction. It also proposes that a team needs some coordination. With too little, work gets chaotic. With too much, it slows down.',
+    body: 'Knowledge that nobody shares, two teams doing the same job, and meetings, approvals and status updates all use up effort. The project compares these losses to heat that escapes, to disorder piling up, and to friction. It also proposes that a team needs some coordination. With too little, work gets chaotic. With too much, it slows down.',
     href: '/applications/efficiency_limits',
     linkLabel: 'Read about limits on team efficiency',
   },
   {
     id: 'choosing',
     status: 'Idea, not yet tested',
-    saying: 'Hindsight is 20/20.',
     title: 'Choosing before you know everything',
-    body: 'A person, a company or an AI agent often has to act before it can see the whole picture. The project describes a choice as acting on a best guess about what is going on, then changing that guess as news arrives.',
+    body: 'A person, an institution or an AI system often has to act before it can see the whole picture. The project describes a choice as acting on a belief: a set of odds about what’s going on. The belief is then updated as new observations arrive.',
     href: '/applications/decision_and_trajectory',
     linkLabel: 'Read about decisions with partial information',
   },
   {
     id: 'payment',
     status: 'Tested twice, on made-up cases',
-    saying: 'Better safe than sorry.',
     title: 'Should an automated helper pay for finished work?',
-    body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two short summaries of the same records, using pretend credits and no real money. It ran twice, first on twelve made-up cases and then on 24 new ones. Both runs ended level: neither summary did better.',
+    body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two compact ways of keeping the same records, using pretend credits and no real money. It ran twice, first on twelve made-up cases and then on 24 new ones. Both runs ended level: neither method did better.',
     href: '/experiments/control-exchange-decision-pilot',
     linkLabel: 'Read how the test works',
     results: [
@@ -98,12 +94,11 @@ export default function ResearchHome() {
       </section>
       <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Where these ideas apply</h2>
-        <p className={s.intro}>Epimechanics uses models guided by physics: the same math, applied to things that aren’t physical objects, such as a habit or a team. Then it asks whether those models help describe everyday things. Whether the match reflects a deeper identity or is only a formal analogy is still an open question. Here are four examples. Each one is an idea to test or a test in progress.</p>
+        <p className={s.intro}>Epimechanics uses models guided by physics: the same math, applied to things that aren’t physical objects, such as a belief, an institution or a team. Then it asks whether those models help describe everyday things. Whether the match reflects a deeper identity or is only a formal analogy is still an open question. Here are four examples. Each one is an idea to test or a test in progress.</p>
         <div className={s.useGrid}>
           {everydayUses.map(use => <article className={s.useCard} key={use.id}>
             <span className={s.workStatus}>{use.status}</span>
             <h3>{use.title}</h3>
-            <figure className={s.saying}><figcaption aria-hidden="true">As people say</figcaption><blockquote>“{use.saying}”</blockquote></figure>
             <p>{use.body}</p>
             <div className={s.useLinks}><Link href={use.href}>{use.linkLabel}</Link>{use.results?.map(r => <Link key={r.href} href={r.href}>{r.label}</Link>)}</div>
           </article>)}
