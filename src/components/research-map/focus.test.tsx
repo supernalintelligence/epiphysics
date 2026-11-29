@@ -54,4 +54,11 @@ describe('public research map focus', () => {
     expect(button.isConnected).toBe(false);
     expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'First claim', level: 2 }));
   });
+
+  it('shows the basis of a linked claim and the reading note in the header', () => {
+    render(<ResearchMap data={data} />);
+    expect(screen.getByText(/Read the statement and its basis together; connections show recorded relationships, not a score of truth or authority\./)).toBeTruthy();
+    const detail = document.getElementById('selected-claim')!;
+    expect(within(detail).getByText(/· Contested · Reported basis$/)).toBeTruthy();
+  });
 });

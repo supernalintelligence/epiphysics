@@ -36,6 +36,16 @@ export default function RepresentationLattice({ stage, paused = false }: { stage
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = true, frame = 0, last = 0, rotation = .2, width = 400, height = 400;
     const positions = shapes[stageRef.current].map(p => [...p] as Point);
+    // Theme colours come from CSS variables; read them once and on theme change, not every frame.
+    const readColours = () => {
+      const css = getComputedStyle(el);
+      return {
+        line: css.getPropertyValue('--lattice').trim() || '19,110,102',
+        dot: css.getPropertyValue('--lattice-dot').trim() || '#136e66',
+        mark: css.getPropertyValue('--lattice-mark').trim() || '#cc654d',
+      };
+    };
+    let colours = readColours();
     const schedule = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw); };
     const draw = (time: number) => {
       frame = 0;
@@ -55,16 +65,17 @@ export default function RepresentationLattice({ stage, paused = false }: { stage
         const rz = z * Math.cos(rotation) - x * Math.sin(rotation);
         return [width / 2 + rx * scale, height / 2 - y * scale, rz] as Point;
       });
+      const { line, dot, mark } = colours;
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < COUNT; i++) for (let j = i + 1; j < COUNT; j++) {
         const distance = Math.hypot(...positions[i].map((v, k) => v - positions[j][k]));
         if (distance > .47) continue;
-        ctx.strokeStyle = `rgba(19,110,102,${(.47 - distance) * .75})`;
+        ctx.strokeStyle = `rgba(${line},${(.47 - distance) * .75})`;
         ctx.lineWidth = .7;
         ctx.beginPath(); ctx.moveTo(points[i][0], points[i][1]); ctx.lineTo(points[j][0], points[j][1]); ctx.stroke();
       }
       points.forEach(([x, y, z], i) => {
-        ctx.fillStyle = i % 7 === 0 ? '#cc654d' : '#136e66';
+        ctx.fillStyle = i % 7 === 0 ? mark : dot;
         ctx.beginPath(); ctx.arc(x, y, 2.2 + (z + 1) * .7, 0, Math.PI * 2); ctx.fill();
       });
       if (moving) schedule();
@@ -76,12 +87,15 @@ export default function RepresentationLattice({ stage, paused = false }: { stage
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); schedule();
     });
     const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); });
+    // Redraw when the site theme class changes, so a paused canvas recolours.
+    const theme = new MutationObserver(() => { colours = readColours(); schedule(); });
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     resize.observe(el); visibility.observe(el);
     document.addEventListener('visibilitychange', schedule);
     reduced.addEventListener('change', schedule);
     wake.current = schedule; schedule();
     return () => {
-      cancelAnimationFrame(frame); resize.disconnect(); visibility.disconnect();
+      cancelAnimationFrame(frame); resize.disconnect(); visibility.disconnect(); theme.disconnect();
       document.removeEventListener('visibilitychange', schedule); reduced.removeEventListener('change', schedule);
       wake.current = () => {};
     };

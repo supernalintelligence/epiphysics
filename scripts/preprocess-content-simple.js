@@ -33,25 +33,72 @@ function walkTree(node, type, callback) {
   }
 }
 
-// Remark plugin to resolve relative .md links to absolute route paths
+// Routes of every page the site publishes (a title and not a draft, the same
+// test processMarkdownFile applies). Filled by collectPublishedRoutes() before
+// any file is rendered, so a link can be checked against it.
+const publishedRoutes = new Set();
+
+// Remark plugin to resolve relative .md links to absolute route paths.
+// A link to a page the site does not publish (a draft, a file without a title,
+// or a file that does not exist) would lead to a 404, so its link markup is
+// removed and its visible words are kept. The markdown source keeps the link,
+// which still works when the file is read in the repository.
 function remarkResolveMdLinks(options) {
   const { relativePath } = options;
   // Get the directory of the current file relative to docs/
   const currentDir = path.dirname(relativePath).replace(/\\/g, '/');
 
-  return (tree) => {
-    walkTree(tree, 'link', (node) => {
-      if (node.url && (node.url.endsWith('.md') || node.url.endsWith('.mdx')) &&
-          !node.url.startsWith('http') && !node.url.startsWith('//')) {
-        // Resolve the relative path against the current file's directory
-        const resolved = path.posix.join(currentDir, node.url)
-          .replace(/\.(md|mdx)$/i, '')
-          .replace(/\/index$/, '');
-        // Make it absolute for the browser
-        node.url = '/' + resolved;
+  // Returns the nodes that replace this link: the link itself, or its
+  // children when the target page is not published.
+  function resolveLink(node) {
+    if (!node.url || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(node.url)) return [node];
+    const match = node.url.match(/^([^#?]+\.mdx?)((?:[?#].*)?)$/i);
+    if (!match) return [node];
+    const [, encodedTarget, suffix] = match;
+    // Markdown keeps percent-encoding (my%20note.md); file names do not.
+    let target;
+    try { target = decodeURIComponent(encodedTarget); } catch { target = encodedTarget; }
+    // Resolve the relative path against the current file's directory
+    const resolved = (target.startsWith('/') ? target.slice(1) : path.posix.join(currentDir, target))
+      .replace(/\.(md|mdx)$/i, '')
+      .replace(/\/index$/, '');
+    if (publishedRoutes.size > 0 && !publishedRoutes.has(resolved)) return node.children || [];
+    // Make it absolute for the browser
+    node.url = encodeURI('/' + resolved) + suffix;
+    return [node];
+  }
+
+  function visit(parent) {
+    if (!parent.children) return;
+    parent.children = parent.children.flatMap(child => {
+      if (child.type === 'link') {
+        const replacement = resolveLink(child);
+        replacement.forEach(visit);
+        return replacement;
       }
+      visit(child);
+      return [child];
     });
-  };
+  }
+
+  return (tree) => visit(tree);
+}
+
+function collectPublishedRoutes(dir, basePath = '') {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    const relativePath = path.join(basePath, entry.name);
+    if (entry.isDirectory()) {
+      collectPublishedRoutes(fullPath, relativePath);
+    } else if (entry.isFile() && /\.(md|mdx)$/i.test(entry.name)) {
+      try {
+        const { data } = matter(fs.readFileSync(fullPath, 'utf8'));
+        if (data.title && data.draft !== true) publishedRoutes.add(generateSlug(relativePath));
+      } catch {
+        // processMarkdownFile skips a file it cannot parse, so it is not published
+      }
+    }
+  }
 }
 
 // Rehype plugin to resolve relative image sources to absolute /docs/ URLs.
@@ -280,6 +327,9 @@ async function main() {
     fs.mkdirSync(publicDir, { recursive: true });
   }
 
+  // Record which pages are published, so links to other pages can be checked
+  collectPublishedRoutes(DOCS_DIR);
+
   // Process all markdown files
   const allContent = await processDirectory(DOCS_DIR);
 
@@ -308,7 +358,12 @@ async function main() {
   console.log(`\nNote: This JSON file will be served as a static asset, not bundled into functions.\n`);
 }
 
-main().catch(error => {
-  console.error('Fatal error:', error);
-  process.exit(1);
-});
+// Exported for tests (scripts/preprocess-content-simple.test.js).
+module.exports = { markdownToHtml, collectPublishedRoutes, publishedRoutes };
+
+if (require.main === module) {
+  main().catch(error => {
+    console.error('Fatal error:', error);
+    process.exit(1);
+  });
+}

@@ -171,7 +171,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
   // Build chapter list (children of this section)
   const chapterNodes = renderData.items.map((item: any) => {
     if ('posts' in item) {
-      return { href: `/${item.fullSlug?.replace(/\/index$/, '') || item.slug}`, title: item.indexPost?.metadata?.title || item.slug };
+      return { href: `/${item.fullSlug?.replace(/\/index$/, '') || item.slug}`, title: item.indexPost?.metadata?.title || item.slug, noPage: !item.indexPost };
     }
     return { href: `/${item.slug}`, title: item.metadata?.title || item.slug.split('/').pop() || item.slug };
   });
@@ -180,7 +180,7 @@ export default async function SectionPage({ params }: SectionPageProps) {
     <>
       <NavBars
         chapters={chapterNodes}
-        currentChapterTitle="Chapters"
+        currentChapterTitle={`All ${sectionInfo.name.replace(/\.md$/, "")} pages`}
         tocHtml={renderData.indexPost?.html || ''}
       />
 

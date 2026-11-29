@@ -158,7 +158,17 @@
 /* Medium-large screens */
 @media (max-width: 1535px) and (min-width: 1280px) {
   .navigation-container {
-    left: 2rem;
+    left: 1rem;
+  }
+  /* Keep the contents button in the left margin so it does not cover the
+     title row (audio button) of a centred section page at 1280 to 1535px. */
+  .nav-button {
+    right: auto;
+    left: 0;
+  }
+  .nav-button.active {
+    left: auto;
+    right: 1rem;
   }
 }
 

@@ -9,6 +9,8 @@ import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 export interface NavNode {
   href: string;
   title: string;
+  /** A folder without an index page: it has no page of its own, so it is listed without a link. */
+  noPage?: boolean;
 }
 
 interface NavBarsProps {
@@ -176,8 +178,9 @@ export default function NavBars({
 
   /* ── chapter data ── */
   const chapterIdx = chapters.findIndex((c) => c.href === currentChapterHref);
-  const chapterPrev = chapterIdx > 0 ? chapters[chapterIdx - 1] : null;
-  const chapterNext = chapterIdx >= 0 && chapterIdx < chapters.length - 1 ? chapters[chapterIdx + 1] : null;
+  // The arrows skip entries without a page and go to the nearest page.
+  const chapterPrev = chapterIdx > 0 ? chapters.slice(0, chapterIdx).reverse().find((c) => !c.noPage) ?? null : null;
+  const chapterNext = chapterIdx >= 0 ? chapters.slice(chapterIdx + 1).find((c) => !c.noPage) ?? null : null;
 
   /* ── heading prev/next ── */
   const activeIdx = headings.findIndex((h) => h.id === activeHeadingId);
@@ -250,7 +253,9 @@ export default function NavBars({
           {expanded === 'chapters' && (
             <div className={`${BG} border-b border-gray-200 dark:border-gray-800 max-h-[65vh] overflow-y-auto overscroll-contain`}>
               <div className="max-w-[600px] mx-auto py-1.5 px-2">
-                {chapters.map((c) => (
+                {chapters.map((c) => c.noPage ? (
+                  <span key={c.href} className="block px-4 py-3 rounded-lg text-[15px] text-gray-700 dark:text-gray-200">{c.title}</span>
+                ) : (
                   <Link key={c.href} href={c.href} onClick={close}
                     className={`block px-4 py-3 rounded-lg text-[15px] transition-colors ${
                       c.href === currentChapterHref

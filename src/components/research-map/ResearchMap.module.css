@@ -11,6 +11,18 @@
 .header h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.75rem, 5vw, 4rem) !important; font-weight: 400; line-height: 1.08 !important; letter-spacing: -.035em; margin: 0 0 20px !important; }
 .lead { font-size: 1.1875rem; max-width: 700px; margin: 0 0 12px; }
 .scope { max-width: 760px; color: var(--muted); font-size: .9375rem; margin: 0; }
+.evidenceOverview { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.evidenceOverview h2 { font-size: 1.125rem; font-weight: 600; margin: 0 0 8px; }
+.evidenceOverview > p { color: var(--muted); margin: 0 0 18px; max-width: 740px; }
+.originCounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.originCounts button { display: flex; align-items: baseline; gap: 12px; min-height: 48px; text-align: left; padding: 10px 12px; border: 1px solid var(--rule); background: #fff; color: var(--ink); }
+.originCounts button:hover, .originCounts button[aria-pressed=true] { border-color: var(--accent); background: #edf3ed; }
+.originCounts strong { font-size: 1.375rem; font-weight: 500; }
+.originCounts span { font-size: .875rem; }
+.claimOrigin { display: block; color: var(--accent); font-size: .875rem; margin-top: 8px; }
+.originNote { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; margin-bottom: 20px; }
+.originNote strong { font-size: 1rem; }
+.originNote p { color: var(--muted); margin: 5px 0 0; font-size: .9375rem; }
 .workspace { display: grid; grid-template-columns: minmax(235px, 310px) minmax(0, 1fr); gap: 42px; align-items: start; padding: 32px 0 56px; }
 .browser h2 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 20px; }
 .filters { display: grid; gap: 8px; }
@@ -29,7 +41,7 @@
 .claimButton:hover { background: #f7f8f5; }
 .claimButton[aria-pressed=true] { background: #edf3ed; border-left-color: var(--accent); }
 .claimTitle { display: block; font-size: .9375rem; line-height: 1.45; font-weight: 600; }
-.claimStatus { display: block; font-size: .75rem; color: var(--muted); margin-top: 7px; line-height: 1.5; }
+.claimStatus { display: block; font-size: .875rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
 .detail { border-left: 1px solid var(--rule); padding-left: 36px; min-width: 0; scroll-margin-top: 100px; }
 .detailTop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; align-items: baseline; }
 .detailTop .eyebrow { margin: 0; }
@@ -81,6 +93,7 @@
   .detail { padding-left: 24px; }
 }
 @media (max-width: 700px) {
+  .originCounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .header { padding: 28px 0; }
   .workspace { grid-template-columns: 1fr; padding-top: 24px; }
   .claimList { max-height: 310px; }
@@ -89,5 +102,6 @@
   .provenance dl { grid-template-columns: 1fr; gap: 4px; }
   .provenance dd { margin-bottom: 12px; }
 }
+@media (max-width: 380px) { .originCounts { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .site *, .site *::before, .site *::after { scroll-behavior: auto; animation: none; transition: none; } }
 @media print { .filters, .browser, .diagramButton, .permalink { display: none; } .workspace { display: block; } .detail { border: 0; padding: 0; } .container { width: 100%; } }
