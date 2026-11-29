@@ -62,7 +62,7 @@ export default function ResearchHome() {
           <p className={s.eyebrow}>What is Epiphysics?</p>
           <h1 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h1>
           <p className={s.lead}>You can describe the same team, company or machine in many ways. Epiphysics is an open research project that tests which description helps predict what happens next.</p>
-          <p className={s.intro}>It borrows ideas from physics to look at everyday things, such as why an old habit is hard to change or where a team’s effort goes. <a href="#everyday-uses">See four everyday examples</a>.</p>
+          <p className={s.intro}>It uses models guided by physics to look at things such as why a deeply held belief is hard to change or where a team’s effort goes. <a href="#everyday-uses">See four everyday examples</a>.</p>
           <ol className={s.glance} aria-label="How a test works">
             <li><strong>Write the prediction down first.</strong></li>
             <li><strong>Wait for the real outcome.</strong></li>

@@ -106,5 +106,8 @@ describe('ResearchHome first screen', () => {
   it('points to the everyday examples from the top of the page', () => {
     render(<ResearchHome />);
     expect(screen.getByRole('link', { name: 'See four everyday examples' })).toHaveAttribute('href', '#everyday-uses');
+    const hero = screen.getByRole('link', { name: 'See four everyday examples' }).closest('p')!;
+    expect(hero.textContent).toBe('It uses models guided by physics to look at things such as why a deeply held belief is hard to change or where a team\u2019s effort goes. See four everyday examples.');
+    expect(document.body.textContent).not.toMatch(/borrow|old habit/);
   });
 });
