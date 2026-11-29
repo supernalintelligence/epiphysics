@@ -21,8 +21,7 @@ export interface SiteConfig {
     social: {
       twitter: string;
       github: string;
-      bluesky: string;
-      threads: string;
+      linkedin: string;
     };
   };
   coAuthors?: Array<{ name: string; link?: string }>;
@@ -36,7 +35,7 @@ export interface SiteConfig {
 
 // Hardcoded fallback for when docs/site.config.yaml is not available at runtime
 // (e.g. Vercel serverless functions where docs/ is excluded from the bundle)
-const DEFAULT_SITE_CONFIG: SiteConfig = {
+export const DEFAULT_SITE_CONFIG: SiteConfig = {
   site: {
     title: 'Epiphysics',
     description: 'Epimechanics — the mathematical grammar of how representations change under forces, applicable to any substrate',
@@ -52,8 +51,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
     social: {
       twitter: 'https://x.com/ian_derrington',
       github: 'https://github.com/supernalintelligence/epiphysics',
-      bluesky: '',
-      threads: '',
+      linkedin: 'https://www.linkedin.com/in/ian-derrington',
     },
   },
   rss: {
