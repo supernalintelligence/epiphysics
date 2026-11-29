@@ -54,14 +54,17 @@ function remarkResolveMdLinks(options) {
     if (!node.url || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(node.url)) return [node];
     const match = node.url.match(/^([^#?]+\.mdx?)((?:[?#].*)?)$/i);
     if (!match) return [node];
-    const [, target, suffix] = match;
+    const [, encodedTarget, suffix] = match;
+    // Markdown keeps percent-encoding (my%20note.md); file names do not.
+    let target;
+    try { target = decodeURIComponent(encodedTarget); } catch { target = encodedTarget; }
     // Resolve the relative path against the current file's directory
     const resolved = (target.startsWith('/') ? target.slice(1) : path.posix.join(currentDir, target))
       .replace(/\.(md|mdx)$/i, '')
       .replace(/\/index$/, '');
     if (publishedRoutes.size > 0 && !publishedRoutes.has(resolved)) return node.children || [];
     // Make it absolute for the browser
-    node.url = '/' + resolved + suffix;
+    node.url = encodeURI('/' + resolved) + suffix;
     return [node];
   }
 
@@ -355,7 +358,12 @@ async function main() {
   console.log(`\nNote: This JSON file will be served as a static asset, not bundled into functions.\n`);
 }
 
-main().catch(error => {
-  console.error('Fatal error:', error);
-  process.exit(1);
-});
+// Exported for tests (scripts/preprocess-content-simple.test.js).
+module.exports = { markdownToHtml, collectPublishedRoutes, publishedRoutes };
+
+if (require.main === module) {
+  main().catch(error => {
+    console.error('Fatal error:', error);
+    process.exit(1);
+  });
+}

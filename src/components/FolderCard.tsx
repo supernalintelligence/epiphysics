@@ -96,7 +96,7 @@ export default function FolderCard({ item, section, defaultImage, priority = fal
           )}
           <div className="folder-card-action">
             <span>Browse {postCount} {postCount === 1 ? 'post' : 'posts'}</span>
-            <span className="folder-card-arrow">→</span>
+            {item.indexPost && <span className="folder-card-arrow">→</span>}
           </div>
         </div>
         </>

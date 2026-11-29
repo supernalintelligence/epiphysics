@@ -88,7 +88,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
     }));
   };
 
-  const getSectionChildren = (sectionId: string): Array<{ href: string; title: string }> => {
+  const getSectionChildren = (sectionId: string): Array<{ href: string; title: string; noPage?: boolean }> => {
     const fallback = STATIC_SECTION_FALLBACKS[sectionId] || [];
 
     if (!posts?.length) return fallback;
@@ -125,6 +125,8 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
         return {
           href: `/${sectionId}/${name}`,
           title: exact?.title || indexLike?.title || name.replace(/[-_]/g, ' '),
+          // A folder without an index page has no page of its own (404).
+          noPage: !exact && !indexLike,
         };
       });
 
@@ -133,7 +135,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
       .sort((a, b) => a.title.localeCompare(b.title));
 
     // Merge fallback + dynamic, preserving order and removing duplicates
-    const mergedMap = new Map<string, { href: string; title: string }>();
+    const mergedMap = new Map<string, { href: string; title: string; noPage?: boolean }>();
     [...fallback, ...dynamic].forEach((item) => {
       if (!mergedMap.has(item.href)) mergedMap.set(item.href, item);
     });
@@ -342,6 +344,13 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ sections, externalLinks = [] })
                     <div className="ml-3 mt-1 mb-2 space-y-1 border-l border-gray-200 dark:border-gray-700 pl-3">
                       {children.map((child) => {
                         const childActive = pathname === child.href || pathname?.startsWith(`${child.href}/`);
+                        if (child.noPage) {
+                          return (
+                            <span key={child.href} className="block px-3 py-2 rounded-md text-sm text-gray-600 dark:text-gray-300">
+                              {child.title}
+                            </span>
+                          );
+                        }
                         return (
                           <Link
                             key={child.href}

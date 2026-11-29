@@ -55,27 +55,37 @@ const FolderListView: React.FC<FolderListViewProps> = ({
           >
             {/* Image */}
             <div className="flex-shrink-0 w-16 h-16 mr-4">
-              <Link href={`/${item.fullSlug}`} className="block w-full h-full">
-                <SafeImage
+              {(() => {
+                const image = <SafeImage
                   src={imagePath}
                   alt={folderTitle}
                   width={64}
                   height={64}
                   className="object-cover rounded-md"
                   priority={index < 10}
-                />
-              </Link>
+                />;
+                // A folder without an index page has no page of its own (404), so it is shown without a link.
+                return item.indexPost
+                  ? <Link href={`/${item.fullSlug}`} className="block w-full h-full">{image}</Link>
+                  : <div className="block w-full h-full">{image}</div>;
+              })()}
             </div>
 
             {/* Content */}
             <div className="flex-grow min-w-0">
               <div className="flex items-start justify-between">
                 <div className="flex-grow min-w-0">
-                  <Link href={`/${item.fullSlug}`} className="block">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                  {item.indexPost ? (
+                    <Link href={`/${item.fullSlug}`} className="block">
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                        {folderTitle}
+                      </h3>
+                    </Link>
+                  ) : (
+                    <h3 className="block text-lg font-semibold text-gray-900 dark:text-gray-100 truncate">
                       {folderTitle}
                     </h3>
-                  </Link>
+                  )}
                   
                   {folderExcerpt && (
                     <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">

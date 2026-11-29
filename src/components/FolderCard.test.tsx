@@ -14,6 +14,7 @@ describe('FolderCard', () => {
     render(<FolderCard section="experiments" defaultImage="/x.png"
       item={{ slug: 'blog', fullSlug: 'experiments/blog', posts: [post('experiments/blog/a', 'A')], indexPost: post('experiments/blog', 'Blog') }} />);
     expect(screen.getByRole('link')).toHaveAttribute('href', '/experiments/blog');
+    expect(screen.getByText('→')).toBeInTheDocument();
   });
 
   it('shows a folder without an index page by name, without a link', () => {
@@ -22,5 +23,6 @@ describe('FolderCard', () => {
     expect(screen.queryByRole('link')).toBeNull();
     expect(screen.getByText('Results')).toBeInTheDocument();
     expect(screen.getByText('Browse 1 post')).toBeInTheDocument();
+    expect(screen.queryByText('→')).toBeNull();
   });
 });
