@@ -26,7 +26,7 @@ export const everydayUses = [
     id: 'team-effort',
     status: 'Idea, not yet tested',
     title: 'Where a team’s effort goes',
-    body: 'Knowledge that nobody shares, two teams doing the same job, and long chains of meetings and approvals all use up effort. The project proposes that each kind of waste behaves like a different kind of lost heat. It also proposes that a team needs some coordination. With too little, work gets chaotic. With too much, it slows down.',
+    body: 'Knowledge that nobody shares, two teams doing the same job, and long chains of meetings and approvals all use up effort. The project compares these losses to heat that escapes, to disorder piling up, and to friction. It also proposes that a team needs some coordination. With too little, work gets chaotic. With too much, it slows down.',
     href: '/applications/efficiency_limits',
     linkLabel: 'Read about limits on team efficiency',
   },
@@ -40,11 +40,15 @@ export const everydayUses = [
   },
   {
     id: 'payment',
-    status: 'Test run once, on made-up cases',
+    status: 'Tested twice, on made-up cases',
     title: 'Should an automated helper pay for finished work?',
-    body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two short summaries of the same records, using pretend credits and no real money. In a first run of twelve made-up cases, neither summary did better.',
+    body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two short summaries of the same records, using pretend credits and no real money. It ran twice, first on twelve made-up cases and then on 24 new ones. Both runs ended level: neither summary did better.',
     href: '/experiments/control-exchange-decision-pilot',
     linkLabel: 'Read how the test works',
+    results: [
+      { href: '/experiments/results/2026-11-26-decision-pilot', label: 'First run: twelve cases' },
+      { href: '/experiments/results/2026-11-26-fresh-decision-comparison', label: 'Second run: 24 new cases' },
+    ],
   },
 ];
 
@@ -58,6 +62,7 @@ export default function ResearchHome() {
           <p className={s.eyebrow}>What is Epiphysics?</p>
           <h1 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h1>
           <p className={s.lead}>You can describe the same team, company or machine in many ways. Epiphysics is an open research project that tests which description helps predict what happens next.</p>
+          <p className={s.intro}>It borrows ideas from physics to look at everyday things, such as why an old habit is hard to change or where a team’s effort goes. <a href="#everyday-uses">See four everyday examples</a>.</p>
           <ol className={s.glance} aria-label="How a test works">
             <li><strong>Write the prediction down first.</strong></li>
             <li><strong>Wait for the real outcome.</strong></li>
@@ -89,13 +94,13 @@ export default function ResearchHome() {
       </section>
       <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Where these ideas apply</h2>
-        <p className={s.intro}>Epimechanics borrows words from physics, such as mass, force and lost heat, and asks whether they help describe everyday things. Here are four places the project applies them. Each one is an idea to test or a test in progress.</p>
+        <p className={s.intro}>Epimechanics borrows words from physics, such as mass, force and lost heat, and asks whether they help describe everyday things. Here are four examples. Each one is an idea to test or a test in progress.</p>
         <div className={s.useGrid}>
           {everydayUses.map(use => <article className={s.useCard} key={use.id}>
             <span className={s.workStatus}>{use.status}</span>
             <h3>{use.title}</h3>
             <p>{use.body}</p>
-            <Link href={use.href}>{use.linkLabel}</Link>
+            <div className={s.useLinks}><Link href={use.href}>{use.linkLabel}</Link>{use.results?.map(r => <Link key={r.href} href={r.href}>{r.label}</Link>)}</div>
           </article>)}
         </div>
         <Link className={s.secondary} href="/applications">See every application</Link>

@@ -68,7 +68,16 @@ describe('ResearchHome first screen', () => {
 
   it('marks the made-up cases and keeps the examples to ideas and tests', () => {
     render(<ResearchHome />);
-    expect(screen.getByText(/twelve made-up cases, neither summary did better/)).toBeInTheDocument();
-    everydayUses.forEach(use => expect(use.status).toMatch(/not yet tested|made-up cases/));
+    const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
+    const statuses = within(uses).getAllByRole('article').map(card => card.querySelector('span')?.textContent);
+    expect(statuses).toEqual(['Idea, not yet tested', 'Idea, not yet tested', 'Idea, not yet tested', 'Tested twice, on made-up cases']);
+    expect(within(uses).getByText(/twelve made-up cases and then on 24 new ones\. Both runs ended level: neither summary did better/)).toBeInTheDocument();
+    expect(within(uses).getByRole('link', { name: 'First run: twelve cases' })).toHaveAttribute('href', '/experiments/results/2026-11-26-decision-pilot');
+    expect(within(uses).getByRole('link', { name: 'Second run: 24 new cases' })).toHaveAttribute('href', '/experiments/results/2026-11-26-fresh-decision-comparison');
+  });
+
+  it('points to the everyday examples from the top of the page', () => {
+    render(<ResearchHome />);
+    expect(screen.getByRole('link', { name: 'See four everyday examples' })).toHaveAttribute('href', '#everyday-uses');
   });
 });

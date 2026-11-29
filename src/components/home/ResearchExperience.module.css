@@ -70,7 +70,9 @@
 .useCard { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
 .useCard h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; margin: 0; color: var(--ink); }
 .useCard p { margin: 0; color: var(--muted); }
-.useCard a { margin-top: auto; padding-top: 6px; color: var(--accent); }
+.useLinks { margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.useCard a { color: var(--accent); }
+.heroCopy .intro a { color: var(--accent); }
 .section { padding: 58px 0; }
 .section h2, .dark h2, .closing h2 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.875rem, 2.6vw, 2.5rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 400; margin: 0 0 20px; }
 .steps { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 28px 0; border-bottom: 1px solid var(--rule); }
