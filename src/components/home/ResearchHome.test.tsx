@@ -79,23 +79,26 @@ describe('ResearchHome first screen', () => {
   it('shows one common saying inside each everyday example card', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
-    const cards = within(uses).getAllByRole('article');
-    expect(cards).toHaveLength(4);
-    cards.forEach((card, i) => {
-      const saying = everydayUses[i].saying;
-      expect(saying).toMatch(/\S/);
-      expect(within(card).getByText('As people say')).toBeVisible();
+    const expected: Record<string, string> = {
+      'Why an old habit is hard to change': 'Old habits die hard.',
+      'Where a team\u2019s effort goes': 'The left hand doesn\u2019t know what the right hand is doing.',
+      'Choosing before you know everything': 'Hindsight is 20/20.',
+      'Should an automated helper pay for finished work?': 'Better safe than sorry.',
+    };
+    expect(within(uses).getAllByRole('article')).toHaveLength(4);
+    Object.entries(expected).forEach(([title, saying]) => {
+      const card = within(uses).getByRole('heading', { name: title }).closest('article')!;
       expect(card.querySelector('blockquote')?.textContent).toBe(`\u201c${saying}\u201d`);
+      expect(within(card).getByText('As people say')).toHaveAttribute('aria-hidden', 'true');
     });
-    expect(everydayUses.map(u => u.saying)).toEqual(['Old habits die hard.', 'The left hand doesn\u2019t know what the right hand is doing.', 'Hindsight is 20/20.', 'Look before you leap.']);
   });
 
-  it('says the ideas use models guided by physics, without saying they only borrow words', () => {
+  it('says the ideas use models guided by physics, with the open question stated', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
-    expect(uses.textContent).not.toMatch(/borrows words/);
-    expect(within(uses).getByText(/does more than borrow words from physics\. It uses models guided by physics/)).toBeInTheDocument();
-    expect(within(uses).getByText(/still an open question/)).toBeInTheDocument();
+    expect(uses.textContent).not.toMatch(/borrow/);
+    expect(within(uses).getByText(/^Epimechanics uses models guided by physics: the same math, applied to things that aren\u2019t physical objects/)).toBeInTheDocument();
+    expect(within(uses).getByText(/Whether the match reflects a deeper identity or is only a formal analogy is still an open question\. Here are four examples\./)).toBeInTheDocument();
   });
 
   it('points to the everyday examples from the top of the page', () => {

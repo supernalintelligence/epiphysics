@@ -44,7 +44,7 @@ export const everydayUses = [
   {
     id: 'payment',
     status: 'Tested twice, on made-up cases',
-    saying: 'Look before you leap.',
+    saying: 'Better safe than sorry.',
     title: 'Should an automated helper pay for finished work?',
     body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two short summaries of the same records, using pretend credits and no real money. It ran twice, first on twelve made-up cases and then on 24 new ones. Both runs ended level: neither summary did better.',
     href: '/experiments/control-exchange-decision-pilot',
@@ -98,12 +98,12 @@ export default function ResearchHome() {
       </section>
       <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Where these ideas apply</h2>
-        <p className={s.intro}>Epimechanics does more than borrow words from physics. It uses models guided by physics: the same math, applied to things that aren’t physical objects, such as a habit or a team. Then it asks whether those models help describe everyday things. Whether the match goes deep or is only a comparison is still an open question. Here are four examples. Each one is an idea to test or a test in progress.</p>
+        <p className={s.intro}>Epimechanics uses models guided by physics: the same math, applied to things that aren’t physical objects, such as a habit or a team. Then it asks whether those models help describe everyday things. Whether the match reflects a deeper identity or is only a formal analogy is still an open question. Here are four examples. Each one is an idea to test or a test in progress.</p>
         <div className={s.useGrid}>
           {everydayUses.map(use => <article className={s.useCard} key={use.id}>
             <span className={s.workStatus}>{use.status}</span>
             <h3>{use.title}</h3>
-            <figure className={s.saying}><figcaption>As people say</figcaption><blockquote>“{use.saying}”</blockquote></figure>
+            <figure className={s.saying}><figcaption aria-hidden="true">As people say</figcaption><blockquote>“{use.saying}”</blockquote></figure>
             <p>{use.body}</p>
             <div className={s.useLinks}><Link href={use.href}>{use.linkLabel}</Link>{use.results?.map(r => <Link key={r.href} href={r.href}>{r.label}</Link>)}</div>
           </article>)}
