@@ -71,9 +71,10 @@ export default function FolderCard({ item, section, defaultImage, priority = fal
     ? coverImage.alt 
     : folderTitle;
 
-  return (
-    <div className="folder-card folder-card-stacked w-full h-full relative group">
-      <Link href={`/${item.fullSlug}`} className="block h-full">
+  // A folder without an index page has no page of its own (the route returns
+  // 404), so its card shows the same words without a link.
+  const cardBody = (
+        <>
         <div className="folder-card-image-container">
           <div className="folder-card-stack-effect"></div>
           <SafeImage 
@@ -95,10 +96,17 @@ export default function FolderCard({ item, section, defaultImage, priority = fal
           )}
           <div className="folder-card-action">
             <span>Browse {postCount} {postCount === 1 ? 'post' : 'posts'}</span>
-            <span className="folder-card-arrow">→</span>
+            {item.indexPost && <span className="folder-card-arrow">→</span>}
           </div>
         </div>
-      </Link>
+        </>
+  );
+
+  return (
+    <div className="folder-card folder-card-stacked w-full h-full relative group">
+      {item.indexPost
+        ? <Link href={`/${item.fullSlug}`} className="block h-full">{cardBody}</Link>
+        : <div className="block h-full">{cardBody}</div>}
       
       <div className="card-share-button">
         <SocialShare

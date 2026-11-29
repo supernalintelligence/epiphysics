@@ -30,6 +30,7 @@ interface PageProps {
 interface NavNode {
   href: string;
   title: string;
+  noPage?: boolean;
 }
 
 function hrefFromSlug(slug: string): string {
@@ -67,7 +68,7 @@ async function resolveMobileNav(
       if ('posts' in item) {
         const slug = item.fullSlug;
         const title = item.indexPost?.metadata?.title || item.slug;
-        return { href: hrefFromSlug(slug), title };
+        return { href: hrefFromSlug(slug), title, noPage: !item.indexPost };
       }
       return { href: hrefFromSlug(item.slug), title: item.metadata?.title || item.slug.split('/').pop() || item.slug };
     });
@@ -83,7 +84,7 @@ async function resolveMobileNav(
         if ('posts' in item) {
           const slug = item.fullSlug;
           const title = item.indexPost?.metadata?.title || item.slug;
-          return { href: hrefFromSlug(slug), title };
+          return { href: hrefFromSlug(slug), title, noPage: !item.indexPost };
         }
         return { href: hrefFromSlug(item.slug), title: item.metadata?.title || item.slug.split('/').pop() || item.slug };
       });

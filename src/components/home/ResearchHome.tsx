@@ -13,22 +13,42 @@ const recordDate = new Intl.DateTimeFormat('en-GB', {
 }).format(new Date(`${progress.recordDate}T00:00:00Z`));
 
 export default function ResearchHome() {
-  const [stage, setStage] = useState(1);
+  const [stage, setStage] = useState(0);
   const [paused, setPaused] = useState(false);
   return <div className={s.site}>
     <div className={s.container}>
-      <section className={s.hero}>
-        <div>
-          <p className={s.eyebrow}>An open research project</p>
-          <h1 className={s.title}>How should we model a changing world?</h1>
-          <p className={s.lead}>Epiphysics studies whether different representations of a system help us predict what happens next.</p>
-          <p className={s.intro}>We build small, inspectable tests: retain the evidence, measure a result, investigate failures, and use that record to choose the next question.</p>
+      <section className={s.hero} aria-labelledby="home-title">
+        <div className={s.heroCopy}>
+          <p className={s.eyebrow}>What is Epiphysics?</p>
+          <h1 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h1>
+          <p className={s.lead}>You can describe the same team, company or machine in many ways. Epiphysics is an open research project that tests which description helps predict what happens next.</p>
+          <ol className={s.glance} aria-label="How a test works">
+            <li><strong>Write the prediction down first.</strong></li>
+            <li><strong>Wait for the real outcome.</strong></li>
+            <li><strong>Keep the score, misses included.</strong></li>
+          </ol>
+          <p className={s.intro}>The work is early. The first tests are small, and no description has yet been shown to predict better than a simple one.</p>
           <div className={s.actions}><a className={s.primary} href="#latest-evidence">Latest findings</a><Link className={s.secondary} href="/overview">An introduction</Link><Link className={s.secondary} href="/research-map">Explore the research map</Link></div>
         </div>
-        <div className={s.visual}>
-          <div className={s.visualTop}><span>Alternative representations</span><button className={s.pause} onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Resume' : 'Pause'}</button></div>
+        <div className={s.kiosk} role="region" aria-labelledby="kiosk-heading">
+          <div className={s.visualTop}>
+            <h2 id="kiosk-heading" className={s.kioskHeading}>Step through an example</h2>
+            <button className={s.pause} onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Resume motion' : 'Pause motion'}</button>
+          </div>
+          <div className={s.kioskSteps} role="group" aria-label="Research stages">
+            {researchStages.map((item, i) => <button key={item.id} className={s.kioskStep} aria-pressed={stage === i} onClick={() => setStage(i)}><span>{i + 1}</span>{item.label}</button>)}
+          </div>
           <div className={s.canvas}><RepresentationLattice stage={stage} paused={paused} /></div>
-          <p className={s.caption}>The points stay the same while their groupings change. An illustration, not measured data.</p>
+          <div className={s.kioskText} aria-live="polite">
+            <p className={s.kioskTitle}>{stage + 1}. {researchStages[stage].title}</p>
+            <p>{researchStages[stage].example}</p>
+          </div>
+          <div className={s.kioskNav}>
+            <button className={s.secondary} onClick={() => setStage(stage - 1)} disabled={stage === 0}>Back</button>
+            <span>Step {stage + 1} of {researchStages.length}</span>
+            <button className={s.primary} onClick={() => setStage(stage + 1)} disabled={stage === researchStages.length - 1}>Next step</button>
+          </div>
+          <p className={s.caption}>An illustration with made-up numbers. The dots stand for the same facts, grouped differently at each step; they aren’t measured data.</p>
         </div>
       </section>
       <section className={s.evidence} id="latest-evidence" aria-labelledby="evidence-heading">
@@ -51,8 +71,7 @@ export default function ResearchHome() {
       <section className={s.section} id="method">
         <h2>The research method</h2>
         <p className={s.intro}>Epimechanics proposes a mathematical language for change. Epiphysics tests its usefulness. A representation might describe a physical system, an organization, or an AI agent; its value depends on the question being asked.</p>
-        <div className={s.steps} aria-label="Research stages">{researchStages.map((item, i) => <button key={item.id} className={s.step} aria-pressed={stage === i} onClick={() => setStage(i)}>{item.label}</button>)}</div>
-        <div className={s.stageDetail} aria-live="polite"><h3>{researchStages[stage].title}</h3><p>{researchStages[stage].description}</p></div>
+        <ol className={s.stageList}>{researchStages.map(item => <li key={item.id}><strong>{item.label}.</strong> {item.description}</li>)}</ol>
         <Link href="/overview" className={s.secondary}>Follow the five steps</Link>
       </section>
     </div>

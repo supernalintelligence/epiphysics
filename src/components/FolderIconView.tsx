@@ -34,12 +34,8 @@ const FolderIconView: React.FC<FolderIconViewProps> = ({
         const fallbackImage = item.indexPost?.metadata.image || defaultImage;
         const imagePath = getImagePath(coverImage, fallbackImage, section, item.fullSlug);
 
-        return (
-          <Link
-            key={item.fullSlug}
-            href={`/${item.fullSlug}`}
-            className="group flex flex-col items-center text-center"
-          >
+        const content = (
+          <>
             {/* Icon container with stack effect */}
             <div className="relative w-24 h-24 mb-3">
               {/* Stack effect backgrounds */}
@@ -70,7 +66,18 @@ const FolderIconView: React.FC<FolderIconViewProps> = ({
             <h3 className="text-xs font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-tight">
               {folderTitle}
             </h3>
-          </Link>
+          </>
+        );
+
+        // A folder without an index page has no page of its own (404), so it is shown without a link.
+        return item.indexPost ? (
+          <Link
+            key={item.fullSlug}
+            href={`/${item.fullSlug}`}
+            className="group flex flex-col items-center text-center"
+          >{content}</Link>
+        ) : (
+          <div key={item.fullSlug} className="group flex flex-col items-center text-center">{content}</div>
         );
       })}
     </div>

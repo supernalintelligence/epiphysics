@@ -14,6 +14,7 @@ import { loadSiteConfig } from '@/lib/server/config';
 import { PersonSchema, WebSiteSchema } from '@/components/seo';
 import TTSInit from '@/components/TTSInitializer';
 import SiteResume from '@/components/SiteResume';
+import { orderPrimarySections, PRIMARY_SECTION_IDS } from '@/config/navigation';
 
 
 
@@ -42,11 +43,9 @@ export default async function RootLayout({
     title: section.name
   }));
 
-  const orderedSections = pagesConfig?.nav
-    ? pagesConfig.nav
-        .map(navItem => formattedSections.find(s => s.id === navItem || s.id === `${navItem}.md` || s.id.replace(/\.md$/, '') === navItem))
-        .filter((s): s is NonNullable<typeof s> => s !== undefined)
-    : formattedSections;
+  // docs/.pages is not in the server bundle, so dynamic pages see null here.
+  // Fall back to the same list in code so every page shows the same tabs.
+  const orderedSections = orderPrimarySections(formattedSections, pagesConfig?.nav ?? PRIMARY_SECTION_IDS);
 
   return (
     <html lang="en" suppressHydrationWarning>
