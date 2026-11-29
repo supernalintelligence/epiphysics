@@ -18,7 +18,7 @@ export const everydayUses = [
     id: 'belief-mass',
     status: 'Idea, not yet tested',
     title: 'Why a deeply held belief is hard to change',
-    body: 'In physics, a body with more mass is harder to push off course. Epimechanics gives a deeply held belief a high mass, because it’s tied to many other things: a person’s identity, memories, feelings, habits and social commitments. To change the belief, all of those links have to change at once. An institution’s inertia works the same way. A new startup has low mass and can change course quickly. As it grows, it gets harder to redirect.',
+    body: 'In physics, a body with more mass is harder to speed up, slow down or turn. Epimechanics gives a deeply held belief a high mass, because it’s tied to many other things: a person’s identity, memories, emotional ties, habits and social commitments. To change the belief, all of those links have to change at once. An institution’s inertia works the same way. A new startup has low mass and can change course quickly. As it grows, it gets harder to redirect.',
     href: '/theory/01_generalized_mechanics',
     linkLabel: 'Read about mass and resistance to change',
   },
@@ -62,7 +62,7 @@ export default function ResearchHome() {
           <p className={s.eyebrow}>What is Epiphysics?</p>
           <h1 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h1>
           <p className={s.lead}>You can describe the same team, company or machine in many ways. Epiphysics is an open research project that tests which description helps predict what happens next.</p>
-          <p className={s.intro}>It uses models guided by physics to look at things such as why a deeply held belief is hard to change or where a team’s effort goes. <a href="#everyday-uses">See four everyday examples</a>.</p>
+          <p className={s.intro}>It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team’s effort goes. <a href="#everyday-uses">See four everyday examples</a>.</p>
           <ol className={s.glance} aria-label="How a test works">
             <li><strong>Write the prediction down first.</strong></li>
             <li><strong>Wait for the real outcome.</strong></li>
@@ -94,7 +94,7 @@ export default function ResearchHome() {
       </section>
       <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Where these ideas apply</h2>
-        <p className={s.intro}>Epimechanics uses models guided by physics: the same math, applied to things that aren’t physical objects, such as a belief, an institution or a team. Then it asks whether those models help describe everyday things. Whether the match reflects a deeper identity or is only a formal analogy is still an open question. Here are four examples. Each one is an idea to test or a test in progress.</p>
+        <p className={s.intro}>Epimechanics uses representations guided by physics. A representation is a model of the state a thing is in. It uses the same math as physics, applied to things that aren’t physical objects, such as a belief, an institution or a team. Then it asks whether those representations help describe everyday things. Whether the match reflects a deeper identity or a useful formal analogy that captures real but limited structure is still an open question. Here are four examples. Each one is an idea to test or a test in progress.</p>
         <div className={s.useGrid}>
           {everydayUses.map(use => <article className={s.useCard} key={use.id}>
             <span className={s.workStatus}>{use.status}</span>

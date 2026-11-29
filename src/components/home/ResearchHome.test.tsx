@@ -88,26 +88,36 @@ describe('ResearchHome first screen', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     const card = within(uses).getByRole('heading', { name: 'Why a deeply held belief is hard to change' }).closest('article')!;
-    expect(card.textContent).toMatch(/Epimechanics gives a deeply held belief a high mass, because it\u2019s tied to many other things: a person\u2019s identity, memories, feelings, habits and social commitments\./);
+    expect(card.textContent).toMatch(/In physics, a body with more mass is harder to speed up, slow down or turn\./);
+    expect(card.textContent).toMatch(/Epimechanics gives a deeply held belief a high mass, because it\u2019s tied to many other things: a person\u2019s identity, memories, emotional ties, habits and social commitments\./);
     expect(card.textContent).toMatch(/An institution\u2019s inertia works the same way\. A new startup has low mass and can change course quickly\. As it grows, it gets harder to redirect\./);
     expect(card.querySelector('span')?.textContent).toBe('Idea, not yet tested');
     expect(within(card).getByRole('link', { name: 'Read about mass and resistance to change' })).toHaveAttribute('href', '/theory/01_generalized_mechanics');
     expect(uses.textContent).not.toMatch(/old habit/);
   });
 
-  it('says the ideas use models guided by physics, with the open question stated', () => {
+  it('states the team and choosing examples in their pages\u2019 own terms', () => {
+    render(<ResearchHome />);
+    const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
+    const team = within(uses).getByRole('heading', { name: 'Where a team\u2019s effort goes' }).closest('article')!;
+    expect(team.querySelector('p')?.textContent).toBe('Knowledge that nobody shares, two teams doing the same job, and meetings, approvals and status updates all use up effort. The project compares these losses to heat that escapes, to disorder piling up, and to friction. It also proposes that a team needs some coordination. With too little, work gets chaotic. With too much, it slows down.');
+    const choosing = within(uses).getByRole('heading', { name: 'Choosing before you know everything' }).closest('article')!;
+    expect(choosing.querySelector('p')?.textContent).toBe('A person, an institution or an AI system often has to act before it can see the whole picture. The project describes a choice as acting on a belief: a set of odds about what\u2019s going on. The belief is then updated as new observations arrive.');
+  });
+
+  it('says the ideas use representations guided by physics, with the open question stated', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     expect(uses.textContent).not.toMatch(/borrow/);
-    expect(within(uses).getByText(/^Epimechanics uses models guided by physics: the same math, applied to things that aren\u2019t physical objects, such as a belief, an institution or a team\./)).toBeInTheDocument();
-    expect(within(uses).getByText(/Whether the match reflects a deeper identity or is only a formal analogy is still an open question\. Here are four examples\./)).toBeInTheDocument();
+    expect(within(uses).getByText(/^Epimechanics uses representations guided by physics\. A representation is a model of the state a thing is in\. It uses the same math as physics, applied to things that aren\u2019t physical objects, such as a belief, an institution or a team\./)).toBeInTheDocument();
+    expect(within(uses).getByText(/Whether the match reflects a deeper identity or a useful formal analogy that captures real but limited structure is still an open question\. Here are four examples\./)).toBeInTheDocument();
   });
 
   it('points to the everyday examples from the top of the page', () => {
     render(<ResearchHome />);
     expect(screen.getByRole('link', { name: 'See four everyday examples' })).toHaveAttribute('href', '#everyday-uses');
     const hero = screen.getByRole('link', { name: 'See four everyday examples' }).closest('p')!;
-    expect(hero.textContent).toBe('It uses models guided by physics to look at things such as why a deeply held belief is hard to change or where a team\u2019s effort goes. See four everyday examples.');
+    expect(hero.textContent).toBe('It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team\u2019s effort goes. See four everyday examples.');
     expect(document.body.textContent).not.toMatch(/borrow|old habit/);
   });
 });
