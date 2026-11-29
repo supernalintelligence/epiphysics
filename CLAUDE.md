@@ -39,3 +39,12 @@ Do NOT commit .env.local or secrets.
 - Empirical program = Epiphysics (EPhy)
 - Never use "Physics of Metaphysics" (old name)
 - Never use "the framework" when "Epimechanics" is clearer
+
+## Visitor-facing content: only what this project's records support
+Added 2026-11-29 after the owner called invented home page sayings "complete rubbish" and "not actually epiphysics/mechanics related".
+- Every sentence, example, label and quotation a visitor sees must rest on a page or record in this repo (`docs/theory`, `docs/applications`, `docs/research`, `docs/experiments`). Cite the page and lines in the commit or report. If no page supports it, leave it out.
+- Never add proverbs, sayings, slogans, analogies or "everyday" examples of your own. An owner request for "examples" or "sayings" means ones that come from the records. Show candidates with their source and let the owner choose before building.
+- Keep the projects apart. Epimechanics is the theory (`docs/theory`, `docs/applications`). Epiphysics is the empirical program (`docs/experiments`). "The Physics of Common Sense" is a separate book and site: do not borrow its wording, framing or examples here.
+- Use each page's own terms. Do not swap them for friendlier words that change the meaning (for example "habit" for the theory's "deeply held belief").
+- A reviewer must check provenance, not only fit: for each new claim, open the cited page and compare the words. A real phrase that fits loosely is not support.
+- Before building from a short or garbled request, state your reading in one line. If one phrase is unclear, ask or ignore it, never guess.
