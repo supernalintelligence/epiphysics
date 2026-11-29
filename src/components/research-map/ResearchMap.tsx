@@ -25,7 +25,7 @@ function NodeDetails({ node, data }: { node: MapNode; data: ResearchMapData }) {
     <p>Public document · recorded at commit <code title={node.commit}>{node.commit.slice(0, 10)}</code></p>
     <details><summary>Document identity</summary><p className={s.hash}>Content SHA-256: {node.contentHash}<br />Commit: {node.commit}</p></details>
   </div>;
-  if (node.kind === 'claim') return <div className={s.nodeDetails}><p>{EVIDENCE_ORIGINS[evidenceOrigin(data, node.id)].label} · {STATUS_LABELS[node.status]}</p><p>{node.statement}</p></div>;
+  if (node.kind === 'claim') return <div className={s.nodeDetails}><p>{EVIDENCE_ORIGINS[evidenceOrigin(data, node.id)].label} · {STATUS_LABELS[node.status]} · {BASIS_LABELS[node.basis]} basis</p><p>{node.statement}</p></div>;
   return <p className={s.nodeDetails}>Proposed {node.kind}. This catalog label does not establish that an experiment or transformation ran.</p>;
 }
 
@@ -94,7 +94,7 @@ export default function ResearchMap({ data }: { data: ResearchMapData }) {
         <p className={s.eyebrow}>Claims, evidence, and open questions</p>
         <h1>Research map</h1>
         <p className={s.lead}>Follow a claim to its sources, qualifications, and possible next tests.</p>
-        <p className={s.scope}>Published research, measurements on documents, and scripted examples answer different questions. Evidence origin is shown separately from claim status.</p>
+        <p className={s.scope}>Published research, measurements on documents, and scripted examples answer different questions. Evidence origin is shown separately from claim status. Read the statement and its basis together; connections show recorded relationships, not a score of truth or authority.</p>
       </div>
       <section className={s.evidenceOverview} aria-labelledby="evidence-heading">
         <h2 id="evidence-heading">What is in this map?</h2>
