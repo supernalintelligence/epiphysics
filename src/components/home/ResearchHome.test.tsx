@@ -70,7 +70,7 @@ describe('ResearchHome first screen', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     const statuses = within(uses).getAllByRole('article').map(card => card.querySelector('span')?.textContent);
-    expect(statuses).toEqual(['Idea, not yet tested', 'Idea, not yet tested', 'Idea, not yet tested', 'Tested twice, on made-up cases']);
+    expect(statuses).toEqual(['Idea, not yet tested', 'Idea, not yet tested', 'Idea, not yet tested', 'Idea, not yet tested', 'Tested twice, on made-up cases']);
     expect(within(uses).getByText(/twelve made-up cases and then on 24 new ones\. Both runs ended level: neither method did better/)).toBeInTheDocument();
     expect(within(uses).getByRole('link', { name: 'First run: twelve cases' })).toHaveAttribute('href', '/experiments/results/2026-11-26-decision-pilot');
     expect(within(uses).getByRole('link', { name: 'Second run: 24 new cases' })).toHaveAttribute('href', '/experiments/results/2026-11-26-fresh-decision-comparison');
@@ -82,6 +82,20 @@ describe('ResearchHome first screen', () => {
     expect(uses.querySelector('figure, figcaption, blockquote')).toBeNull();
     expect(uses.textContent).not.toMatch(/As people say|Old habits die hard|Hindsight|Better safe than sorry|left hand/);
     everydayUses.forEach(use => expect(use).not.toHaveProperty('saying'));
+  });
+
+  it('states how a person changes in the words of its three source pages', () => {
+    render(<ResearchHome />);
+    const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
+    const card = within(uses).getByRole('heading', { name: 'How a person changes' }).closest('article')!;
+    expect(card.textContent).toMatch(/A person deeply committed to a career identity has a belief state that is hard to shift: in Epimechanics, that belief state has mass\./);
+    expect(card.textContent).toMatch(/An intervention aimed at the dominant part should produce a larger change than an equally intense one aimed at a minor part\./);
+    expect(card.textContent).toMatch(/This is the “unraveling” effect: losing structure speeds up change, which causes further loss\./);
+    expect(card.textContent).not.toMatch(/ego/i);
+    expect(card.querySelector('span')?.textContent).toBe('Idea, not yet tested');
+    expect(within(card).getByRole('link', { name: 'Read about career choices' })).toHaveAttribute('href', '/applications/decision_and_trajectory');
+    expect(within(card).getByRole('link', { name: 'Read the prediction about parts of a belief' })).toHaveAttribute('href', '/theory/05_ontology_and_open_questions');
+    expect(within(card).getByRole('link', { name: 'Read about crisis and unraveling' })).toHaveAttribute('href', '/theory/01_generalized_mechanics');
   });
 
   it('bases the first example on the belief and institution examples of the theory page', () => {
@@ -111,14 +125,14 @@ describe('ResearchHome first screen', () => {
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     expect(uses.textContent).not.toMatch(/borrow/);
     expect(within(uses).getByText(/^Epimechanics uses representations guided by physics\. A representation is a model of the state a thing is in\. It uses the same math as physics, applied to things that aren\u2019t physical objects, such as a belief, an institution or a team\./)).toBeInTheDocument();
-    expect(within(uses).getByText(/Whether the match reflects a deeper identity or a useful formal analogy that captures real but limited structure is still an open question\. Here are four examples\./)).toBeInTheDocument();
+    expect(within(uses).getByText(/Whether the match reflects a deeper identity or a useful formal analogy that captures real but limited structure is still an open question\. Here are five examples\./)).toBeInTheDocument();
   });
 
   it('points to the everyday examples from the top of the page', () => {
     render(<ResearchHome />);
-    expect(screen.getByRole('link', { name: 'See four everyday examples' })).toHaveAttribute('href', '#everyday-uses');
-    const hero = screen.getByRole('link', { name: 'See four everyday examples' }).closest('p')!;
-    expect(hero.textContent).toBe('It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team\u2019s effort goes. See four everyday examples.');
+    expect(screen.getByRole('link', { name: 'See five everyday examples' })).toHaveAttribute('href', '#everyday-uses');
+    const hero = screen.getByRole('link', { name: 'See five everyday examples' }).closest('p')!;
+    expect(hero.textContent).toBe('It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team\u2019s effort goes. See five everyday examples.');
     expect(document.body.textContent).not.toMatch(/borrow|old habit/);
   });
 });

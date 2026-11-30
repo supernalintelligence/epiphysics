@@ -23,6 +23,18 @@ export const everydayUses = [
     linkLabel: 'Read about mass and resistance to change',
   },
   {
+    id: 'changing-person',
+    status: 'Idea, not yet tested',
+    title: 'How a person changes',
+    body: 'A person deeply committed to a career identity has a belief state that is hard to shift: in Epimechanics, that belief state has mass. A belief’s mass is predicted to split into parts that can be measured separately, such as identity integration, social reinforcement and emotional valence. An intervention aimed at the dominant part should produce a larger change than an equally intense one aimed at a minor part. A person in crisis who is losing support structures speeds through change faster than external forces alone would predict. This is the “unraveling” effect: losing structure speeds up change, which causes further loss.',
+    href: '/applications/decision_and_trajectory',
+    linkLabel: 'Read about career choices',
+    moreLinks: [
+      { href: '/theory/05_ontology_and_open_questions', label: 'Read the prediction about parts of a belief' },
+      { href: '/theory/01_generalized_mechanics', label: 'Read about crisis and unraveling' },
+    ],
+  },
+  {
     id: 'team-effort',
     status: 'Idea, not yet tested',
     title: 'Where a team’s effort goes',
@@ -45,7 +57,7 @@ export const everydayUses = [
     body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two compact ways of keeping the same records, using pretend credits and no real money. It ran twice, first on twelve made-up cases and then on 24 new ones. Both runs ended level: neither method did better.',
     href: '/experiments/control-exchange-decision-pilot',
     linkLabel: 'Read how the test works',
-    results: [
+    moreLinks: [
       { href: '/experiments/results/2026-11-26-decision-pilot', label: 'First run: twelve cases' },
       { href: '/experiments/results/2026-11-26-fresh-decision-comparison', label: 'Second run: 24 new cases' },
     ],
@@ -62,7 +74,7 @@ export default function ResearchHome() {
           <p className={s.eyebrow}>What is Epiphysics?</p>
           <h1 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h1>
           <p className={s.lead}>You can describe the same team, company or machine in many ways. Epiphysics is an open research project that tests which description helps predict what happens next.</p>
-          <p className={s.intro}>It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team’s effort goes. <a href="#everyday-uses">See four everyday examples</a>.</p>
+          <p className={s.intro}>It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team’s effort goes. <a href="#everyday-uses">See five everyday examples</a>.</p>
           <ol className={s.glance} aria-label="How a test works">
             <li><strong>Write the prediction down first.</strong></li>
             <li><strong>Wait for the real outcome.</strong></li>
@@ -94,13 +106,13 @@ export default function ResearchHome() {
       </section>
       <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Where these ideas apply</h2>
-        <p className={s.intro}>Epimechanics uses representations guided by physics. A representation is a model of the state a thing is in. It uses the same math as physics, applied to things that aren’t physical objects, such as a belief, an institution or a team. Then it asks whether those representations help describe everyday things. Whether the match reflects a deeper identity or a useful formal analogy that captures real but limited structure is still an open question. Here are four examples. Each one is an idea to test or a test in progress.</p>
+        <p className={s.intro}>Epimechanics uses representations guided by physics. A representation is a model of the state a thing is in. It uses the same math as physics, applied to things that aren’t physical objects, such as a belief, an institution or a team. Then it asks whether those representations help describe everyday things. Whether the match reflects a deeper identity or a useful formal analogy that captures real but limited structure is still an open question. Here are five examples. Each one is an idea to test or a test in progress.</p>
         <div className={s.useGrid}>
           {everydayUses.map(use => <article className={s.useCard} key={use.id}>
             <span className={s.workStatus}>{use.status}</span>
             <h3>{use.title}</h3>
             <p>{use.body}</p>
-            <div className={s.useLinks}><Link href={use.href}>{use.linkLabel}</Link>{use.results?.map(r => <Link key={r.href} href={r.href}>{r.label}</Link>)}</div>
+            <div className={s.useLinks}><Link href={use.href}>{use.linkLabel}</Link>{use.moreLinks?.map(r => <Link key={r.href} href={r.href}>{r.label}</Link>)}</div>
           </article>)}
         </div>
         <Link className={s.secondary} href="/applications">See every application</Link>
