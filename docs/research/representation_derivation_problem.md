@@ -1,4 +1,23 @@
-# The Representation Derivation Problem
+---
+title: "The Representation Derivation Problem"
+description: >-
+  Core unsolved problem: given a system's raw observations, can epimechanics
+  derive what the state variables should be, rather than analyse a
+  representation someone hands it?
+date: 2026-03-29T00:00:00.000Z
+draft: false
+author:
+  name: "Epiphysics"
+contentType: article
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+feedback:
+  enabled: true
+---
 
 **Date:** 2026-03-29
 **Status:** Core unsolved problem

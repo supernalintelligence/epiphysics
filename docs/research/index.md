@@ -46,6 +46,7 @@ Key documents:
 | [Assessment & Next Steps](./scratch-pad/ASSESSMENT_AND_NEXT_STEPS_2026-03-30.md) | Active | Current priorities and honest assessment |
 | [Autoresearch Connection](./scratch-pad/autoresearch_autocausal_connection.md) | Core | Karpathy's autoresearch as auto-causal loop pattern |
 | [Carrying Capacity and X](./scratch-pad/carrying_capacity_and_X.md) | Core | Model capacity bounded by data structure |
+| [The Representation Derivation Problem](./representation_derivation_problem.md) | Unsolved | Can epimechanics derive the state variables from raw observations? |
 
 ### ML Bridge (Exploratory)
 
@@ -54,16 +55,16 @@ Key documents:
 | [Causal Representation Learning](./scratch-pad/causal_representation_learning_connection.md) | Exploratory | Connection to Schölkopf, Greydanus, Brunton |
 | [Autoregressive & Causality](./scratch-pad/autoregressive_causality_connection.md) | Exploratory | Why AR models respect causal structure |
 | [Attention as Coupling](./scratch-pad/attention_as_causal_coupling.md) | Hypothesis | Attention matrix as learned coupling tensor |
-| [Coupling Mechanisms](./causal_coupling_mechanisms_hypothesis.md) | Hypothesis | Attention as one mechanism among many |
+| [Causal Coupling Mechanisms: A Hypothesis Space](./causal_coupling_mechanisms_hypothesis.md) | Hypothesis | Attention as one mechanism among many |
 
 ### Measurement (Unvalidated)
 
 | Document | Status | Description |
 |----------|--------|-------------|
-| [Measures of Causality](./measures_of_causality_autocausality.md) | Unvalidated | Proposed measures — need testing |
+| [Measures of Causality and Auto-Causality](./measures_of_causality_autocausality.md) | Unvalidated | Proposed measures — need testing |
 | [Model Topology Theory](./scratch-pad/model_topology_theory.md) | Speculative | Topological invariants — ambitious, ungrounded |
-| [Benchmark Analysis Program](./benchmark_causal_analysis_program.md) | Planned | Historical validation approach |
-| [Empirical Validation Proposal](./empirical_validation_proposal.md) | Planned | Full experimental design |
+| [Benchmark Causal Analysis Program](./benchmark_causal_analysis_program.md) | Planned | Historical validation approach |
+| [Empirical Validation of Epimechanics: A Research Proposal](./empirical_validation_proposal.md) | Planned | Full experimental design |
 
 ### Earlier Work
 
