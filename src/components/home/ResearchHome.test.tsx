@@ -88,9 +88,9 @@ describe('ResearchHome first screen', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     const card = within(uses).getByRole('heading', { name: 'How a person changes' }).closest('article')!;
-    expect(card.textContent).toMatch(/A person deeply committed to a career identity has a belief state that is hard to shift: in Epimechanics, that belief state has mass\./);
-    expect(card.textContent).toMatch(/An intervention aimed at the dominant part should produce a larger change than an equally intense one aimed at a minor part\./);
-    expect(card.textContent).toMatch(/This is the “unraveling” effect: losing structure speeds up change, which causes further loss\./);
+    expect(card.querySelector('p')?.textContent).toBe(
+      "A person deeply committed to a career identity has a peaked belief state, with the odds piled on a few outcomes, that is hard to shift. In Epimechanics, that belief state has mass. Epimechanics predicts that a belief\u2019s mass decomposes into components that can be measured independently, such as identity integration, social reinforcement and emotional valence. It predicts that an intervention targeting the dominant component produces a larger change than an equally intense one targeting a minor component. It also predicts that a person in crisis who is simultaneously losing support structures, and so losing mass, accelerates through state space (the range of possible states) faster than external forces alone would predict. This \u201cunraveling\u201d effect is a positive feedback loop: losing structure causes faster change, which causes further structure loss.",
+    );
     expect(card.textContent).not.toMatch(/ego/i);
     expect(card.querySelector('span')?.textContent).toBe('Idea, not yet tested');
     expect(within(card).getByRole('link', { name: 'Read about career choices' })).toHaveAttribute('href', '/applications/decision_and_trajectory');
