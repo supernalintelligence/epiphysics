@@ -91,7 +91,7 @@ describe('ResearchHome first screen', () => {
     expect(card.textContent).toMatch(/In physics, a body with more mass needs more force to speed up, slow down or turn at the same rate\./);
     expect(card.textContent).toMatch(/In Epimechanics, a force is any influence that changes the momentum of a system, its tendency to continue along its current trajectory\. An argument that shifts someone’s rate of belief revision is a force\./);
     expect(card.textContent).toMatch(/Epimechanics gives a deeply held belief a high mass, because it\u2019s tied to many other things: a person\u2019s identity, memories, emotional ties, habits and social commitments\./);
-    expect(card.textContent).toMatch(/\u201cInstitutional inertia\u201d maps to high mass too: the institution resists change because its auto-causal events, the ones that keep it going, are dense and tightly coupled\. A new startup has low mass and can change course quickly\. As it grows, it gets harder to redirect\./);
+    expect(card.textContent).toMatch(/\u201cInstitutional inertia\u201d maps to high mass too: an institution resists state change because its auto-causal events, the ones that keep it going, are dense and tightly coupled\. A new startup has low mass and can change course quickly\. As it grows, it gets harder to redirect\./);
     expect(card.querySelector('span')?.textContent).toBe('Idea, not yet tested');
     expect(within(card).getByRole('link', { name: 'Read about mass and resistance to change' })).toHaveAttribute('href', '/theory/01_generalized_mechanics');
     expect(uses.textContent).not.toMatch(/old habit/);
