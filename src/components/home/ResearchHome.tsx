@@ -18,7 +18,7 @@ export const everydayUses = [
     id: 'belief-mass',
     status: 'Idea, not yet tested',
     title: 'Why a deeply held belief is hard to change',
-    body: 'In physics, a body with more mass is harder to speed up, slow down or turn. Epimechanics gives a deeply held belief a high mass, because it’s tied to many other things: a person’s identity, memories, emotional ties, habits and social commitments. To change the belief, all of those links have to change at once. An institution’s inertia works the same way. A new startup has low mass and can change course quickly. As it grows, it gets harder to redirect.',
+    body: 'In physics, a body with more mass needs more force to speed up, slow down or turn. In Epimechanics, a force is any influence that changes a thing’s tendency to stay on its current path, such as an argument that shifts how fast someone revises a belief. Epimechanics gives a deeply held belief a high mass, because it’s tied to many other things: a person’s identity, memories, emotional ties, habits and social commitments. To change the belief, all of those links have to change at once. “Institutional inertia” maps to high mass too: an institution resists change because the events that keep it going are dense and tightly connected. A new startup has low mass and can change course quickly. As it grows, it gets harder to redirect.',
     href: '/theory/01_generalized_mechanics',
     linkLabel: 'Read about mass and resistance to change',
   },

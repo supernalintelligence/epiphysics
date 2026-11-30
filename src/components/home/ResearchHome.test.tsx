@@ -88,9 +88,10 @@ describe('ResearchHome first screen', () => {
     render(<ResearchHome />);
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     const card = within(uses).getByRole('heading', { name: 'Why a deeply held belief is hard to change' }).closest('article')!;
-    expect(card.textContent).toMatch(/In physics, a body with more mass is harder to speed up, slow down or turn\./);
+    expect(card.textContent).toMatch(/In physics, a body with more mass needs more force to speed up, slow down or turn\./);
+    expect(card.textContent).toMatch(/In Epimechanics, a force is any influence that changes a thing’s tendency to stay on its current path, such as an argument that shifts how fast someone revises a belief\./);
     expect(card.textContent).toMatch(/Epimechanics gives a deeply held belief a high mass, because it\u2019s tied to many other things: a person\u2019s identity, memories, emotional ties, habits and social commitments\./);
-    expect(card.textContent).toMatch(/An institution\u2019s inertia works the same way\. A new startup has low mass and can change course quickly\. As it grows, it gets harder to redirect\./);
+    expect(card.textContent).toMatch(/\u201cInstitutional inertia\u201d maps to high mass too: an institution resists change because the events that keep it going are dense and tightly connected\. A new startup has low mass and can change course quickly\. As it grows, it gets harder to redirect\./);
     expect(card.querySelector('span')?.textContent).toBe('Idea, not yet tested');
     expect(within(card).getByRole('link', { name: 'Read about mass and resistance to change' })).toHaveAttribute('href', '/theory/01_generalized_mechanics');
     expect(uses.textContent).not.toMatch(/old habit/);
