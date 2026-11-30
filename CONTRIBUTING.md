@@ -25,7 +25,7 @@ If you're an AI agent: read [AGENTS.md](./AGENTS.md) for the full technical guid
 
 **AI contribution standards:**
 - Use status labels consistently: ✅ Proved, ⚠️ Conditional, ❌ Conjecture
-- Include audit trails for significant changes (see `docs/research/audits/`)
+- Include audit trails for significant changes (see `docs/research/scratch-pad/audits/`)
 - Distinguish mathematical claims from motivational text
 - Flag circularity risks explicitly
 - Cross-reference notation when connecting papers
