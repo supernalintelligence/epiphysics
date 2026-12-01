@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "record_type": "paper_entity_representation",
+  "status": "curated_reading_not_runtime_import",
+  "request": "Convert and detail the downloaded paper; summarize its relationship to Epiphysics while representing the entities of other research faithfully.",
+  "source": {
+    "id": "egt:paper",
+    "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+    "author": "OpenAI",
+    "declared_publication_date": "2026-11-24",
+    "read_on": "2026-12-01",
+    "pdf_pages": 86,
+    "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+    "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+    "local_source_record": ".supernal-local/papers/euclidean-tensor-geometry/paper.pdf",
+    "local_text_record": ".supernal-local/papers/euclidean-tensor-geometry/paper.txt",
+    "text_sha256": "56bfc9b5acd02e2f4d5d81d65ef8227ecf033da78cf9c7e7994b16cb75b2d0a5",
+    "local_capture_recorded_at": "2026-12-01T18:09:05.455153+00:00",
+    "assurance": "Local file identity and source locations, not independent timestamp or proof verification."
+  },
+  "nodes": [
+    {
+      "id": "egt:field",
+      "kind": "parameter",
+      "name": "Coefficient field k",
+      "definition": "Field containing tensor entries. Distinct from the real Hilbert placement space.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          2,
+          7
+        ]
+      },
+      "constraints": [
+        "any field"
+      ]
+    },
+    {
+      "id": "egt:hilbert",
+      "kind": "parameter",
+      "name": "Placement space K",
+      "definition": "Real Hilbert space in the manuscript main theorem.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          2,
+          27,
+          28
+        ]
+      },
+      "constraints": [
+        "real inner-product geometry"
+      ]
+    },
+    {
+      "id": "egt:party",
+      "kind": "entity_type",
+      "name": "Party",
+      "definition": "A member of a finite index-grouping set J with a local finite-dimensional vector space.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "egt:tensor",
+      "kind": "entity_type",
+      "name": "Tensor T",
+      "definition": "A tensor over k with specified ordered local factors and a coefficient or support rule.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          7
+        ]
+      },
+      "required_fields": [
+        "field",
+        "ordered_factors",
+        "dimensions",
+        "coefficient_rule"
+      ]
+    },
+    {
+      "id": "egt:leg",
+      "kind": "entity_type",
+      "name": "Tensor leg",
+      "definition": "An indexed factor with its own dimension. Multiple legs may be grouped at a party or site.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "egt:site",
+      "kind": "entity_type",
+      "name": "Site",
+      "definition": "A position in the spectral or Hilbert space; not synonymous with a tensor or a social actor.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "egt:placement",
+      "kind": "representation",
+      "name": "Placement x",
+      "definition": "Assignment of the tensor indices to sites while keeping its coefficient array fixed.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          8,
+          27
+        ]
+      },
+      "required_fields": [
+        "tensor_id",
+        "leg_to_site",
+        "metric_context"
+      ]
+    },
+    {
+      "id": "egt:label",
+      "kind": "entity_type",
+      "name": "Shared q-valued label",
+      "definition": "One basis-label identity copied at marked ports, with coefficients zero unless the marked labels agree.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          7,
+          23
+        ]
+      },
+      "required_fields": [
+        "label_id",
+        "dimension",
+        "participating_ports",
+        "equality_constraint"
+      ]
+    },
+    {
+      "id": "egt:diagonal",
+      "kind": "entity_type",
+      "name": "Diagonal tensor Delta_S(q)",
+      "definition": "Sum over j of the tensor product of e_j at all sites in S; carries one common q-valued label.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          1,
+          7,
+          25
+        ]
+      }
+    },
+    {
+      "id": "egt:wire",
+      "kind": "entity_type",
+      "name": "Wire E_ab(q)",
+      "definition": "Two-site diagonal tensor. A binary wire is e_0 tensor e_0 plus e_1 tensor e_1.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          1,
+          7
+        ]
+      }
+    },
+    {
+      "id": "egt:spectral_point",
+      "kind": "measure",
+      "name": "Spectral point F",
+      "definition": "A normalized nonnegative tensor invariant additive on direct sums, multiplicative on tensor products and monotone under local restriction.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          7
+        ]
+      },
+      "laws": [
+        "F(0)=0",
+        "F(1)=1",
+        "F(X direct_sum Y)=F(X)+F(Y)",
+        "F(X tensor_product Y)=F(X)*F(Y)",
+        "X<=Y implies F(X)<=F(Y)"
+      ]
+    },
+    {
+      "id": "egt:price",
+      "kind": "measure",
+      "name": "Spectral price H",
+      "definition": "Scaled base-two logarithm of a compatible spectral point; the scale on finite positive-diameter S is W(S) in Theorem 1.1.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          2,
+          8
+        ]
+      },
+      "zero_tensor_price": {
+        "kind": "negative_infinity"
+      },
+      "nonzero_single_site_price": 0,
+      "interpretation": "Mathematical resource measure; no monetary or empirical information-cost identification is supplied."
+    },
+    {
+      "id": "egt:mean_width",
+      "kind": "measure",
+      "name": "Normalized mean width W",
+      "definition": "Mean projected width normalized so a segment has its length; W(S)=sqrt(2*pi)*E[max_s <g,s>].",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          1,
+          25,
+          27
+        ]
+      },
+      "constraints": [
+        "finite nonempty site set",
+        "Gaussian in a finite-dimensional span",
+        "convex hull determines the value"
+      ]
+    },
+    {
+      "id": "egt:spectral_space",
+      "kind": "entity_type",
+      "name": "Spectral space",
+      "definition": "Metric space with compatible prices for all finite placements satisfying the spectral rules and wire-distance condition.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "egt:spectral_flat",
+      "kind": "entity_type",
+      "name": "Spectral flat",
+      "definition": "A Euclidean space carrying compatible spectral prices, or an isometric copy within a spectral space.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "id": "egt:network",
+      "kind": "entity_type",
+      "name": "Tensor network",
+      "definition": "Local tensors with connected ports, evaluated by summing internal labels and multiplying local entries.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          30,
+          31
+        ]
+      },
+      "required_fields": [
+        "local_tensors",
+        "ports",
+        "wire_labels",
+        "boundary_ports",
+        "evaluation_rule"
+      ]
+    },
+    {
+      "id": "egt:catalyst",
+      "kind": "entity_type",
+      "name": "Borrowed identity wires I",
+      "definition": "Auxiliary wires whose return is included in the exact target f tensor I and whose ports count in size.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          5,
+          31
+        ]
+      }
+    },
+    {
+      "id": "egt:error",
+      "kind": "measure",
+      "name": "Spectral error gap D",
+      "definition": "H(X-f tensor I)<=H(I)-D in each prescribed frame. This is an algebraic error condition, not a failure probability.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          31
+        ]
+      }
+    },
+    {
+      "id": "egt:tagged_permutation",
+      "kind": "entity_type",
+      "name": "Tagged permutation tensor",
+      "definition": "Indicator that addresses are a permutation and each record payload matches the indexed input payload.",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          31
+        ]
+      },
+      "required_fields": [
+        "address_width_h",
+        "payload_width_w",
+        "ordered_payloads",
+        "address_payload_records"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "egt:restriction",
+      "name": "Local restriction",
+      "input": "egt:tensor",
+      "output": "egt:tensor",
+      "direction": "Y -> X, written X <= Y",
+      "rule": "One local linear map per party. H(X)<=H(Y) at the compatible placement.",
+      "pdf_pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "id": "egt:tensor_product",
+      "name": "Tensor product",
+      "inputs": [
+        "egt:tensor",
+        "egt:tensor"
+      ],
+      "output": "egt:tensor",
+      "rule": "Group corresponding factors at each party; F multiplies and H adds.",
+      "pdf_pages": [
+        7
+      ]
+    },
+    {
+      "id": "egt:direct_sum",
+      "name": "Direct sum",
+      "inputs": [
+        "egt:tensor",
+        "egt:tensor"
+      ],
+      "output": "egt:tensor",
+      "rule": "Separate local blocks at every party; F adds. H is a scaled log-sum-exp, not the sum of prices.",
+      "pdf_pages": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "egt:ordinary_sum",
+      "name": "Ordinary sum",
+      "inputs": [
+        "egt:tensor",
+        "egt:tensor"
+      ],
+      "output": "egt:tensor",
+      "rule": "Requires the same output spaces. H(sum_i T_i)<=max_i H(T_i)+W(S)*log2(m) in the Euclidean price system, for positive-diameter support and m terms.",
+      "pdf_pages": [
+        3,
+        9
+      ]
+    },
+    {
+      "id": "egt:contract",
+      "name": "Port contraction",
+      "input": "egt:network",
+      "output": "egt:tensor",
+      "rule": "Sum over matching internal labels with the declared bilinear contraction; retained boundary determines the output.",
+      "pdf_pages": [
+        1,
+        7,
+        9,
+        31
+      ]
+    },
+    {
+      "id": "egt:move_leg",
+      "name": "Move an index",
+      "inputs": [
+        "egt:tensor",
+        "egt:wire"
+      ],
+      "output": "egt:tensor",
+      "rule": "Wire-assisted transport preserves the coefficient array; absolute price change is bounded by sum_i d(x_i,y_i)*log2(q_i).",
+      "pdf_pages": [
+        8
+      ]
+    },
+    {
+      "id": "egt:copy_label",
+      "name": "Copy an existing common label",
+      "input": "egt:tensor",
+      "output": "egt:tensor",
+      "rule": "Under the marked shared-label hypothesis, H(Tprime)<=H(T)+(W(I union {z})-W(I))*log2(q) on a Euclidean flat. Inside conv(I), price is unchanged.",
+      "pdf_pages": [
+        23,
+        27
+      ]
+    },
+    {
+      "id": "egt:substitute",
+      "name": "Substitute approximate gates",
+      "input": "egt:network",
+      "output": "egt:network",
+      "rule": "Under Lemma 8.2 frame and exposed-port conditions, resulting gap is at least min(D,D_1,...,D_m)-2*k*m. Here k is frame dimension, not the coefficient-field symbol.",
+      "pdf_pages": [
+        31
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "egt:theorem_1_1",
+      "kind": "reported_theorem",
+      "title": "Compatible Euclidean tensor prices",
+      "quantifiers": "Every field and every real Hilbert space; finite tensors and finite placements.",
+      "conclusion": "There exists a compatible H with binary-wire distance, shared-label mean-width formula, and isometry/dilation properties.",
+      "pdf_pages": [
+        2
+      ],
+      "depends_on": [
+        "egt:theorem_1_2",
+        "egt:theorem_5_3",
+        "egt:theorem_6_1"
+      ]
+    },
+    {
+      "id": "egt:theorem_1_2",
+      "kind": "reported_theorem",
+      "title": "Flats of every finite dimension",
+      "quantifiers": "Every field; every positive finite dimension.",
+      "conclusion": "A spectral flat exists in each such dimension.",
+      "pdf_pages": [
+        3,
+        29,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "proof_strategy": "Contradict a maximal flat dimension through cube exclusion, compression and diagonalization.",
+      "depends_on": []
+    },
+    {
+      "id": "egt:theorem_5_3",
+      "kind": "reported_theorem",
+      "title": "Mean width of a shared label",
+      "quantifiers": "A whole Euclidean space embeds isometrically in a spectral space; finite nonempty V in that flat.",
+      "conclusion": "delta(V)=W(V); H(Delta_V(q))=W(V)*log2(q).",
+      "pdf_pages": [
+        25,
+        26,
+        27
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "egt:theorem_6_1",
+      "kind": "reported_theorem",
+      "title": "Isometry-invariant Hilbert-space prices",
+      "quantifiers": "A field with spectral flats in every finite dimension; real Hilbert space K; nonzero finite tensor T.",
+      "conclusion": "A compatible price system exists with joint convexity, dependence only on labeled distances, and nonnegative homogeneity.",
+      "pdf_pages": [
+        27,
+        28,
+        29
+      ],
+      "depends_on": [
+        "egt:theorem_5_3"
+      ],
+      "flat_existence_assumption_discharged_by": "egt:theorem_1_2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "egt:figure_1_shared",
+      "status": "source_example",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          2
+        ],
+        "figure": 1
+      },
+      "sites": [
+        "A",
+        "B",
+        "C"
+      ],
+      "geometry": "triangle of perimeter P",
+      "tensor": "egt:diagonal",
+      "label_instances": [
+        {
+          "id": "i",
+          "dimension": 2,
+          "ports": [
+            "A.i",
+            "B.i",
+            "C.i"
+          ]
+        }
+      ],
+      "local_dimensions": {
+        "A": 2,
+        "B": 2,
+        "C": 2
+      },
+      "coefficient_rule": "1 when A.i=B.i=C.i; 0 otherwise",
+      "price": "P/2",
+      "epiphysics_preservation_requirement": "One three-party equality relation; do not replace it by three independent labels."
+    },
+    {
+      "id": "egt:figure_1_independent",
+      "status": "source_example",
+      "source": {
+        "document": "egt:paper",
+        "pdf_pages": [
+          2
+        ],
+        "figure": 1
+      },
+      "sites": [
+        "A",
+        "B",
+        "C"
+      ],
+      "geometry": "same triangle of perimeter P",
+      "tensor": "tensor product of three egt:wire instances",
+      "label_instances": [
+        {
+          "id": "i_AB",
+          "dimension": 2,
+          "ports": [
+            "A.ab",
+            "B.ab"
+          ]
+        },
+        {
+          "id": "j_BC",
+          "dimension": 2,
+          "ports": [
+            "B.bc",
+            "C.bc"
+          ]
+        },
+        {
+          "id": "k_CA",
+          "dimension": 2,
+          "ports": [
+            "C.ca",
+            "A.ca"
+          ]
+        }
+      ],
+      "local_dimensions": {
+        "A": 4,
+        "B": 4,
+        "C": 4
+      },
+      "coefficient_rule": "1 when the two ends of each wire agree; no equality is imposed between different wire labels",
+      "price": "P",
+      "epiphysics_preservation_requirement": "Three distinct label identities and two binary legs per site; local dimensions are derived by grouping those legs."
+    }
+  ],
+  "formalization_scope": {
+    "basis": "maintainer_report",
+    "inspected_on": "2026-12-01",
+    "url": "https://github.com/openai/math/blob/main/lean/docs/379.md",
+    "reported_covered": "Finite-dimensional Euclidean price construction and mean-width result with the documented chart hypotheses.",
+    "reported_unformalized": "Extension to infinite-dimensional real Hilbert spaces.",
+    "local_lean_check": "not_run"
+  },
+  "epiphysics_mappings": [
+    {
+      "native": "egt:tensor",
+      "proposed_role": "represented mathematical object",
+      "status": "proposed_mapping",
+      "preserve": [
+        "field",
+        "factors",
+        "dimensions",
+        "coefficient_rule"
+      ]
+    },
+    {
+      "native": "egt:placement",
+      "proposed_role": "view of the same object",
+      "status": "proposed_mapping",
+      "preserve": [
+        "tensor identity",
+        "index assignment",
+        "geometry"
+      ]
+    },
+    {
+      "native": "egt:restriction",
+      "proposed_role": "admissible representation transformation",
+      "status": "proposed_mapping",
+      "preserve": [
+        "local linearity",
+        "direction",
+        "input/output types"
+      ]
+    },
+    {
+      "native": "egt:price",
+      "proposed_role": "typed constrained measure",
+      "status": "proposed_mapping",
+      "must_not_identify_with": [
+        "money",
+        "economic utility",
+        "empirical latency",
+        "Shannon entropy",
+        "physical mass"
+      ]
+    },
+    {
+      "native": "egt:label",
+      "proposed_role": "multiway relation instance with named ports",
+      "status": "proposed_mapping",
+      "preserve": [
+        "common identity versus independent identities",
+        "dimension",
+        "equality constraints"
+      ]
+    }
+  ],
+  "verification": {
+    "paper_proof_audit": "not_performed",
+    "new_research_experiments": "none",
+    "public_graph_import": "not_performed",
+    "json_structure_check": "passed: unique IDs, references, page ranges, example port dimensions, source hashes and 86 extracted pages; no theorem proof or domain experiment checked"
+  },
+  "proposed_checks": [
+    "Preserve Figure 1 label sharing and local factor dimensions.",
+    "Distinguish tensor product, direct sum and ordinary sum.",
+    "Preserve restriction direction Y to X.",
+    "Check wire and triangle formulas only under their stated assumptions.",
+    "Keep zero-tensor negative-infinity price separate from nonzero local zero price.",
+    "Keep external theorems, maintainer formalization reports and Epiphysics mappings as distinct assertions."
+  ],
+  "dependency_coverage": "Selected headline relationships only; empty dependency lists do not assert proof independence."
+}
