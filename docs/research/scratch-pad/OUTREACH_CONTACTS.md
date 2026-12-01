@@ -1,5 +1,7 @@
 # Epiphysics Outreach & Review Partners
 
+Email addresses were removed from this public file on 2026-11-30. The owner keeps them privately.
+
 **Purpose:** Phase-release strategy for epiphysics — building allies for review, partnership, and eventual Nature-tier publication.
 
 **Unique angles:**
@@ -18,8 +20,8 @@ These researchers work on exactly the problems epiphysics addresses.
 
 | Name | Affiliation | Email | Why Contact |
 |------|-------------|-------|-------------|
-| **Rafael Sorkin** | Perimeter Institute | rsorkin@perimeterinstitute.ca | Founded causal set theory; direct theoretical overlap |
-| **Fay Dowker** | Imperial College London | f.dowker@imperial.ac.uk | Causal sets + consciousness; cause-plex connects |
+| **Rafael Sorkin** | Perimeter Institute | (kept privately) | Founded causal set theory; direct theoretical overlap |
+| **Fay Dowker** | Imperial College London | (kept privately) | Causal sets + consciousness; cause-plex connects |
 | **Jonathan Gorard** | Wolfram Institute | (via wolframphysics.org) | Hypergraph rewriting, multiway systems; closest technical match |
 | **Stephen Wolfram** | Wolfram Research | (via wolfram.com/contact) | Computational physics, could amplify significantly |
 
@@ -27,17 +29,17 @@ These researchers work on exactly the problems epiphysics addresses.
 
 | Name | Affiliation | Email | Why Contact |
 |------|-------------|-------|-------------|
-| **Lucien Hardy** | Perimeter Institute | lhardy@perimeterinstitute.ca | Pioneered QM reconstruction; would understand U(1) derivation |
-| **Giulio Chiribella** | Oxford / HKU | giulio@cs.hku.hk | Informational QM derivation; direct technical connection |
-| **Markus Müller** | IQOQI Vienna | markus.mueller@oeaw.ac.at | QM from information principles |
-| **Robert Spekkens** | Perimeter Institute | rspekkens@perimeterinstitute.ca | Operational quantum foundations |
+| **Lucien Hardy** | Perimeter Institute | (kept privately) | Pioneered QM reconstruction; would understand U(1) derivation |
+| **Giulio Chiribella** | Oxford / HKU | (kept privately) | Informational QM derivation; direct technical connection |
+| **Markus Müller** | IQOQI Vienna | (kept privately) | QM from information principles |
+| **Robert Spekkens** | Perimeter Institute | (kept privately) | Operational quantum foundations |
 
 ### Quantum Gravity / Foundations
 
 | Name | Affiliation | Email | Why Contact |
 |------|-------------|-------|-------------|
-| **Carlo Rovelli** | Aix-Marseille / Perimeter | rovelli.carlo@gmail.com | Loop QG founder; relational interpretation aligns |
-| **Lee Smolin** | Perimeter Institute | lsmolin@perimeterinstitute.ca | Energetic causal sets; direct overlap |
+| **Carlo Rovelli** | Aix-Marseille / Perimeter | (kept privately) | Loop QG founder; relational interpretation aligns |
+| **Lee Smolin** | Perimeter Institute | (kept privately) | Energetic causal sets; direct overlap |
 | **Sean Carroll** | Johns Hopkins | (via preposterousuniverse.com) | Foundations + public reach; could amplify |
 
 ---
@@ -48,9 +50,9 @@ These researchers work on AI-assisted scientific discovery — the meta-story.
 
 | Name | Affiliation | Email | Why Contact |
 |------|-------------|-------|-------------|
-| **Max Tegmark** | MIT | tegmark@mit.edu | AI Feynman, AI safety; human-AI science collaboration |
+| **Max Tegmark** | MIT | (kept privately) | AI Feynman, AI safety; human-AI science collaboration |
 | **Miles Cranmer** | Cambridge | (via astroautomata.com) | Symbolic regression, AI physics discovery |
-| **Yoshua Bengio** | Mila | yoshua.bengio@mila.quebec | AI + science; GFlowNets for discovery |
+| **Yoshua Bengio** | Mila | (kept privately) | AI + science; GFlowNets for discovery |
 
 ---
 
