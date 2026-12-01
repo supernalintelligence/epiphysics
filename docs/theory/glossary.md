@@ -137,7 +137,11 @@ The duration over which an entity maintains causal coherence — the integral of
 
 ## Non-Local Time ($T_{\text{nonlocal}}$)
 
-Total causal influence-time across all substrates an entity has affected — the integral of its representational footprint $R(E,t)$ over all time. The "how long does an entity matter" measure. Defined in [Part 4: Time and Soul](./04_time_and_soul.md).
+Total causal influence-time across all substrates an entity has affected — the integral of its representational footprint $R(E,t)$ over all time. Distinct from the non-local duration $\tau_{\text{nonlocal}}$. Defined in [Part 4: Time and Soul](./04_time_and_soul.md).
+
+## Non-Local Duration ($\tau_{\text{nonlocal}}$)
+
+The temporal extent over which an entity's footprint remains nonzero: $\tau_{\text{nonlocal}}(E) = \mu(\{t : \|\mathbf{R}(E,t)\| > \varepsilon\})$, with $\varepsilon > 0$ a small threshold. A scalar duration that answers "for how long did this entity matter?". Distinct from the non-local time integral $T_{\text{nonlocal}}$. Defined in [Part 4: Time and Soul](./04_time_and_soul.md).
 
 ## Agency ($A$)
 
