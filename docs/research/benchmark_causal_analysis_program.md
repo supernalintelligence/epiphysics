@@ -1,4 +1,24 @@
-# Benchmark Causal Analysis Program
+---
+title: "Benchmark Causal Analysis Program"
+description: >-
+  Research program design: extract causal structure metrics from public
+  benchmarks, classify architectures by what causal structures they can
+  represent, and test whether models that match dataset causality perform
+  better.
+date: 2026-03-29T00:00:00.000Z
+draft: false
+author:
+  name: "Epiphysics"
+contentType: article
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+feedback:
+  enabled: true
+---
 
 **Date:** 2026-03-29
 **Status:** Research program design — extract predictions from existing public data
