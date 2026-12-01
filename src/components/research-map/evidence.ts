@@ -13,7 +13,7 @@ export type EvidenceOrigin = keyof typeof EVIDENCE_ORIGINS;
 
 // Curator annotations for this exact public export. Keep the source catalog and
 // its evidence edges unchanged. A different export requires a new origin review.
-export const REVIEWED_PAYLOAD_HASH = '40cc3fefe6e45f5949fab81d86c111c766d5dd0042d604d56410cddebe4d7be2';
+export const REVIEWED_PAYLOAD_HASH = 'c3c0b470963e7ce62a1701dea48e8e7ecb76f46a2f57397937b3903d721c2ab5';
 export const REVIEWED_ORIGINS: Readonly<Record<string, EvidenceOrigin>> = {
   claim_concentration: 'hypothesis',
   claim_decision_information_result: 'simulation',

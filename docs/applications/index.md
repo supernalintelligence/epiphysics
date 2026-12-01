@@ -95,7 +95,7 @@ Applications to AI systems, scaling laws, and digital entities.
 | **Perverse Incentives as Field Distortion** | Misaligned reward = distorted potential landscape $V(X)$; entities optimize for the wrong attractor | Planned | [Perverse Incentives of AI Agents](https://www.ian.ceo/musings/the_future/intelligent_organizations/the_perverse_incentives_of_ai_agents), [Sycophantic Code Machine](https://www.ian.ceo/musings/building_code/the-sycophantic-code-machine) |
 
 ### Key Epimechanics concepts at this tier:
-- $\dot{\mathcal{M}}\dot{X}$ cross-term (pruning during training = rocket shedding mass)
+- $\dot{\mathcal{M}}\dot{X}$ cross-term (pruning during training)
 - Phase transitions and early-warning signatures in training dynamics
 - $C$, $I$, $A$ applied to AI systems
 - $\mathbf{R}(E,t)$ - representational footprint of AI systems on human trajectories

@@ -105,7 +105,7 @@ Momentum captures how hard it is to deflect an entity from its current trajector
 
 $$F = \frac{dp}{dt} = \mathcal{M}\ddot{X} + \dot{\mathcal{M}}\dot{X}$$
 
-The first term ($\mathcal{M}\ddot{X}$) is the resistance of existing internal structure to changes in trajectory - the familiar $F = ma$. The second term ($\dot{\mathcal{M}}\dot{X}$) captures the interaction between structural change and motion: an entity losing internal structure ($\dot{\mathcal{M}} < 0$) while already moving ($\dot{X} \neq 0$) accelerates like a rocket shedding mass; an entity gaining structure ($\dot{\mathcal{M}} > 0$) while moving decelerates like accumulating snow. In the constant-mass limit ($\dot{\mathcal{M}} = 0$), this reduces to $F = \mathcal{M}\ddot{X}$. For social, psychological, and institutional systems, the cross-term is typically nonzero.
+The first term ($\mathcal{M}\ddot{X}$) is the resistance of existing internal structure to changes in trajectory - the familiar $F = ma$. The second term ($\dot{\mathcal{M}}\dot{X}$) captures the interaction between structural change and motion: an entity losing internal structure ($\dot{\mathcal{M}} < 0$) while already moving ($\dot{X} \neq 0$) accelerates; an entity gaining structure ($\dot{\mathcal{M}} > 0$) while moving decelerates like accumulating snow. Both directions hold when the structure gained or lost is at rest in $X$; in general the sign depends on $(u - \dot{X})$, where $u$ is the velocity of that structure. The general law and the rocket case are in [Part 1, Section 3](./01_generalized_mechanics.md). In the constant-mass limit ($\dot{\mathcal{M}} = 0$), this reduces to $F = \mathcal{M}\ddot{X}$. For social, psychological, and institutional systems, the cross-term is typically nonzero.
 
 ---
 
@@ -199,11 +199,11 @@ In the full vector form ([Part 4, Section 3](./04_time_and_soul.md)), $\mathbf{R
 
 ---
 
-**$T_{\text{nonlocal}}(E)$ (Non-Local Time of Entity E)**: The temporal extent over which E's representational footprint remains nonzero - how long E matters:
+**$\tau_{\text{nonlocal}}(E)$ (Non-Local Duration of Entity E)**: The temporal extent over which E's representational footprint remains nonzero - how long E matters. It is distinct from the non-local time integral $T_{\text{nonlocal}}(E) = \int_0^{\infty} R(E,t)\, dt$ of [Part 4, Section 2](./04_time_and_soul.md):
 
-$$T_{\text{nonlocal}}(E) = \mu\!\left(\{t : \|\mathbf{R}(E,t)\| > \varepsilon\}\right)$$
+$$\tau_{\text{nonlocal}}(E) = \mu\!\left(\{t : \|\mathbf{R}(E,t)\| > \varepsilon\}\right)$$
 
-the Lebesgue measure of the support of $\|\mathbf{R}(E,t)\|$ above a small threshold $\varepsilon > 0$ - how long E's pattern continues to exert nonzero influence anywhere. The **total causal biography** $\boldsymbol{\Sigma}_{\text{nonlocal}}(E) = \int_0^{\infty} \mathbf{R}(E,t)\, dt \in \mathbb{R}^m$ is the complementary vector-valued integral, capturing how much influence E exerted in each dimension. $T_{\text{nonlocal}}$ answers "for how long did this entity matter?"; $\boldsymbol{\Sigma}_{\text{nonlocal}}$ answers "in which dimensions and how much?" A person who dies young but whose ideas alter the trajectory of many other minds has high $T_{\text{nonlocal}}$. A powerful person whose influence evaporates at death has $T_{\text{nonlocal}}$ close to zero.
+the Lebesgue measure of the support of $\|\mathbf{R}(E,t)\|$ above a small threshold $\varepsilon > 0$ - how long E's pattern continues to exert nonzero influence anywhere. The **total causal biography** $\boldsymbol{\Sigma}_{\text{nonlocal}}(E) = \int_0^{\infty} \mathbf{R}(E,t)\, dt \in \mathbb{R}^m$ is the complementary vector-valued integral, capturing how much influence E exerted in each dimension. $\tau_{\text{nonlocal}}$ answers "for how long did this entity matter?"; $\boldsymbol{\Sigma}_{\text{nonlocal}}$ answers "in which dimensions and how much?" A person who dies young but whose ideas alter the trajectory of many other minds has high $\tau_{\text{nonlocal}}$. A powerful person whose influence evaporates at death has $\tau_{\text{nonlocal}}$ close to zero.
 
 ---
 
@@ -454,7 +454,7 @@ The **(S)** predictions are Epimechanics' strongest near-term contribution. Ther
 
 *Test*: Multi-modal belief profiling paired with multi-type persuasion experiments. Feasible within social psychology methods.
 
-**P2. Variable-mass interaction effects.** When $\dot{\mathcal{M}} \neq 0$ and $\dot{X} \neq 0$ simultaneously, acceleration deviates from $F/\mathcal{M}$ by the cross-term $\dot{\mathcal{M}}\dot{X}$. Specifically: entities losing internal structure ($\dot{\mathcal{M}} < 0$) while already in motion ($\dot{X} \neq 0$) accelerate faster than external forces alone predict. Entities gaining structure ($\dot{\mathcal{M}} > 0$) while in motion decelerate.
+**P2. Variable-mass interaction effects.** When $\dot{\mathcal{M}} \neq 0$ and $\dot{X} \neq 0$ simultaneously, acceleration deviates from $F/\mathcal{M}$ by the cross-term $\dot{\mathcal{M}}\dot{X}$. Specifically: entities losing internal structure ($\dot{\mathcal{M}} < 0$) while already in motion ($\dot{X} \neq 0$) accelerate faster than external forces alone predict. Entities gaining structure ($\dot{\mathcal{M}} > 0$) while in motion decelerate. Both predictions assume the structure gained or lost is at rest in $X$ (the case $u = 0$ of the general law in [Part 1, Section 3](./01_generalized_mechanics.md)).
 
 *Test*: Compare trajectories of institutional reform during crisis ($\dot{\mathcal{M}} \neq 0$, $\dot{X} \neq 0$) vs. reform during stability ($\dot{\mathcal{M}} \neq 0$, $\dot{X} \approx 0$). Epimechanics predicts measurably different trajectory shapes even when controlling for reform magnitude and crisis severity. The difference is the $\dot{\mathcal{M}}\dot{X}$ interaction, which is zero in the stable case.
 
@@ -552,7 +552,7 @@ Track $Re$ over time for multiple communities. Predict that above a threshold $R
 - Rising $P$ at fixed constraint strength → pressure buildup; risk of constraint failure
 - Diverging correlation length → approaching phase transition (P5 above)
 - Rising $Re$ → approaching turbulence threshold (P6 above)
-- Falling $\mathcal{M}$ of key institutions → structural dissolution risk; watch for $\dot{\mathcal{M}}\dot{X}$ unraveling cascades
+- Falling $\mathcal{M}$ of key institutions → structural dissolution risk; watch for $\dot{\mathcal{M}}\dot{X}$ unraveling cascades (under the conditions in [Part 1, Section 3](./01_generalized_mechanics.md))
 
 Each quantity is independently measurable. Together they constitute a structural early-warning system grounded in the same mathematics that governs physical phase transitions - a quantitative monitoring framework with calibratable thresholds.
 
@@ -596,7 +596,7 @@ Epimechanics is therefore a *strong* entity by its own definition - not by asser
 
 **Momentum.** $p_{\mathcal{F}} = \mathcal{M}_{\mathcal{F}} \cdot \dot{X}_{\mathcal{F}}$ - mass times velocity. A causally dense framework that is actively developing (high $\mathcal{M}$, high $\dot{X}$) has enormous momentum: it is very hard to deflect from its current trajectory. A Kuhnian paradigm at peak development has high $p_{\mathcal{F}}$. A moribund framework has $\dot{X} \approx 0$ and therefore low momentum despite possibly high mass.
 
-**Force.** $F_{\mathcal{F}} = dp_{\mathcal{F}}/dt = \mathcal{M}_{\mathcal{F}}\ddot{X}_{\mathcal{F}} + \dot{\mathcal{M}}_{\mathcal{F}}\dot{X}_{\mathcal{F}}$ - any influence that changes Epimechanics' momentum. Counterarguments, anomalous data, competing frameworks, changes in intellectual fashion - these are forces on $\mathcal{F}$. The cross-term $\dot{\mathcal{M}}_{\mathcal{F}}\dot{X}_{\mathcal{F}}$ is particularly consequential: a framework that is simultaneously losing internal coherence ($\dot{\mathcal{M}} < 0$) and already shifting ($\dot{X} \neq 0$) accelerates its own transformation - like a rocket shedding mass. This is the dynamics of paradigm collapse: structural dissolution amplifies trajectory change.
+**Force.** $F_{\mathcal{F}} = dp_{\mathcal{F}}/dt = \mathcal{M}_{\mathcal{F}}\ddot{X}_{\mathcal{F}} + \dot{\mathcal{M}}_{\mathcal{F}}\dot{X}_{\mathcal{F}}$ - any influence that changes Epimechanics' momentum. Counterarguments, anomalous data, competing frameworks, changes in intellectual fashion - these are forces on $\mathcal{F}$. The cross-term $\dot{\mathcal{M}}_{\mathcal{F}}\dot{X}_{\mathcal{F}}$ is particularly consequential: a framework that is simultaneously losing internal coherence ($\dot{\mathcal{M}} < 0$) and already shifting ($\dot{X} \neq 0$) accelerates its own transformation, if the shed structure is left at rest in $X$. This is the dynamics of paradigm collapse: structural dissolution amplifies trajectory change.
 
 **Energy.** Epimechanics has kinetic energy $K_{\mathcal{F}} = \frac{1}{2}\mathcal{M}_{\mathcal{F}}|\dot{X}_{\mathcal{F}}|^2$ (the energy of active development), potential energy $V(X_{\mathcal{F}})$ (its position in the landscape of possible frameworks - how far it sits from an attractor), and internal energy $E_{\text{int}} = \mathcal{M}_{\mathcal{F}} c_{\mathcal{D}}^2$ (the energy locked into maintaining its causal structure, where $c_{\mathcal{D}}$ is the maximum speed at which ideas propagate through the epistemic community). When a framework collapses, its internal energy is released as capacity for state change - the intellectual energy that was sustaining the old paradigm becomes available for constructing a new one. This is Kuhn's "revolutionary science" described in Epimechanics' own terms.
 
@@ -644,7 +644,7 @@ The self-application also generates testable predictions about Epimechanics' own
 
 **MP1. Resistance to piecemeal revision.** Epimechanics predicts that its own high $\mathcal{M}$ (dense interdefinition) makes it resistant to piecemeal change. Revising any single definition (e.g., changing the agency formula) should produce cascading tensions with other definitions. This is testable: attempt to modify one component in isolation and measure how many other components require adjustment.
 
-**MP2. Paradigm dynamics.** Epimechanics predicts its own lifecycle: initial rapid development (high $\dot{X}$, growing $\mathcal{M}$), followed by stabilization (low $\dot{X}$, high $\mathcal{M}$, high momentum), followed eventually by anomaly accumulation (forces that $\mathcal{M}$ initially absorbs but that eventually overwhelm inertia), followed by crisis ($\dot{\mathcal{M}} < 0$ and $\dot{X} \neq 0$ simultaneously - the cross-term accelerates transformation). This is Kuhn's paradigm cycle, derived from Epimechanics' own mechanics rather than described sociologically.
+**MP2. Paradigm dynamics.** Epimechanics predicts its own lifecycle: initial rapid development (high $\dot{X}$, growing $\mathcal{M}$), followed by stabilization (low $\dot{X}$, high $\mathcal{M}$, high momentum), followed eventually by anomaly accumulation (forces that $\mathcal{M}$ initially absorbs but that eventually overwhelm inertia), followed by crisis ($\dot{\mathcal{M}} < 0$ and $\dot{X} \neq 0$ simultaneously - the cross-term accelerates transformation when the shed structure is left at rest in $X$). This is Kuhn's paradigm cycle, derived from Epimechanics' own mechanics rather than described sociologically.
 
 **MP3. Field competition.** Epimechanics predicts that it competes with other frameworks in an intellectual field $\Phi$. Its influence is strongest where its coupling constant $\kappa$ is highest - among readers already predisposed to formal, cross-domain thinking. Its influence is weakest where $\kappa \approx 0$ - among readers committed to domain-specific methods that reject cross-domain formalism. The gradient of the field determines the direction of intellectual movement. These patterns are observable in citation networks and intellectual influence maps.
 
