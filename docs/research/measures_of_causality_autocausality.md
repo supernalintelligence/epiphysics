@@ -1,4 +1,24 @@
-# Measures of Causality and Auto-Causality
+---
+title: "Measures of Causality and Auto-Causality"
+description: >-
+  Operational definitions: computable measures of whether a model captures the
+  causal structure of its data, and whether the model or data has
+  self-sustaining loops. Whether they predict anything useful is the open
+  question.
+date: 2026-03-30T00:00:00.000Z
+draft: false
+author:
+  name: "Epiphysics"
+contentType: article
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+feedback:
+  enabled: true
+---
 
 **Date:** 2026-03-30
 **Status:** Operational definitions — what can actually be measured

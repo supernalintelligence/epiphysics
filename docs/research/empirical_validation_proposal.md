@@ -1,4 +1,23 @@
-# Empirical Validation of Epimechanics: A Research Proposal
+---
+title: "Empirical Validation of Epimechanics: A Research Proposal"
+description: >-
+  Draft proposal for experiments that could validate or falsify the core claims
+  of epimechanics, connecting causal representation learning, physics-informed
+  machine learning and sparse dynamics identification.
+date: 2026-03-29T00:00:00.000Z
+draft: false
+author:
+  name: "Epiphysics"
+contentType: article
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+feedback:
+  enabled: true
+---
 
 **Date:** 2026-03-29
 **Status:** Draft for review

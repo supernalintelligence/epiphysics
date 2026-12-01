@@ -1,4 +1,23 @@
-# Causal Coupling Mechanisms: A Hypothesis Space
+---
+title: "Causal Coupling Mechanisms: A Hypothesis Space"
+description: >-
+  Hypothesis framing: attention is one mechanism for learning causal coupling,
+  not the answer, and the optimal mechanism may depend on the causal structure
+  of the data.
+date: 2026-03-29T00:00:00.000Z
+draft: false
+author:
+  name: "Epiphysics"
+contentType: article
+tts:
+  enabled: true
+  provider: openai
+  voice: onyx
+  enableSpeed: true
+  enableProgress: true
+feedback:
+  enabled: true
+---
 
 **Date:** 2026-03-29
 **Status:** Hypothesis framing — attention as one instance, not the answer
