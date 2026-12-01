@@ -207,11 +207,11 @@ $$\boldsymbol{\Sigma}_{\text{nonlocal}}(E) = \int_0^{\infty} \mathbf{R}(E,t)\, d
 
 Each component $[\boldsymbol{\Sigma}_{\text{nonlocal}}]_k$ accumulates total influence along one dimension of the output space - intellectual, emotional, institutional, and so on, tracked separately. This is the full multi-dimensional record of E's causal legacy.
 
-For many purposes a scalar summary is useful. The **non-local duration** $T_{\text{nonlocal}}$ is defined as the temporal extent over which E's footprint remains nonzero:
+For many purposes a scalar summary is useful. The **non-local duration** $\tau_{\text{nonlocal}}$ is defined as the temporal extent over which E's footprint remains nonzero. It is distinct from the non-local time integral $T_{\text{nonlocal}}$ of Section 2:
 
-$$T_{\text{nonlocal}}(E) = \mu\!\left(\{t : \|\mathbf{R}(E,t)\| > \varepsilon\}\right)$$
+$$\tau_{\text{nonlocal}}(E) = \mu\!\left(\{t : \|\mathbf{R}(E,t)\| > \varepsilon\}\right)$$
 
-the Lebesgue measure of the support of $\|\mathbf{R}(E,t)\|$ above a small threshold $\varepsilon > 0$. Here $\varepsilon$ is a resolution parameter analogous to a measurement floor; results should be checked for robustness under variation of $\varepsilon$. This is a scalar duration - how long E's pattern continues to exert nonzero influence anywhere in $X$. $T_{\text{nonlocal}}$ answers the question "for how long did this entity matter?"; $\boldsymbol{\Sigma}_{\text{nonlocal}}$ answers "in which dimensions and how much?"
+the Lebesgue measure of the support of $\|\mathbf{R}(E,t)\|$ above a small threshold $\varepsilon > 0$. Here $\varepsilon$ is a resolution parameter analogous to a measurement floor; results should be checked for robustness under variation of $\varepsilon$. This is a scalar duration - how long E's pattern continues to exert nonzero influence anywhere in $X$. $\tau_{\text{nonlocal}}$ answers the question "for how long did this entity matter?"; $\boldsymbol{\Sigma}_{\text{nonlocal}}$ answers "in which dimensions and how much?"
 
 ### Sign - and why it requires a value basis
 
@@ -243,7 +243,7 @@ Different value vectors $\mathbf{v}$ can disagree - a pattern that improves pred
 
 - **Breadth**: at each time $t$, the number of distinct entities $j$ with $\|\mathbf{K}_{Ej}(t)\| > 0$ - how widely is the pattern instantiated?
 
-$\mathbf{T}_{\text{nonlocal}}$ collapses all three into a vector integral. This is sometimes the right summary statistic, but lossy. The soul - $\mathbf{R}(E,t)$ - preserves the full structure. Two entities with identical $\|\mathbf{T}_{\text{nonlocal}}\|$ can have entirely different causal biographies - different dimensional profiles, different curvatures, different sign structures across dimensions.
+$\boldsymbol{\Sigma}_{\text{nonlocal}}$ collapses all three into a vector integral. This is sometimes the right summary statistic, but lossy. The soul - $\mathbf{R}(E,t)$ - preserves the full structure. Two entities with identical $\|\boldsymbol{\Sigma}_{\text{nonlocal}}\|$ can have entirely different causal biographies - different dimensional profiles, different curvatures, different sign structures across dimensions.
 
 - *Narrow intense legacy*: high amplitude, low breadth, potentially long duration. A mentor who changed one student's life; the student became a scientist who changed a field.
 - *Diffuse legacy*: high breadth, low amplitude. Background cultural assumptions, the grammar of a language.

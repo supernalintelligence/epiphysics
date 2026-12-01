@@ -199,11 +199,11 @@ In the full vector form ([Part 4, Section 3](./04_time_and_soul.md)), $\mathbf{R
 
 ---
 
-**$T_{\text{nonlocal}}(E)$ (Non-Local Time of Entity E)**: The temporal extent over which E's representational footprint remains nonzero - how long E matters:
+**$\tau_{\text{nonlocal}}(E)$ (Non-Local Duration of Entity E)**: The temporal extent over which E's representational footprint remains nonzero - how long E matters. It is distinct from the non-local time integral $T_{\text{nonlocal}}(E) = \int_0^{\infty} R(E,t)\, dt$ of [Part 4, Section 2](./04_time_and_soul.md):
 
-$$T_{\text{nonlocal}}(E) = \mu\!\left(\{t : \|\mathbf{R}(E,t)\| > \varepsilon\}\right)$$
+$$\tau_{\text{nonlocal}}(E) = \mu\!\left(\{t : \|\mathbf{R}(E,t)\| > \varepsilon\}\right)$$
 
-the Lebesgue measure of the support of $\|\mathbf{R}(E,t)\|$ above a small threshold $\varepsilon > 0$ - how long E's pattern continues to exert nonzero influence anywhere. The **total causal biography** $\boldsymbol{\Sigma}_{\text{nonlocal}}(E) = \int_0^{\infty} \mathbf{R}(E,t)\, dt \in \mathbb{R}^m$ is the complementary vector-valued integral, capturing how much influence E exerted in each dimension. $T_{\text{nonlocal}}$ answers "for how long did this entity matter?"; $\boldsymbol{\Sigma}_{\text{nonlocal}}$ answers "in which dimensions and how much?" A person who dies young but whose ideas alter the trajectory of many other minds has high $T_{\text{nonlocal}}$. A powerful person whose influence evaporates at death has $T_{\text{nonlocal}}$ close to zero.
+the Lebesgue measure of the support of $\|\mathbf{R}(E,t)\|$ above a small threshold $\varepsilon > 0$ - how long E's pattern continues to exert nonzero influence anywhere. The **total causal biography** $\boldsymbol{\Sigma}_{\text{nonlocal}}(E) = \int_0^{\infty} \mathbf{R}(E,t)\, dt \in \mathbb{R}^m$ is the complementary vector-valued integral, capturing how much influence E exerted in each dimension. $\tau_{\text{nonlocal}}$ answers "for how long did this entity matter?"; $\boldsymbol{\Sigma}_{\text{nonlocal}}$ answers "in which dimensions and how much?" A person who dies young but whose ideas alter the trajectory of many other minds has high $\tau_{\text{nonlocal}}$. A powerful person whose influence evaporates at death has $\tau_{\text{nonlocal}}$ close to zero.
 
 ---
 
