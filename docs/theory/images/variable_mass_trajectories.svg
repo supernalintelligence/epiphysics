@@ -128,7 +128,7 @@
   <text class="curve-label" x="715" y="200" text-anchor="end" fill="#2ecc71">Gaining M: decelerating (snowball)</text>
 
   <!-- Red label -->
-  <text class="curve-label" x="715" y="48" text-anchor="end" fill="#e74c3c">Losing M: accelerating (rocket / unraveling)</text>
+  <text class="curve-label" x="715" y="48" text-anchor="end" fill="#e74c3c">Losing M: accelerating</text>
 
   <!-- ============================================================ -->
   <!-- Cross-term annotations near endpoints                         -->
