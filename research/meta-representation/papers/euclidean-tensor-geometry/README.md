@@ -31,7 +31,7 @@ A tensor here is a multilinear object with a finite-dimensional vector-space fac
 E_{ab}(2)=e_0\otimes e_0+e_1\otimes e_1.
 \]
 
-The two ends carry the same label. Contracting one end against another tensor can move that tensor's index to the other site. A party is an index grouping. A site is where that grouping is placed. Neither word denotes a person or a company in the mathematical definition. [Sections 2.1 and 2.2, pages 7 and 8.]
+The two ends carry the same label. Contracting one end against another tensor can move that tensor's index to the other site. In this note's own words, not the paper's, a party is an index grouping and a site is where that grouping is placed. Neither word denotes a person or a company in the mathematical definition. [Sections 2.1 and 2.2, pages 7 and 8.]
 
 The coefficient field \(k\) and the placement space \(K\) have different roles. The tensor entries belong to any field \(k\). Its indices are placed in a real Hilbert space \(K\). A finite field of coefficients does not make the geometry a finite field geometry.
 
@@ -43,7 +43,7 @@ F(X\oplus Y)=F(X)+F(Y),\qquad
 F(0)=0,\quad F(1)=1.
 \]
 
-The tensor product groups corresponding factors at each party. The direct sum places alternatives in separate local blocks. Ordinary addition is a third operation, with different rules. [Section 2.1, page 7.]
+The tensor product groups corresponding factors at each party. The direct sum places alternatives in separate local blocks. Ordinary addition is a third operation, with different rules. [Tensor product and direct sum: Section 2.1, page 7. Ordinary sum: pages 3 and 9, eq. 2.3.]
 
 Taking a logarithm turns the product rule into an additive cost rule. On a finite set of sites \(S\) of positive diameter, the theorem constructs compatible prices of the form
 
@@ -73,7 +73,7 @@ Mean width averages the lengths of projections of the convex hull, with a normal
 W(S)=\sqrt{2\pi}\;\mathbb E\max_{s\in S}\langle g,s\rangle.
 \]
 
-Translation does not change this expectation. The normalization is essential: an unnormalized average projection length is a different quantity. [Theorem 5.3 and Section 5.2, pages 25 to 27.]
+Translation does not change this expectation. The normalization is essential: an unnormalized average projection length is a different quantity. [Gaussian formula: pages 1 and 28. Translation: page 1. Support-function form and normalization: Theorem 5.3 and Section 5.2, pages 25 to 27.]
 
 | Configuration | Price for a binary label | Source |
 | --- | --- | --- |
@@ -93,9 +93,9 @@ Matrix rank across a cut supplies a simple spectral point. Averaging logarithms 
 
 Part I derives constraints on geometry from the tensor operations: a triangle inequality, interpolation, convexity, and nonpositive curvature. Once a whole Euclidean flat is available, the shared-label price is forced to equal mean width. Section 6 then constructs prices invariant under isometries of the placement space. [Pages 7 to 28.]
 
-Parts II and III address existence of flats of every finite dimension. The proof assumes a largest flat dimension. That assumption excludes larger cubes, which supplies routing and network-compression constructions. Borrowed wires and a spectral bound on error permit substitution of approximate gates. A final diagonal argument constructs a computation whose error is exactly an identity tensor, contradicting a bound requiring its price to be strictly smaller. [Proof outline, pages 3 to 5; Sections 7 to 16, pages 29 to 83.]
+Parts II and III address existence of flats of every finite dimension. The proof assumes a largest flat dimension. That assumption excludes larger cubes, which supplies routing and network-compression constructions. Borrowed wires and a spectral bound on error permit substitution of approximate gates. A final diagonal argument constructs a computation whose error is exactly an identity tensor, contradicting a bound requiring its price to be strictly smaller. [Proof outline, pages 3 to 5; Sections 7 to 16, pages 29 to 84.]
 
-This use of self-reference proves a mathematical existence statement by contradiction. It does not specify a general self-improving research agent. The approximation error is a tensor measured by a spectral price, rather than a probability of an incorrect answer.
+The paper calls this step a diagonal argument (pages 5 and 77). The words "self-reference" and "self-improving research agent" are this note's own; the paper does not raise that comparison. This use of self-reference proves a mathematical existence statement by contradiction. It does not specify a general self-improving research agent. The approximation error is a tensor measured by a spectral price, rather than a probability of an incorrect answer.
 
 ## What formal verification currently covers
 

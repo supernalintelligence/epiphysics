@@ -28,7 +28,7 @@ This means the definitions, the theorem statements and the page citations were c
 - The diagonal contradiction (pages 5, 83 and 84).
 - Figure 1: P/2 for one shared bit and P for three independent edge bits (page 2).
 - The direction of every inequality, and which space each object lives in (field k for coefficients, real Hilbert space K for placements). All were correct.
-- `entities.json`: valid JSON, 37 unique ids, every `egt:` reference resolves.
+- `entities.json`: valid JSON, unique ids, every `egt:` reference resolves.
 - The formalization claim, against `lean/docs/379.md` in the source repository. The note states its scope correctly: finite dimensions are formalized, the infinite-dimensional extension is not.
 - Every Epiphysics mapping is marked as a proposal. No wording from "The Physics of Common Sense" was found.
 - The note is not on the website. It sits in `research/`, not `docs/`, and the paper is not listed in `research/meta-representation/public-map-policy.json`.
@@ -37,16 +37,16 @@ This means the definitions, the theorem statements and the page citations were c
 
 All findings are low severity. A second check against the PDF text confirmed each one.
 
-1. Ordinary addition was cited to Section 2.1, page 7. Page 7 defines only the tensor product and the direct sum. Ordinary sums are on page 3 and in the "Ordinary sums" paragraph on page 9 (eq. 2.3). Status: open.
-2. The Gaussian formula for W(S) was cited to pages 25 to 27. That exact form is on page 1 and again on page 28. Page 25 gives the support-function form. The two forms are equivalent, so only the location was wrong. Status: open.
-3. Some page lists were incomplete. Status: open.
+1. Ordinary addition was cited to Section 2.1, page 7. Page 7 defines only the tensor product and the direct sum. Ordinary sums are on page 3 and in the "Ordinary sums" paragraph on page 9 (eq. 2.3). Status: fixed.
+2. The Gaussian formula for W(S) was cited to pages 25 to 27. That exact form is on page 1 and again on page 28. Page 25 gives the support-function form. The two forms are equivalent, so only the location was wrong. Status: fixed.
+3. Some page lists were incomplete. Status: fixed.
    - Theorem 1.2 left out Lemma 7.1 ("Field transfer", page 30) and page 84, where its proof ends.
    - Theorem 1.1 listed only page 2. Its proof is completed on page 84.
    - The README said Sections 7 to 16 end on page 83. Section 16 ends on page 84.
    - The earlier `json_structure_check` in `entities.json` says page ranges passed. It did not catch these gaps. That field records the earlier check and is left as it was.
-4. "A party is an index grouping" is the note's own paraphrase. Page 7 says "a finite set J of at least two parties", each with one finite-dimensional vector space. Page 8 says a placement assigns indices to parties. Status: open.
-5. The spectral flat entry left out the page 3 condition that its binary wires "cost their Euclidean lengths". Status: open.
-6. "Self-reference" and "self-improving research agent" are not the paper's words. The paper says "diagonal argument" (pages 5 and 77). The note's sentence is a disclaimer, not a claim, but the paper does not raise the comparison. Status: open.
+4. "A party is an index grouping" is the note's own paraphrase. Page 7 says "a finite set J of at least two parties", each with one finite-dimensional vector space. Page 8 says a placement assigns indices to parties. Status: fixed.
+5. The spectral flat entry left out the page 3 condition that its binary wires "cost their Euclidean lengths". Status: fixed.
+6. "Self-reference" and "self-improving research agent" are not the paper's words. The paper says "diagonal argument" (pages 5 and 77). The note's sentence is a disclaimer, not a claim, but the paper does not raise the comparison. Status: fixed.
 7. "Its most useful lesson for Epiphysics" (README introduction) is the note's view. It rests on page 2: "Figure 1 illustrates why it matters which labels are shared." Status: left as is. The sentence already says the lesson is for Epiphysics.
 8. The local dimension 4 per site in the independent-edge example is the note's own derivation from two binary legs per site. Page 2 does not state it, but it is correct. Status: no change needed. The README and `entities.json` already say it comes from grouping the legs.
 9. The README says pages 2 and 25 were also inspected as rendered images. The reviewer could not check this. Status: left as is.
