@@ -17,7 +17,7 @@ Labels: DEFINED (an equation in the theory), PROPOSED (text claims it, no deriva
 ## Equation checks
 
 - Euler-Lagrange with M = M(t) only: d/dt(M_ij dX^j) = -d_i V. So F_i = M_ij X''^j + M'_ij X'^j (GM:292, GM:350) is correct for this case.
-- With M = M(X,t), the correct equation is M_ij X''^j + (d_t M_ij + d_k M_ij X'^k) X'^j - 1/2 (d_i M_jk) X'^j X'^k = -d_i V. The extra last term is missing from GM:292 and GM:350. GM:470 has it for the scalar case only. INCONSISTENT between the scalar and tensor statements.
+- With M = M(X,t), the Euler-Lagrange equation is M_ij X''^j + (d_t M_ij + d_k M_ij X'^k) X'^j - 1/2 (d_i M_jk) X'^j X'^k = -d_i V. CORRECTION (2026-12-01): an earlier version of this note called the last term missing from GM:292 and GM:350. That was wrong. Those lines write F = dp/dt with a total time derivative, which holds for any M(X,t). The -1/2 term appears only when F is replaced by -d_i V, as GM:470 does for scalar mass. No error there.
 - If M depends on velocity (effective_mass.md:46), then p = dL/dX' is no longer M X'. For scalar M(X'): p = M X' + 1/2 M'(X') X'^2. INCONSISTENT with p_i = M_ij X'^j.
 - The rocket sentence (GM:354) is wrong as physics. Take F = d(Mv)/dt with F = 0 and v = 0 at start: Mv stays 0, so the rocket never moves. Tsiolkovsky gives dv = v_e ln(m0/m1), which is not zero. The general law is M dv/dt = F + (u - v) dM/dt, where u is the velocity of the mass gained or lost. F = d(Mv)/dt is only the special case u = 0.
 - So "gaining structure while moving decelerates" (GM:354) holds only if the absorbed structure was at rest (u = 0). If it already moved with the entity (u = v), there is no slowing at all.
@@ -66,4 +66,4 @@ Labels: DEFINED (an equation in the theory), PROPOSED (text claims it, no deriva
 
 1. Which mass is primary: the structural count (GM:249), where memories add mass by definition, or the measured effective mass (effective_mass.md:52), where mass growth and coupling change cannot be separated.
 2. Whether memory enters as new state coordinates (keeps the Lagrangian form) or as a history kernel (gives up the local Lagrangian).
-3. Whether to correct the theory pages: the rocket sentence (GM:354), the tensor force equation for M(X) (GM:292, GM:350), velocity-dependent mass (effective_mass.md:46), and the two T_nonlocal definitions.
+3. Whether to correct the theory pages: the rocket sentence (GM:354), velocity-dependent mass (effective_mass.md:46), and the two T_nonlocal definitions.
