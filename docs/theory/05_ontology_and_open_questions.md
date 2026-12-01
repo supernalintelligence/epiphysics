@@ -552,7 +552,7 @@ Track $Re$ over time for multiple communities. Predict that above a threshold $R
 - Rising $P$ at fixed constraint strength → pressure buildup; risk of constraint failure
 - Diverging correlation length → approaching phase transition (P5 above)
 - Rising $Re$ → approaching turbulence threshold (P6 above)
-- Falling $\mathcal{M}$ of key institutions → structural dissolution risk; watch for $\dot{\mathcal{M}}\dot{X}$ unraveling cascades
+- Falling $\mathcal{M}$ of key institutions → structural dissolution risk; watch for $\dot{\mathcal{M}}\dot{X}$ unraveling cascades (under the conditions in [Part 1, Section 3](./01_generalized_mechanics.md))
 
 Each quantity is independently measurable. Together they constitute a structural early-warning system grounded in the same mathematics that governs physical phase transitions - a quantitative monitoring framework with calibratable thresholds.
 
@@ -644,7 +644,7 @@ The self-application also generates testable predictions about Epimechanics' own
 
 **MP1. Resistance to piecemeal revision.** Epimechanics predicts that its own high $\mathcal{M}$ (dense interdefinition) makes it resistant to piecemeal change. Revising any single definition (e.g., changing the agency formula) should produce cascading tensions with other definitions. This is testable: attempt to modify one component in isolation and measure how many other components require adjustment.
 
-**MP2. Paradigm dynamics.** Epimechanics predicts its own lifecycle: initial rapid development (high $\dot{X}$, growing $\mathcal{M}$), followed by stabilization (low $\dot{X}$, high $\mathcal{M}$, high momentum), followed eventually by anomaly accumulation (forces that $\mathcal{M}$ initially absorbs but that eventually overwhelm inertia), followed by crisis ($\dot{\mathcal{M}} < 0$ and $\dot{X} \neq 0$ simultaneously - the cross-term accelerates transformation). This is Kuhn's paradigm cycle, derived from Epimechanics' own mechanics rather than described sociologically.
+**MP2. Paradigm dynamics.** Epimechanics predicts its own lifecycle: initial rapid development (high $\dot{X}$, growing $\mathcal{M}$), followed by stabilization (low $\dot{X}$, high $\mathcal{M}$, high momentum), followed eventually by anomaly accumulation (forces that $\mathcal{M}$ initially absorbs but that eventually overwhelm inertia), followed by crisis ($\dot{\mathcal{M}} < 0$ and $\dot{X} \neq 0$ simultaneously - the cross-term accelerates transformation when the shed structure is left at rest in $X$). This is Kuhn's paradigm cycle, derived from Epimechanics' own mechanics rather than described sociologically.
 
 **MP3. Field competition.** Epimechanics predicts that it competes with other frameworks in an intellectual field $\Phi$. Its influence is strongest where its coupling constant $\kappa$ is highest - among readers already predisposed to formal, cross-domain thinking. Its influence is weakest where $\kappa \approx 0$ - among readers committed to domain-specific methods that reject cross-domain formalism. The gradient of the field determines the direction of intellectual movement. These patterns are observable in citation networks and intellectual influence maps.
 
