@@ -89,13 +89,14 @@ describe('ResearchHome first screen', () => {
     const uses = screen.getByRole('region', { name: 'Where these ideas apply' });
     const card = within(uses).getByRole('heading', { name: 'How a person changes' }).closest('article')!;
     expect(card.querySelector('p')?.textContent).toBe(
-      "A person deeply committed to a career identity has a peaked belief state (high confidence around a particular state) that is hard to shift. In Epimechanics, that belief state has mass. Epimechanics predicts that a belief\u2019s mass decomposes into components that can be measured independently, such as identity integration, social reinforcement and emotional valence. It predicts that an intervention targeting the dominant component produces a larger change than an equally intense one targeting a minor component. It also predicts that a person in crisis who is simultaneously losing support structures, and so losing mass, accelerates through state space (the range of possible states) faster than external forces alone would predict. This \u201cunraveling\u201d effect is a positive feedback loop: losing structure causes faster change, which causes further structure loss.",
+      "A person deeply committed to a career identity has a peaked belief state (high confidence around a particular state) that is hard to shift. In Epimechanics, that belief state has mass. Epimechanics predicts that a belief\u2019s mass decomposes into components that can be measured independently, such as identity integration, social reinforcement and emotional valence. It predicts that an intervention targeting the dominant component produces a larger change than an equally intense one targeting a minor component.",
     );
     expect(card.textContent).not.toMatch(/ego/i);
     expect(card.querySelector('span')?.textContent).toBe('Idea, not yet tested');
     expect(within(card).getByRole('link', { name: 'Read about career choices' })).toHaveAttribute('href', '/applications/decision_and_trajectory');
     expect(within(card).getByRole('link', { name: 'Read the prediction about parts of a belief' })).toHaveAttribute('href', '/theory/05_ontology_and_open_questions');
-    expect(within(card).getByRole('link', { name: 'Read about crisis and unraveling' })).toHaveAttribute('href', '/theory/01_generalized_mechanics');
+    expect(card.textContent).not.toMatch(/unravel|in crisis/);
+    expect(within(card).queryByRole('link', { name: /crisis/ })).toBeNull();
   });
 
   it('bases the first example on the belief and institution examples of the theory page', () => {
