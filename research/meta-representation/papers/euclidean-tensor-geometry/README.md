@@ -9,6 +9,8 @@ feedback:
 
 # Euclidean tensor geometry and faithful research representations
 
+Independent review: see REVIEW.md (2026-12-01).
+
 OpenAI's *Euclidean geometry in the asymptotic spectrum of tensors* (November 24, 2026, 86 pages) connects rules for transforming tensors to Euclidean geometry. Its most useful lesson for Epiphysics is that the internal structure of a relation matters. Knowing which sites are connected does not determine what they share.
 
 The paper assigns a mathematical price to tensors. A binary wire between two sites costs their distance. A single bit shared among the vertices of a triangle costs half its perimeter. Three independent binary wires along the triangle's edges cost its full perimeter. Figure 1, on page 2, makes this distinction explicit.
