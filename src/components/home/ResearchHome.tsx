@@ -26,12 +26,11 @@ export const everydayUses = [
     id: 'changing-person',
     status: 'Idea, not yet tested',
     title: 'How a person changes',
-    body: 'A person deeply committed to a career identity has a peaked belief state (high confidence around a particular state) that is hard to shift. In Epimechanics, that belief state has mass. Epimechanics predicts that a belief’s mass decomposes into components that can be measured independently, such as identity integration, social reinforcement and emotional valence. It predicts that an intervention targeting the dominant component produces a larger change than an equally intense one targeting a minor component. It also predicts that a person in crisis who is simultaneously losing support structures, and so losing mass, accelerates through state space (the range of possible states) faster than external forces alone would predict. This “unraveling” effect is a positive feedback loop: losing structure causes faster change, which causes further structure loss.',
+    body: 'A person deeply committed to a career identity has a peaked belief state (high confidence around a particular state) that is hard to shift. In Epimechanics, that belief state has mass. Epimechanics predicts that a belief’s mass decomposes into components that can be measured independently, such as identity integration, social reinforcement and emotional valence. It predicts that an intervention targeting the dominant component produces a larger change than an equally intense one targeting a minor component.',
     href: '/applications/decision_and_trajectory',
     linkLabel: 'Read about career choices',
     moreLinks: [
       { href: '/theory/05_ontology_and_open_questions', label: 'Read the prediction about parts of a belief' },
-      { href: '/theory/01_generalized_mechanics', label: 'Read about crisis and unraveling' },
     ],
   },
   {
