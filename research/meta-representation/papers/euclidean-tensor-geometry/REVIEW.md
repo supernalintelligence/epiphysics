@@ -35,7 +35,7 @@ This means the definitions, the theorem statements and the page citations were c
 
 ## Findings
 
-All findings are low severity. A second check against the PDF text confirmed each one.
+All findings are low severity. The author session then re-checked each one against its own text extraction of the PDF.
 
 1. Ordinary addition was cited to Section 2.1, page 7. Page 7 defines only the tensor product and the direct sum. Ordinary sums are on page 3 and in the "Ordinary sums" paragraph on page 9 (eq. 2.3). Status: fixed.
 2. The Gaussian formula for W(S) was cited to pages 25 to 27. That exact form is on page 1 and again on page 28. Page 25 gives the support-function form. The two forms are equivalent, so only the location was wrong. Status: fixed.

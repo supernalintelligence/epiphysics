@@ -56,7 +56,7 @@
       "id": "egt:party",
       "kind": "entity_type",
       "name": "Party",
-      "definition": "A member of a finite set J of at least two parties, each with one finite-dimensional vector space; a placement assigns indices to parties. Calling a party an index grouping is this note's shorthand, not the paper's definition.",
+      "definition": "A member of a finite set J of at least two parties; a tensor has one finite-dimensional vector space at each party; a placement assigns indices to parties. Calling a party an index grouping is this note's shorthand, not the paper's definition.",
       "source": {
         "document": "egt:paper",
         "pdf_pages": [
