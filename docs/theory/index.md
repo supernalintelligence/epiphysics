@@ -197,6 +197,7 @@ Each equation is tagged: **D** = definition, **P** = structural postulate (requi
 | $T_{\text{local}}(E) = \int_0^{\infty} \mathbf{1}[\kappa_s(E,t) > 0]\, dt$ | D | Local time: duration of causal coherence (diverges for permanently persistent entities; may need normalization) |
 | $R(E,t) = \sum_j \kappa_{Ej}(t) \cdot \delta X_j(E,t)$ | D | Representational footprint: requires counterfactual $\delta X_j$ ([Pearl, 2000](https://doi.org/10.1017/CBO9780511803161)) |
 | $T_{\text{nonlocal}}(E) = \int_0^{\infty} R(E,t)\, dt$ | D | Non-local time: total influence-time across all substrates |
+| $\tau_{\text{nonlocal}}(E) = \mu(\{t : \lVert\mathbf{R}(E,t)\rVert > \varepsilon\})$ | D | Non-local duration: how long the footprint stays above threshold $\varepsilon$; distinct from $T_{\text{nonlocal}}$ |
 | $I(E, \mathcal{D}, h)$ | D | Intelligence: predictive accuracy over $dX/dt$ in domain $\mathcal{D}$ at horizon $h$ (functional, not a closed-form equation) |
 | $C(E) = f(\text{scope}, \text{accuracy of internal model})$ | D | Consciousness: functional definition; says nothing about phenomenal consciousness ([Nagel, 1974](https://doi.org/10.2307/2183914); [Chalmers, 1995](https://doi.org/10.1093/acprof:oso/9780195311105.003.0001)) |
 | $\mathcal{P}_{E \to j} = \mathbf{F}_{E \to j} \cdot \mathbf{v}_{X_j}$ | C | Outgoing causal power: rate at which E does work on j's state |
