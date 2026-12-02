@@ -1,0 +1,746 @@
+{
+  "purpose": "Executable reproduction of the two Figure 1 structures, not independent validation of the theorem",
+  "source": {
+    "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+    "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+    "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf"
+  },
+  "chosen_coordinates": {
+    "A": [
+      0,
+      0
+    ],
+    "B": [
+      3,
+      0
+    ],
+    "C": [
+      0,
+      4
+    ]
+  },
+  "results": [
+    {
+      "example_id": "egt:figure_1_shared",
+      "graph": {
+        "entities": [
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "field:Q",
+            "kind": "field",
+            "name": "Q"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "tensor",
+            "kind": "tensor",
+            "operation": "binary-shared-label-product-over-Q",
+            "site_order": [
+              "site:A",
+              "site:B",
+              "site:C"
+            ]
+          },
+          {
+            "basis": "reported",
+            "coordinate_origin": "chosen numerical instantiation, not measured data",
+            "coordinates": [
+              0,
+              0
+            ],
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "site:A",
+            "kind": "site",
+            "name": "A"
+          },
+          {
+            "basis": "reported",
+            "coordinate_origin": "chosen numerical instantiation, not measured data",
+            "coordinates": [
+              3,
+              0
+            ],
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "site:B",
+            "kind": "site",
+            "name": "B"
+          },
+          {
+            "basis": "reported",
+            "coordinate_origin": "chosen numerical instantiation, not measured data",
+            "coordinates": [
+              0,
+              4
+            ],
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "site:C",
+            "kind": "site",
+            "name": "C"
+          },
+          {
+            "basis": "reported",
+            "dimension": 2,
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "label:i",
+            "kind": "label"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:A.i",
+            "kind": "port",
+            "slot": 0
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:B.i",
+            "kind": "port",
+            "slot": 0
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:C.i",
+            "kind": "port",
+            "slot": 0
+          }
+        ],
+        "example_id": "egt:figure_1_shared",
+        "relations": [
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "field:Q",
+            "type": "over"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:A.i",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:A.i",
+            "target": "site:A",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:A.i",
+            "target": "label:i",
+            "type": "carries"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:B.i",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:B.i",
+            "target": "site:B",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:B.i",
+            "target": "label:i",
+            "type": "carries"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:C.i",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:C.i",
+            "target": "site:C",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:C.i",
+            "target": "label:i",
+            "type": "carries"
+          }
+        ],
+        "schema_id": "epiphysics.graph.v1",
+        "source": {
+          "document": "egt:paper",
+          "figure": 1,
+          "pdf_pages": [
+            2
+          ]
+        }
+      },
+      "evaluation": {
+        "site_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "port_order": [
+          "port:A.i",
+          "port:B.i",
+          "port:C.i"
+        ],
+        "local_dimensions": {
+          "A": 2,
+          "B": 2,
+          "C": 2
+        },
+        "coefficient_field": "Q",
+        "coefficient_rule": "1 for listed assignments, 0 for all other binary assignments",
+        "nonzero_assignments": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "total_coefficients": 8,
+        "factor_costs": [
+          {
+            "label": "label:i",
+            "sites": [
+              "site:A",
+              "site:B",
+              "site:C"
+            ],
+            "mean_width": 6.0,
+            "log2_dimension": 1,
+            "cost": 6.0,
+            "rule": "Theorem 1.1(1), PDF p2; planar mean width, p27"
+          }
+        ],
+        "cost": 6.0,
+        "composition_rule": "H is additive on tensor products, PDF p7"
+      },
+      "exact_round_trip": true,
+      "sites_only_rejected": "Expected one rational tensor with three sites, 1..3 labels and 3..6 ports"
+    },
+    {
+      "example_id": "egt:figure_1_independent",
+      "graph": {
+        "entities": [
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "field:Q",
+            "kind": "field",
+            "name": "Q"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "tensor",
+            "kind": "tensor",
+            "operation": "binary-shared-label-product-over-Q",
+            "site_order": [
+              "site:A",
+              "site:B",
+              "site:C"
+            ]
+          },
+          {
+            "basis": "reported",
+            "coordinate_origin": "chosen numerical instantiation, not measured data",
+            "coordinates": [
+              0,
+              0
+            ],
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "site:A",
+            "kind": "site",
+            "name": "A"
+          },
+          {
+            "basis": "reported",
+            "coordinate_origin": "chosen numerical instantiation, not measured data",
+            "coordinates": [
+              3,
+              0
+            ],
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "site:B",
+            "kind": "site",
+            "name": "B"
+          },
+          {
+            "basis": "reported",
+            "coordinate_origin": "chosen numerical instantiation, not measured data",
+            "coordinates": [
+              0,
+              4
+            ],
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "site:C",
+            "kind": "site",
+            "name": "C"
+          },
+          {
+            "basis": "reported",
+            "dimension": 2,
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "label:i_AB",
+            "kind": "label"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:A.ab",
+            "kind": "port",
+            "slot": 0
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:B.ab",
+            "kind": "port",
+            "slot": 0
+          },
+          {
+            "basis": "reported",
+            "dimension": 2,
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "label:j_BC",
+            "kind": "label"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:B.bc",
+            "kind": "port",
+            "slot": 1
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:C.bc",
+            "kind": "port",
+            "slot": 0
+          },
+          {
+            "basis": "reported",
+            "dimension": 2,
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "label:k_CA",
+            "kind": "label"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:C.ca",
+            "kind": "port",
+            "slot": 1
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "id": "port:A.ca",
+            "kind": "port",
+            "slot": 1
+          }
+        ],
+        "example_id": "egt:figure_1_independent",
+        "relations": [
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "field:Q",
+            "type": "over"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:A.ab",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:A.ab",
+            "target": "site:A",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:A.ab",
+            "target": "label:i_AB",
+            "type": "carries"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:B.ab",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:B.ab",
+            "target": "site:B",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:B.ab",
+            "target": "label:i_AB",
+            "type": "carries"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:B.bc",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:B.bc",
+            "target": "site:B",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:B.bc",
+            "target": "label:j_BC",
+            "type": "carries"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:C.bc",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:C.bc",
+            "target": "site:C",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:C.bc",
+            "target": "label:j_BC",
+            "type": "carries"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:C.ca",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:C.ca",
+            "target": "site:C",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:C.ca",
+            "target": "label:k_CA",
+            "type": "carries"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "tensor",
+            "target": "port:A.ca",
+            "type": "has_port"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:A.ca",
+            "target": "site:A",
+            "type": "placed_at"
+          },
+          {
+            "basis": "reported",
+            "evidence_ids": [
+              "egt:paper"
+            ],
+            "source": "port:A.ca",
+            "target": "label:k_CA",
+            "type": "carries"
+          }
+        ],
+        "schema_id": "epiphysics.graph.v1",
+        "source": {
+          "document": "egt:paper",
+          "figure": 1,
+          "pdf_pages": [
+            2
+          ]
+        }
+      },
+      "evaluation": {
+        "site_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "port_order": [
+          "port:A.ab",
+          "port:A.ca",
+          "port:B.ab",
+          "port:B.bc",
+          "port:C.bc",
+          "port:C.ca"
+        ],
+        "local_dimensions": {
+          "A": 4,
+          "B": 4,
+          "C": 4
+        },
+        "coefficient_field": "Q",
+        "coefficient_rule": "1 for listed assignments, 0 for all other binary assignments",
+        "nonzero_assignments": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "total_coefficients": 64,
+        "factor_costs": [
+          {
+            "label": "label:i_AB",
+            "sites": [
+              "site:A",
+              "site:B"
+            ],
+            "mean_width": 3.0,
+            "log2_dimension": 1,
+            "cost": 3.0,
+            "rule": "Theorem 1.1(1), PDF p2; planar mean width, p27"
+          },
+          {
+            "label": "label:j_BC",
+            "sites": [
+              "site:B",
+              "site:C"
+            ],
+            "mean_width": 5.0,
+            "log2_dimension": 1,
+            "cost": 5.0,
+            "rule": "Theorem 1.1(1), PDF p2; planar mean width, p27"
+          },
+          {
+            "label": "label:k_CA",
+            "sites": [
+              "site:A",
+              "site:C"
+            ],
+            "mean_width": 4.0,
+            "log2_dimension": 1,
+            "cost": 4.0,
+            "rule": "Theorem 1.1(1), PDF p2; planar mean width, p27"
+          }
+        ],
+        "cost": 12.0,
+        "composition_rule": "H is additive on tensor products, PDF p7"
+      },
+      "exact_round_trip": true,
+      "sites_only_rejected": "Expected one rational tensor with three sites, 1..3 labels and 3..6 ports"
+    }
+  ]
+}

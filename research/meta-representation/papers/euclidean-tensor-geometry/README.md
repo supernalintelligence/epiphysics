@@ -150,4 +150,54 @@ The first implementation checks should be:
 5. Keep \(H(0)=-\infty\) distinct from the zero price of nonzero local tensors. Use a typed sentinel rather than invalid JSON `Infinity`.
 6. Refuse to apply the diagonal mean-width formula to an arbitrary tensor or to treat a speculative cross-domain mapping as a theorem.
 
-These are proposed checks, not new experiments run during this reading. The next implementation would make this one paper's representation executable before attempting cross-paper unification.
+These checks were proposed during the reading. The bounded implementation below now executes the two triangle examples. It does not implement all six checks or evaluate arbitrary tensors.
+
+## Executable triangle examples
+
+Request: “Please make the two triangle examples executable in Epiphysics and show that our representation preserves their entities, relationships and different costs. Keep this bounded, no new agents and keep the loop stopped.”
+
+Run from the repository root, with Python 3.10 or later and no extra dependencies:
+
+```sh
+PYTHONPATH=engine python3 -m epiphysics.tensor_triangles
+PYTHONPATH=engine python3 -m unittest discover -s engine/tests -p test_tensor_triangles.py -v
+```
+
+The saved [triangle-demo.json](triangle-demo.json) contains both complete executable graphs, their coefficients, per-label costs and round-trip results. The evaluator is in `engine/epiphysics/tensor_triangles.py`; its tests are in `engine/tests/test_tensor_triangles.py`.
+
+### What is represented
+
+The adapter reads the existing catalog's label instances and ports. It constructs a tensor product of binary shared-label diagonals over the rational numbers. This is a chosen instance of the paper's any-field result. It does not interpret the catalog's prose or extract a model automatically from the PDF.
+
+Each graph contains a coefficient-field entity, a tensor entity, three sites, label entities and individual ports. Typed relations say that the tensor is over the field, has each port, and that each port is placed at one site and carries one label. A port's slot preserves the order of indices within its site. Source references point to Figure 1 on PDF page 2.
+
+The sites are A=(0,0), B=(3,0), C=(0,4). These coordinates instantiate the paper's arbitrary triangle; they are not observational data. The three side lengths are 3, 4 and 5.
+
+| Computed property | One shared label | Three independent wire labels |
+| --- | --- | --- |
+| Label entities | 1 | 3 |
+| Ports | 3 | 6 |
+| Local dimensions at A, B, C | 2, 2, 2 | 4, 4, 4 |
+| Coefficients examined | 8 | 64 |
+| Nonzero coefficients | 2 | 8 |
+| Derived price | 6 | 12 |
+
+The first tensor is `e0 ⊗ e0 ⊗ e0 + e1 ⊗ e1 ⊗ e1`. Its only nonzero assignments are `000` and `111`.
+
+For the second, call the three independent wire labels `i`, `j` and `k`, each taking values 0 or 1. The tensor is the sum over all eight choices of `e(i,k) ⊗ e(i,j) ⊗ e(j,k)`. Each site's basis has four possibilities because it holds two bits. For example, `i=0, j=0, k=1` gives A=(0,1), B=(0,0), C=(0,1), with coefficient 1. The three wire labels need not agree with one another.
+
+### Why the costs differ
+
+For the common binary label, Theorem 1.1 gives `H = W × log2(2)`. In the plane, this triangle's mean width is half its perimeter, so `H = (3+4+5)/2 = 6`.
+
+For the independent wires, each wire's cost is its length. Logarithmic price is additive on tensor products, so the total is `H = 3+4+5 = 12`. These laws appear in Theorem 1.1 and Figure 1 on page 2, and the spectral-point definition on page 7. The code computes distances from coordinates and label participants; it never reads the catalog's expected `price` string.
+
+### What was checked, and what that establishes
+
+The eight tests cover all 72 coefficients against separately written equality conditions, the numerical costs, coordinate translation and rotation, scaling and an equilateral triangle. A numerical integration of directional projection widths independently checks the planar mean-width calculation. Renaming node identifiers and reversing record order preserve the tensor's coefficients and cost. Changing the catalog's expected answers to deliberately false values has no effect on evaluation.
+
+The demo uses the engine's existing graph validator, canonical JSON serializer and identity-transform implementation. It compares every entity, relation and attribute before and after transformation and serialization, then recomputes coefficients and costs from the restored graph. Both representations are preserved exactly.
+
+For a negative control, the engine's existing projection removes everything except the sites. This remains a valid generic graph, but the tensor evaluator refuses to assign it a price because the tensor, ports and labels are missing. A separate check projects label participation to unordered pairs of sites. Both examples become the same set `{AB, AC, BC}` despite their different costs. Thus this particular projection demonstrably loses information needed for evaluation. Missing label links, unsupported operations and conflicting local dimensions are also rejected.
+
+This establishes that the bounded adapter preserves and evaluates these mathematical examples through existing engine graph operations. The reported theorem supplies the price laws; executing those laws does not prove the theorem, validate Epimechanics, or establish a result about organizations or money. No ledger ingestion, public-site change, agent, scheduled loop or empirical experiment is part of this demo.
