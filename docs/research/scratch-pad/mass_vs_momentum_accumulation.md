@@ -67,3 +67,12 @@ Labels: DEFINED (an equation in the theory), PROPOSED (text claims it, no deriva
 1. Which mass is primary: the structural count (GM:249), where memories add mass by definition, or the measured effective mass (effective_mass.md:52), where mass growth and coupling change cannot be separated.
 2. Whether memory enters as new state coordinates (keeps the Lagrangian form) or as a history kernel (gives up the local Lagrangian).
 3. Whether to correct the theory pages: the rocket sentence (GM:354), velocity-dependent mass (effective_mass.md:46), and the two T_nonlocal definitions.
+
+## Owner decisions, 2026-12-01
+
+Labels: OWNER (the owner's words), MINE (my inference), OPEN (not defined yet).
+
+1. Mass. OWNER: "yes, write it" to this position: mass is a count of internal structure, tested by measured response, as with effective mass ("structure+measurement"). MINE: this fits GM:249 for the definition and effective_mass.md:52 for the test. OPEN: nobody has shown the two agree for a person (GM:259 claims only ordinal agreement).
+2. Memory. OWNER: "variables". "(time series of representation vectors) that is a tensor so history is tensor math." OWNER on history: "this is just representation of history over time." MINE: this matches the option "add memory coordinates Y to the state" in Case D. A time series of vectors is a tensor, so storing it is tensor math. OPEN: the rule that makes M depend on those coordinates, and the dynamics of the coordinates themselves, are still undefined. Storing a history is not the same as saying how it changes mass.
+3. Symbols. OWNER: "keep T-nonlocal i guess. idk what is most accurate." Done: T_nonlocal is the integral and tau_nonlocal is the duration (live since release 7). OPEN: which name is most accurate is undecided. By units, "time" fits the duration.
+4. Person card on the home page. OWNER: "later". No claim about build-up was added. The card stays as released.
