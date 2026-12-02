@@ -10,6 +10,7 @@
       "href": "https://arxiv.org/abs/2104.08663v4",
       "date": "2021-10-21",
       "dateType": "arxiv_revision",
+      "firstSubmitted": "2021-04-17",
       "reviewedOn": "2026-11-25",
       "bibliographicOnly": true,
       "limitations": [
@@ -352,6 +353,7 @@
       "href": "https://arxiv.org/abs/2404.16130v2",
       "date": "2025-02-19",
       "dateType": "arxiv_revision",
+      "firstSubmitted": "2024-04-24",
       "reviewedOn": "2026-11-25",
       "bibliographicOnly": true,
       "limitations": [
@@ -430,6 +432,7 @@
       "href": "https://arxiv.org/html/2502.11371v4",
       "date": "2026-11-07",
       "dateType": "arxiv_revision",
+      "firstSubmitted": "2025-02-17",
       "reviewedOn": "2026-11-25",
       "bibliographicOnly": true,
       "limitations": [
@@ -905,5 +908,5 @@
     "Proposed experiment and representation nodes describe catalog concepts, not the completion status of associated runs. Challenges may describe qualifications or competing mechanisms.",
     "The source commit and document digests identify retained local bytes. They are not independent timestamps or evidence of historical availability."
   ],
-  "payloadHash": "c3c0b470963e7ce62a1701dea48e8e7ecb76f46a2f57397937b3903d721c2ab5"
+  "payloadHash": "824609564a4eb886f41856988e1a4eaef09814e430e96a5895e701f3600fcf7b"
 }

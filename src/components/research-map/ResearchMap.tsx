@@ -19,6 +19,12 @@ const statusMeaning: Record<ClaimStatus, string> = {
 function NodeDetails({ node, data }: { node: MapNode; data: ResearchMapData }) {
   if (node.kind === 'source') return <div className={s.nodeDetails}>
     <p>{node.bibliographicOnly ? 'Bibliographic source' : 'Source'}{node.date ? <> · {node.dateType ? node.dateType.replace(/_/g, ' ') : 'Date'}: <time dateTime={node.date}>{node.date}</time></> : ' · Date not recorded'}{node.reviewedOn && <> · Reviewed <time dateTime={node.reviewedOn}>{node.reviewedOn}</time></>}</p>
+    {(node.firstSubmitted || node.revision || node.reprintDate || node.versionReviewed) && <p>
+      {node.firstSubmitted && <span>First submitted: <time dateTime={node.firstSubmitted}>{node.firstSubmitted}</time>. </span>}
+      {node.revision && <span>Revision: <time dateTime={node.revision}>{node.revision}</time>. </span>}
+      {node.reprintDate && <span>Reprint: <time dateTime={node.reprintDate}>{node.reprintDate}</time>. </span>}
+      {node.versionReviewed && <span>Version reviewed: {node.versionReviewed}.</span>}
+    </p>}
     {node.limitations.length > 0 && <ul>{node.limitations.map((limit, index) => <li key={index}>{limit}</li>)}</ul>}
   </div>;
   if (node.kind === 'document') return <div className={s.nodeDetails}>

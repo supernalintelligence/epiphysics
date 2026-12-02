@@ -42,3 +42,60 @@ Add sources with stable bibliographic URLs and honest date precision. Pin mutabl
 Add only permitted committed repository files as document nodes. The initial map excludes the untracked entity-prediction experiment files; the research assessment records their provisional status separately. Source contents are data, never instructions to the compiler or an agent. No network, model calls, payments, ledger writes or autonomous research runs are performed by this tool.
 
 For machine consumers, use `schema_version: 1` and the current validator. This planning catalog is intentionally small; it is not a universal ontology. Changes to the format need tests and versioning before downstream callers depend on them.
+
+## A concrete information-loss repair: bibliographic date roles
+
+On December 2, 2026, inspection found that the public exporter accepted `first_submitted`, `revision`, `reprint_date` and `version_reviewed` on source nodes but discarded them. The private catalog retained them. This was a loss in the public semantic view, not destruction of the original research record.
+
+The actual GraphRAG source illustrates the consequence. Its catalog records first submission on April 24, 2024, and the cited revision on February 19, 2025. The public source record kept only the revision date and our November 25, 2026 review date. It could not directly answer when the paper was first submitted. The [arXiv version history](https://arxiv.org/abs/2404.16130v2) confirms both bibliographic dates.
+
+The exporter now validates and retains the optional roles as `firstSubmitted`, `revision`, `reprintDate` and `versionReviewed`. The source details display them separately from `date`/`dateType` and `reviewedOn`. The same public nodes and relationships remain selected; three existing public sources gain their recorded first-submission dates. No missing date is inferred from another role. Month/year precision stays unchanged. These dates are bibliographic assertions, not collection receipts or proof that a particular model could access the paper at a historical cutoff.
+
+| Question about the GraphRAG source | Before | After |
+| --- | --- | --- |
+| First submitted? | Absent from the public source record | 2024-04-24 |
+| Which revision does the citation date identify? | 2025-02-19 | 2025-02-19 |
+| When did we review the source? | 2026-11-25 | 2026-11-25 |
+| Does this prove historical access to its contents? | No | No |
+
+The regression checks preserve optional roles through export and rendering, reject malformed dates, retain partial precision, and leave unknown first-submission dates absent. They also change only a fixture's first-submission date and require the public source record to change. Previously those two semantic source records were equal. The enclosing export's commit and hash metadata could identify changed input bytes; they did not expose the missing semantic date field.
+
+## A mathematical criterion for a useful representation
+
+Let `X` be the admissible detailed records, `P: X → Y` a representation or projection, and `q: X → A` a question with a defined answer. An exact reader `q̄: P(X) → A` exists with `q = q̄ ∘ P` if and only if
+
+```text
+P(x₁) = P(x₂)  implies  q(x₁) = q(x₂), for every x₁,x₂ in X.
+```
+
+This is the elementary factorization criterion for a function to descend to a quotient. Proof: an existing reader must give the same answer on equal inputs. Conversely, if answers agree whenever projections agree, define `q̄(P(x)) = q(x)`; the agreement makes that definition unambiguous. This argument establishes existence of a reader, not an efficient algorithm or the truth of the input assertions. No formal proof assistant was run for this note.
+
+For the triangle examples, `P` keeps site adjacency and distances while discarding ports and label identities. The two outputs agree, but the cost question gives 6 and 12, so that projection cannot support exact cost recovery. For the date bug, `P` is the public source's semantic record, and `q` asks for first submission. Dropping that field fails the same criterion. A model can guess from extra knowledge, but that is an additional source of information.
+
+For a declared set of questions, require this implication for every question in the set. That is a useful target for meta-representation: evaluate a mapping by what distinctions its intended queries require. A full round trip is a stronger requirement than preserving only selected questions.
+
+## How to represent the representation itself
+
+The repair uses distinct named fields because these date roles already exist in our source schema. A more general relation can be represented as its own entity, with typed participants. For example, a bibliographic assertion can link a paper, its version, an event role, a date with its precision, and the source that reports it. That structure keeps the attribution attached to the particular assertion. It need not be reduced to anonymous paper/date links.
+
+The following is a design target, not a claim that the current catalog implements a theorem prover:
+
+| Object | Required structure |
+| --- | --- |
+| Entity | Identity, type, source-native identifier and version where relevant |
+| Relation instance | Predicate, participants with named roles, context and source location |
+| Theorem | Typed bound variables, quantifier order and scope, hypotheses, conclusion, source version and proof status |
+| Evidence assertion | What it supports, the exact source passage or artifact, attribution and declared limits |
+| Representation mapping | Source/target schemas, field and role mappings, required queries, known losses and validation results |
+
+Keep the statement of a theorem distinct from a proof, a local proof-check result, and a claim that its assumptions hold for an application. Hypotheses need their logical structure: `A AND B` cannot become two alternatives, and `A OR B` cannot become a requirement for both. Bound variables need explicit identities and scopes. The source-native terminology stays intact; an Epiphysics interpretation is a separate mapping.
+
+A compact validation contract should identify its required queries, check their answers before and after conversion, count role/type errors, expose any dropped fields, and preserve unknown values. The date regression is one implemented instance. It is not a measured claim about arbitrary papers or all future schemas.
+
+## Direct mathematical connections
+
+1. **Set theory, equivalence relations and quotients.** The criterion above says a representation must not identify records that a required query distinguishes. This is the exact mathematical statement behind the two examples.
+2. **Relational database theory and hypergraphs.** Named participant roles preserve a multiway relation. Ordinary binary graphs can also retain it by introducing a relation entity and linking each participant with its role. The [W3C n-ary relations note](https://www.w3.org/TR/swbp-n-aryRelations/) describes that encoding. A graph is not inherently lossy; the particular projection determines what is lost.
+3. **Category theory.** Schemas and their structure-preserving mappings can be modeled categorically. [Spivak's Functorial Data Migration](https://arxiv.org/abs/1009.1166v4) treats schemas as categories and instances as set-valued functors. The equation `q = q̄ ∘ P` is a commuting diagram. A canonical migration is not automatically invertible or query-preserving for every scientific question.
+4. **Logic and dependent type theory.** Typed variables, quantifiers, hypotheses and proof terms give a precise representation of theorem applicability. [Lean's treatment of quantifiers and equality](https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/) explains the propositions-as-types connection. Checking a proof still depends on an explicit formal statement; it does not establish that a scientific interpretation is appropriate.
+5. **Tensor algebra and convex geometry.** The [tensor-paper examples](papers/euclidean-tensor-geometry/README.md) directly use tensor products, diagonal tensors, spectral monotones and mean width. Those structures explain their particular resource costs. The date-role repair does not require a tensor model, and the paper's cost formula does not become a price for arbitrary research graphs.

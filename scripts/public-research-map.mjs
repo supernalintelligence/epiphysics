@@ -191,7 +191,14 @@ export function createPublicMap(root, { publishedSlugs } = {}) {
       text(node.claim_supported, 'bibliographic support description');
       if (node.date === null) assert.ok(['undated_live_documentation', 'mutable_main_revision_unverified'].includes(node.date_type), 'Undated source must say why');
       else date(node.date, 'source date', true);
+      // These are distinct bibliographic roles, never substitutes for collection time.
+      const history = {};
+      for (const [input, output] of [['first_submitted', 'firstSubmitted'], ['revision', 'revision'], ['reprint_date', 'reprintDate']]) {
+        if (Object.hasOwn(node, input)) history[output] = date(node[input], input, true);
+      }
+      if (Object.hasOwn(node, 'version_reviewed')) history.versionReviewed = text(node.version_reviewed, 'reviewed version', 128);
       return { ...common, href: externalHref(node.url), date: node.date, dateType: text(node.date_type, 'date type', 128),
+        ...history,
         reviewedOn: date(node.reviewed_on, 'source review date'), bibliographicOnly: true,
         limitations: [text(node.limitation, 'source limitation')] };
     }

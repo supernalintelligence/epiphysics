@@ -7,6 +7,7 @@ export type ClaimNode = {
 export type SourceNode = {
   id: string; kind: 'source'; title: string; href: string;
   date?: string | null; dateType?: string | null; reviewedOn?: string | null;
+  firstSubmitted?: string; revision?: string; reprintDate?: string; versionReviewed?: string;
   bibliographicOnly: boolean; limitations: string[];
 };
 export type DocumentNode = {
