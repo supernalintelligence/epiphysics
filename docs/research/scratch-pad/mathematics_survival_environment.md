@@ -43,3 +43,13 @@ My reading in four claims:
 1. Which space and notion of convergence is meant by "limit" (representations, environments or tests).
 2. Whether claim 2 (the environment evolved to require verification) is to be treated as a hypothesis to test or as background.
 3. Whether the stochastic extension is the place to develop this, with P(survive) as the new quantity.
+
+## Owner answer, 2026-12-01
+
+OWNER: "limit i verifiable." (answer to: what does "limit" range over: representations, environments or tests?)
+
+- MINE, my reading: the limit is taken over verification. Mathematics is what remains verifiable as the tests applied become stricter or more numerous. This is the `tests` option. It matches the mathematics note, where each checker is a binary test and a new independent checker adds a test to the environment (docs/research/science_of_mathematics.md:104).
+- Settled by this answer: the thing that varies along the sequence is the set of tests, not the set of representations or environments.
+- OPEN: "verifiable" (could be checked) and "verified" (has been checked) differ. The limit set depends on which one is meant. A statement can be verifiable and not yet verified.
+- OPEN: a limit needs an order on the tests (for example, one test set contains another) and a rule for convergence. A sequence of nested test sets gives a decreasing family of surviving sets. Whether that family is nested or can be ordered at all is not shown.
+- OPEN: how the stochastic side connects. Where verification only helps survival, the survival probability depends on the tests passed. Whether the same sequence of tests gives a limit there is not defined.
