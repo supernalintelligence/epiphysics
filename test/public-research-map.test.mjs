@@ -7,6 +7,13 @@ import test from 'node:test';
 import { canonical, createPublicMap, MAX_PUBLIC_BYTES, POLICY_PATH, serializePublicMap, sha256, SNAPSHOT_PATH, verifyPublicMap, verifyPublicMapReport, writePublicMap } from '../scripts/public-research-map.mjs';
 
 const catalogFiles = ['registry.json', 'sources-control.json', 'sources-representation.json', 'sources-retrieval.json'];
+
+test('theorem application binding requires the exact approved claim and source citation', t => {
+  const f = fixture(t);
+  f.policy.theoremApplication = { claimId: 'claim_a', sourceId: 'source_owned' };
+  f.putJSON(POLICY_PATH, f.policy);
+  assert.throws(() => createPublicMap(f.root), /requires its approved claim and cited source/);
+});
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'public-map-owned-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));

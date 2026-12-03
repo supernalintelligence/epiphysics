@@ -71,6 +71,31 @@
 .nodeDetails li { padding-left: 2px; margin: 4px 0; }
 .nodeDetails summary { cursor: pointer; padding: 3px 0; }
 .hash { overflow-wrap: anywhere; font-size: .75rem; }
+.theorem { border-top: 1px solid var(--ink); padding: 24px 0; }
+.theorem h3 { font-size: 1.25rem; font-weight: 600; margin: 0 0 14px; }
+.theorem p { margin: 12px 0; }
+.theorem h4 { font-size: 1.125rem; font-weight: 600; margin: 10px 0; }
+.theoremDisclosure { border-top: 1px solid var(--rule); padding: 12px 0; }
+.theoremDisclosure summary { cursor: pointer; color: var(--accent); font-size: 1rem; }
+.theoremDisclosure :is(ul, ol) { padding-left: 24px; }
+.theoremDisclosure li { margin: 10px 0; overflow-wrap: anywhere; }
+.theoremScope { color: var(--muted); font-size: .9375rem; }
+.applicationChoice { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.applicationChoice button { flex: 1 1 180px; min-height: 48px; border: 1px solid var(--rule); background: white; color: var(--ink); padding: 12px; text-align: left; }
+.applicationChoice button[aria-pressed=true] { border-color: var(--accent); background: #edf3ed; }
+.applicationResult { border-bottom: 1px solid var(--rule); padding: 12px 0 22px; }
+.accepted, .rejected { font-size: .9375rem; font-weight: 600; }
+.accepted { color: #246044; }
+.rejected { color: #8c352e; }
+.formula { font-family: Georgia, serif; font-size: clamp(1.25rem, 2.5vw, 1.75rem); line-height: 1.4; }
+.premiseList { padding-left: 22px; font-size: .9375rem; }
+.premiseList li { margin: 8px 0; }
+.theoremLimits { border-left: 3px solid var(--rule); padding-left: 16px; margin-top: 20px; }
+.entityDefinitions > div { margin: 18px 0; }
+.entityDefinitions dt { font-weight: 600; }
+.entityDefinitions code { font-weight: 400; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.entityDefinitions dd { margin: 4px 0; }
+.symbolic { font-size: .875rem; max-height: 380px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #f5f7f3; color: var(--ink); padding: 16px; }
 .noRelationships { color: var(--muted); font-size: .875rem; padding: 12px 0 0; border-top: 1px solid var(--rule); margin: 0; }
 .empty { color: var(--muted); padding: 22px 0; }
 .filterNotice { padding: 12px 15px; background: #f5f7f3; color: var(--muted); font-size: .8125rem; margin: 0 0 22px; }

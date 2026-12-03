@@ -3,6 +3,22 @@ export type ClaimBasis = 'reported' | 'inferred' | 'observed';
 export type ClaimNode = {
   id: string; kind: 'claim'; title: string; statement: string;
   status: ClaimStatus; basis: ClaimBasis;
+  theorem?: TheoremApplication;
+};
+export type TheoremApplication = {
+  theoremId: string; title: string; quantifiers: string; clauses: string[];
+  source: { href: string; page: number; pdfSha256: string };
+  statement: unknown; entities: { id: string; name: string; definition: string }[];
+  scope: string; assurance: string;
+  applications: {
+    id: string; title: string; decision: 'accepted' | 'rejected';
+    checks: { predicate: string; passed: boolean; detail: unknown }[];
+    bindings: Record<string, unknown>;
+    conclusion: null | { numeric_value: number; mean_width: number; q: number };
+    counterexample: null | { site_basis_indices: Record<string, number>; tensor_coefficient: number; required_diagonal_coefficient: number; port_assignment?: Record<string, number> };
+    dimensions: Record<string, number>; separateProductPrice: number;
+    ports: { id: string; site: string; label: string; slot: number }[];
+  }[];
 };
 export type SourceNode = {
   id: string; kind: 'source'; title: string; href: string;

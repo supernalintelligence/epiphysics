@@ -122,3 +122,20 @@ This also suggests a precise evaluation target. Retain both valid reformulations
 The next useful integration would attach a structured statement and its application records to an existing claim node, with links to the native entities and source passage. A reader could then inspect “why applicable?” or “which assumption failed?” from that claim. The current implementation is local to this paper and does not yet change the public graph. A generic claim validator should keep reported statements, formal proof checks, application checks and empirical observations as separate record kinds.
 
 For discussion, the central choice is which scientific questions each representation promises to preserve. Start with questions we can execute, such as applicability, participant identity and date role. Category theory can organize the mappings, and logic can organize the statements, but each mapping still needs its own preservation argument or bounded check. An AI-proposed analogy between two papers should enter as a proposed mapping with unresolved obligations until those checks exist.
+
+## Research-map theorem workflow, December 3, 2026
+
+Request: “please plan and do that.” Accepted scope: connect the paper, native entities and application results to the existing research map so a reader can inspect a supported conclusion and an unsupported transfer. No new agents or recurring runs.
+
+| Reuse decision | Implementation and acceptance check |
+| --- | --- |
+| Extend the existing catalog and explicit public projection | Add the reported theorem and a separate transfer limitation, with source and research-program citations. Preserve all previous claims. |
+| Reuse the finite theorem checker | Recompute its accepted and rejected applications during explicit export and verification. Refuse stale saved reports or modified inputs outside the pinned commit. |
+| Extend the existing selected-claim panel | Show source, native definitions, scoped statement, bindings, premise checks, conclusion and counterexample. Preserve search, deep links and the relationship diagram. |
+| Reuse existing testing and local preview | Test the actual exported data, click both application choices, inspect the source and entity disclosures, and check the rendered layout. |
+
+The public theorem detail is an allowlisted projection of the existing paper record. It excludes local filesystem capture paths. The source commit and catalog digest bind the paper record, saved applications and checker dependencies. Verification runs the finite checker without network, model calls or ledger writes. The generic knowledge compiler also retains the new claim and citation relationships through the existing schema.
+
+The next evaluation is transfer to a second paper with its own hypotheses. Measure unsupported conclusions accepted, valid in-scope applications rejected, missing assumptions, and time to a source-supported answer. This milestone does not measure those rates across a corpus. The evidence loop remains paused.
+
+Second-paper boundary check: the existing “Actions change prediction targets” claim cites Perdomo et al., *Performative Prediction* (ICML 2020). Its source page and catalog limitation describe convergence and stability under formal assumptions. The same map displays the statement, source and qualification. Selecting it after a tensor application clears the tensor result and explicitly says that no application checker is attached. Four regression checks require the correct statement, source link, visible assumption limitation and absence of a transferred acceptance/rejection result. This establishes safe presentation of a second paper, not cross-paper theorem checking. Its formal hypotheses remain unstructured here, so missed-assumption and false-acceptance rates on real applications are not measured. A human's time to a supported answer was also not measured.

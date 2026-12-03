@@ -134,7 +134,7 @@ function publishedDocument(raw, label) {
 }
 
 function policyShape(policy) {
-  fields(policy, ['schemaVersion', 'sourceCommit', 'catalogFiles', 'nodeIds', 'documents'], [], 'publication policy');
+  fields(policy, ['schemaVersion', 'sourceCommit', 'catalogFiles', 'nodeIds', 'documents'], ['theoremApplication'], 'publication policy');
   assert.equal(policy.schemaVersion, 1);
   assert.match(policy.sourceCommit, /^[a-f0-9]{40}$/);
   assert.deepEqual(policy.catalogFiles, CATALOG_FILES, 'Only the four reviewed catalog files are allowed');
@@ -231,6 +231,34 @@ export function createPublicMap(root, { publishedSlugs } = {}) {
   for (const node of nodes) {
     assert.ok(edges.some(edge => edge.source === node.id || edge.target === node.id), `Approved node has no public relationship: ${node.id}`);
     if (node.kind === 'claim') assert.ok(edges.some(edge => edge.source === node.id && edge.type === 'cites'), `Claim has no public citation: ${node.id}`);
+  }
+  if (policy.theoremApplication) {
+    const binding = policy.theoremApplication;
+    fields(binding, ['claimId', 'sourceId'], [], 'theorem binding');
+    const claim = nodes.find(n => n.id === binding.claimId && n.kind === 'claim');
+    const source = nodes.find(n => n.id === binding.sourceId && n.kind === 'source');
+    assert.ok(claim && source && edges.some(e => e.source === claim.id && e.target === source.id && e.type === 'cites'),
+      'Theorem application requires its approved claim and cited source');
+    const retained = path => {
+      const raw = committedAndCurrent(root, commit, path);
+      files.push({ name: path, hash: sha256(raw) });
+      return raw;
+    };
+    const paper = 'research/meta-representation/papers/euclidean-tensor-geometry/';
+    const record = json(retained(paper + 'entities.json'));
+    const report = json(retained(paper + 'theorem-applications.json'));
+    // Bind the small local checker and its imported modules to the same retained commit.
+    for (const name of ['__init__', 'tensor_theorem', 'tensor_triangles', 'transforms', 'manifests', 'assertions', 'store']) {
+      retained(`engine/epiphysics/${name}.py`);
+    }
+    const result = execFileSync('python3', ['-m', 'epiphysics.tensor_theorem', '--public'], {
+      cwd: root, input: JSON.stringify({ record, report }), timeout: 10_000, maxBuffer: 131072,
+      env: { PATH: process.env.PATH, PYTHONPATH: join(root, 'engine'), PYTHONDONTWRITEBYTECODE: '1', PYTHONNOUSERSITE: '1' },
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    const theorem = json(result);
+    assert.equal(externalHref(theorem.source.href), source.href, 'Theorem source does not match its graph citation');
+    claim.theorem = theorem;
   }
   const payload = { schemaVersion: 1, sourceCommit: commit,
     catalogHash: sha256(canonical({ policy, files: files.map(({ name, hash }) => ({ name, hash })) })), nodes, edges, limits: LIMITS };

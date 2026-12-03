@@ -1,6 +1,7 @@
 import { claimsIn, type ResearchMapData } from './model';
 
 export const EVIDENCE_ORIGINS = {
+  research_interpretation: { label: 'Research interpretation', description: 'A source-grounded interpretation or limit on transferring a result. Read the argument separately from the reported theorem and its application checks.' },
   local_observation: { label: 'Local observation', description: 'Measured on retained documents or an actual document artifact. Read the linked record for the sample, method and limits.' },
   published_research: { label: 'Published research', description: 'A result reported by external researchers. This project has not reproduced it.' },
   source_documentation: { label: 'Source documentation', description: 'A statement grounded in protocol or standards documentation, rather than a project experiment.' },
@@ -13,8 +14,10 @@ export type EvidenceOrigin = keyof typeof EVIDENCE_ORIGINS;
 
 // Curator annotations for this exact public export. Keep the source catalog and
 // its evidence edges unchanged. A different export requires a new origin review.
-export const REVIEWED_PAYLOAD_HASH = '824609564a4eb886f41856988e1a4eaef09814e430e96a5895e701f3600fcf7b';
+export const REVIEWED_PAYLOAD_HASH = 'baf3f4d5f9bc5ad3aed0f0fcdb32ec7aee39462526ce047322ab5ef7a84daa11';
 export const REVIEWED_ORIGINS: Readonly<Record<string, EvidenceOrigin>> = {
+  claim_euclidean_price: 'published_research',
+  claim_tensor_transfer_limit: 'research_interpretation',
   claim_concentration: 'hypothesis',
   claim_decision_information_result: 'simulation',
   claim_decision_late_rights: 'simulation',
