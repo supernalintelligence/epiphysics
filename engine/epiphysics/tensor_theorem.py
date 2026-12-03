@@ -11,6 +11,7 @@ from copy import deepcopy
 from itertools import combinations
 import json
 import math
+import sys
 
 from .store import canonical, digest
 from .tensor_triangles import DEFAULT_RECORD, DEFAULT_SITES, build_graph, decode, evaluate
@@ -180,7 +181,12 @@ def run_demo(record):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Print complete bindings, premise checks, counterexamples and source identity")
+    parser.add_argument("--public", action="store_true", help="Verify a record and saved report supplied on stdin, then emit the public view")
     args = parser.parse_args()
+    if args.public:
+        payload = json.load(sys.stdin)
+        print(json.dumps(public_theorem(payload["record"], payload["report"]), ensure_ascii=False, allow_nan=False))
+        return
     report = run_demo(json.loads(DEFAULT_RECORD.read_text()))
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False))
@@ -197,6 +203,44 @@ def main():
             print("  Counterexample:", json.dumps(app.get("counterexample")))
             print(f"  Separate product-of-wires calculation: {row['separate_tensor_product_evaluation']:g}")
         print("  Statement, entities and application survive JSON round trip:", row["exact_serialization_replay"])
+
+
+def public_theorem(record, saved_report):
+    """Explicit public projection, recomputed without a network or model call."""
+    report = run_demo(record)
+    if saved_report != report:
+        raise ValueError("Saved theorem applications differ from recomputed results")
+    rep = checked_theorem(record)
+    nodes = {n["id"]: n for n in record["nodes"]}
+    applications = []
+    for example, row in zip(record["examples"], report["applications"]):
+        graph = build_graph(example, DEFAULT_SITES)
+        _, order, by_site, _, port_labels, _ = decode(graph)
+        app = row["application"]
+        applications.append({
+            "id": row["example_id"], "decision": app["decision"],
+            "title": "Shared binary label" if app["decision"] == "accepted" else "Independent edge wires",
+            "checks": app["checks"], "bindings": app["bindings"],
+            "conclusion": app["conclusion"], "counterexample": app.get("counterexample"),
+            "separateProductPrice": row["separate_tensor_product_evaluation"],
+            "dimensions": evaluate(graph)["local_dimensions"],
+            "ports": [{"id": p["id"], "site": s, "label": port_labels[p["id"]], "slot": p["slot"]}
+                      for s in order for p in by_site[s]],
+        })
+    return {
+        "theoremId": THEOREM_ID, "title": "Theorem 1.1: Euclidean prices",
+        "source": {"href": record["source"]["url"], "page": 2, "pdfSha256": rep["source"]["pdf_sha256"]},
+        "quantifiers": "For every coefficient field k and real Hilbert space K, there exists one compatible price assignment H satisfying all three clauses.",
+        "clauses": ["Shared labels: H(Δ_S(q)) = W(S) log₂(q) for every finite nonempty S and integer q ≥ 1.",
+                    "Spectral realization: on each finite positive-diameter site set, H is mean width times the logarithm of a spectral point, with grouping, padding and compatibility.",
+                    "Placement invariance: for nonzero tensors, H depends only on labeled distances and scales linearly under nonnegative scaling."],
+        "statement": rep["statement"],
+        "entities": [{"id": eid, "name": nodes[eid]["name"], "definition": nodes[eid]["definition"]}
+                     for eid in rep["native_entities"]],
+        "scope": "This checker handles Q, three distinct sites in Euclidean R², and at most six binary ports. It checks exact coefficients in the supplied grouped basis. Only the shared-label clause is executed.",
+        "assurance": "The reported theorem is assumed. Its proof was not checked locally. Example coordinates are constructed; spectral price is not money or utility.",
+        "applications": applications,
+    }
 
 
 if __name__ == "__main__":

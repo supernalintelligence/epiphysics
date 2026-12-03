@@ -5,7 +5,7 @@ import unittest
 from epiphysics.store import canonical
 from epiphysics.tensor_triangles import DEFAULT_RECORD, DEFAULT_SITES, build_graph
 from epiphysics.tensor_theorem import (
-    apply_shared_label_price, checked_theorem, check_scope, run_demo, theorem_context,
+    apply_shared_label_price, checked_theorem, check_scope, run_demo, theorem_context, public_theorem,
 )
 from epiphysics.transforms import _compute_graph
 
@@ -110,6 +110,19 @@ class TensorTheoremTests(unittest.TestCase):
         report = run_demo(self.record)
         self.assertEqual([r["application"]["decision"] for r in report["applications"]], ["accepted", "rejected"])
         self.assertTrue(all(r["exact_serialization_replay"] for r in report["applications"]))
+
+    def test_public_view_preserves_entities_and_rejects_a_stale_saved_application(self):
+        report = run_demo(self.record)
+        view = public_theorem(self.record, report)
+        self.assertEqual([a["decision"] for a in view["applications"]], ["accepted", "rejected"])
+        self.assertEqual(view["statement"], checked_theorem(self.record)["statement"])
+        self.assertEqual([e["id"] for e in view["entities"]], checked_theorem(self.record)["native_entities"])
+        self.assertNotIn('.supernal-local', json.dumps(view))
+        self.assertNotIn('local_capture', json.dumps(view))
+        self.assertEqual(len(view["applications"][1]["ports"]), 6)
+        report["applications"][1]["application"]["decision"] = "accepted"
+        with self.assertRaisesRegex(ValueError, "differ from recomputed"):
+            public_theorem(self.record, report)
 
 
 if __name__ == "__main__":
