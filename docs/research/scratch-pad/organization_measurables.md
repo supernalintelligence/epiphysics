@@ -1,0 +1,92 @@
+# Measurable definitions for an organization: mass, force, energy, power
+
+Working note, 2026-12-11. Draft for the owner to correct.
+
+Owner request (2026-12-07): "all the concepts of physics could be directly mapped to things at the level of organizations or definitions, and see how we define those accurately in a manner that is somehow measurable. Energy is the capacity for change, not the rate of change. It's like power."
+
+Owner note (2026-12-11): "noting that we have differnet considerations of what those are."
+
+My reading of the second note: each quantity has more than one definition in the theory pages, so the table lists every reading and does not pick one. If the note means something else, this draft needs a correction.
+
+Rule used: every row comes from a page in this repo, cited by file and line. Where no page gives an observable for an organization, the cell says "none recorded". Nothing here is a new proposal.
+
+Paths: `GM` = `docs/theory/01_generalized_mechanics.md`, `P3` = `docs/theory/03_intelligence_consciousness_agency.md`, `P5` = `docs/theory/05_ontology_and_open_questions.md`, `EI` = `docs/theory/02_5_entity_interaction.md`, `GL` = `docs/theory/glossary.md`, `EL` = `docs/applications/efficiency_limits.md`, `CE` = `docs/applications/companies_as_entities.md`.
+
+## State and rate (needed by every row below)
+
+| Quantity | Definition in the theory | Observable recorded for an organization | Source |
+|---|---|---|---|
+| State $X$ | A representation of the entity | none recorded as a fixed coordinate set for an organization | GM section 1 |
+| Rate $\dot{X}$ | $v_X = dX/dt$ | none recorded for an organization. The page gives price change for an economy | GM:217-235 |
+| Metric $g_{ij}$ | Sets what "distance" and "speed" mean in the state space | none recorded. The page calls it "a non-trivial structural choice" | GM:404 |
+
+Consequence: every quantity that contains $\dot{X}$ or $\lvert\dot{X}\rvert^2$ (momentum, force, kinetic energy, power) has no number for an organization until $X$ and the metric are chosen.
+
+## Mass $\mathcal{M}$
+
+Definition: integral of causal density over the entity's region (GM:239-250, GL:60). The theory names four independent routes to it (GM:257). They are the "different considerations" for mass.
+
+| Reading | What the theory says to measure | Observable recorded for an organization | Source |
+|---|---|---|---|
+| Structural | Characterize internal causal connections | "internal operational density: personnel structures, policy frameworks, contractual obligations, communication networks, cultural norms" | GM:257, GM:279 |
+| Dynamic | Apply a perturbation, measure the response | "the force-time integral required to produce measurable state change (policy change latency, reform implementation time)" | GM:257, P5:523 |
+| Energetic | Observe dissolution, measure released capacity | none recorded for an organization | GM:257 |
+| Constructive | Count assembly steps | Social assembly index: "number of hierarchical levels × number of formalized processes × years of accumulated policy" | GM:257, P5:521-523 |
+
+Status stated by the theory:
+- Agreement between the four routes is "the framework's *aspiration*, not a current result" (GM:259).
+- Only ordinal agreement is claimed: the routes should give correlated rankings (GM:259).
+- Mass is a tensor $\mathcal{M}_{ij}$. The scalar is the isotropic case (GM:288). No page records a per-direction observable for an organization.
+
+## Force $F$
+
+| Reading | Definition | Observable recorded for an organization | Source |
+|---|---|---|---|
+| Rate of change of momentum | $F = dp/dt$, with $p = \mathcal{M}\dot{X}$ | none recorded as a direct measure | GM:325-341 |
+| Expanded form | $F = \mathcal{M}\ddot{X} + \dot{\mathcal{M}}\dot{X}$ | Test only: compare reform during a crisis with reform during stability. The trajectories should differ by the $\dot{\mathcal{M}}\dot{X}$ term | GM:346-349, P5:459 |
+| Inferred from response | Force-time integral needed for a measurable state change | Policy change latency, reform implementation time | P5:523 |
+
+Open point: P5:523 uses the same force-time integral to measure mass (dynamic route). Used alone, it cannot give force and mass separately. The theory's answer is that mass must also be measured by a second route (GM:253-259).
+
+## Energy (capacity for change)
+
+Definition: "the capacity to do work: the capacity to produce change in X", $W = \int F \cdot dX$ (GM:369-371, GM:392). For an organization: "the institution's capacity to move its collective state X in the face of institutional inertia and external resistance" (GM:388).
+
+| Reading | Definition | Observable recorded for an organization | Source |
+|---|---|---|---|
+| Work | $W = \int F \cdot dX$ | none recorded | GM:392 |
+| Kinetic $T$ | $\frac{1}{2}\mathcal{M}_{ij}\dot{X}^i\dot{X}^j$ | none recorded for an organization. A test for a social system tracks $T$ over time | GM:397-406, P5:511 |
+| Potential $V(X)$ | Energy stored in position within a field | "distance from equilibrium, operationalized as deviation from the mean-field minimum" (social system). CE classifies each bond as storing capacity or driving action | GM:410, P5:511, CE:148 |
+| Internal $E_{\text{int}}$ | $\mathcal{M}c_{\mathcal{D}}^2$, energy that maintains the structure | none recorded. $c_{\mathcal{D}}$ for institutions is "bounded by decision cycles at ~days" | GM:284, GM:429 |
+| Total input (application page) | "budget, labor-hours, attention" | Budget, labor-hours | EL:160 |
+| Free energy $\mathcal{F}$ | $E_{\text{total}} - \mathcal{T}_{\text{org}} S_{\text{org}}$, the part available for directed work | Needs temperature and entropy. Proxies: context-switching rate, communication with no decision, variance in project velocity, slack | EL:138-160 |
+
+Status stated by the theory:
+- The temperature and entropy proxies are "proposals, not established measurements" (EL:132). Measurement is "the central measurement problem and it is not solved here" (EL:224).
+- Energy is predicted to be not conserved in social state spaces (P5:404). The test is whether $T + V$ stays constant in stable periods and changes in shocks (P5:511).
+- $V$ matters through the shape of the landscape, "not in converting everything to a single energy number" (GM:412).
+
+## Power $\mathcal{P}$ (rate, not capacity)
+
+| Reading | Definition | Observable recorded for an organization | Source |
+|---|---|---|---|
+| Rate of work | $\mathcal{P} = dW/dt = \mathbf{F} \cdot \mathbf{v}_X$ | none recorded | GL:172 |
+| Outgoing causal power | Rate at which entity $E$ does work on entity $j$'s state | none recorded as a direct measure | GL:172, P3:199 |
+| Survival threshold $\mathcal{P}_{\min}$ | Minimum power to repair bonds at the rate they degrade | Firm: "Fixed costs + depreciation", core loop "Revenue cycle" | EI:76-86 |
+| Available power $\mathcal{P}_{\text{available}}$ | Total causal power the entity can draw on | none recorded | EI:80 |
+
+The firm row of the survival threshold is the only place where a theory page gives an organization quantity in units a company already records (money per time).
+
+## What the records leave open
+
+1. No page fixes the state coordinates $X$ or the metric for an organization. Force, kinetic energy and power cannot have numbers until they are fixed.
+2. Mass has three recorded observables for an organization (structural, dynamic, constructive) and no energetic one.
+3. Energy has two recorded input measures (budget, labor-hours) from the application page. The theory page gives the definition and no observable.
+4. Power has one recorded observable, the survival threshold of a firm.
+5. `GM:387` defines a person's emotional energy as the "capacity to sustain $dX/dt$". Sustaining a rate against a restoring force for a duration is work, so the line agrees with the definition only if the duration is included. As written it can be read as power.
+6. The same force-time integral is recorded for both force and mass (P5:523).
+
+## Questions for the owner
+
+- Is the reading of "different considerations" above correct (several definitions per quantity, all listed)?
+- Which state coordinates should an organization use first? The pages give no answer, and every rate quantity depends on it.
