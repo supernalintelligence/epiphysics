@@ -86,7 +86,25 @@ The firm row of the survival threshold is the only place where a theory page giv
 5. `GM:387` defines a person's emotional energy as the "capacity to sustain $dX/dt$". Sustaining a rate against a restoring force for a duration is work, so the line agrees with the definition only if the duration is included. As written it can be read as power.
 6. The same force-time integral is recorded for both force and mass (P5:523).
 
+## Candidate state coordinates for a company (from the records)
+
+Added 2026-12-11. The pages say a company has its own state variable $X_{\text{company}}$ (CE:95) and do not list its components. The items below are what the pages name. They are candidates for the owner to accept, change or reject, not a chosen set.
+
+| Candidate group | What the page names | Countable today? | Source |
+|---|---|---|---|
+| Physical substrate | "employees, offices, servers, inventory, equipment" | Yes, as counts | CE:105 |
+| Informational substrate | "contracts, codebases, process documents, org charts, legal filings, institutional memory systems" | Yes, as counts or sizes | CE:111 |
+| Mimetic substrate | "culture, values, unwritten norms" passed on by imitation | No recorded measure | CE:117 |
+| Macroscopic state | "total output, headcount, budget" | Yes | EL:150 |
+| Bond endpoints | State variables that a bond connects, for example "customer complaint" to "resolution action" | Per bond, as event counts | CE:141 |
+| Strategy, culture | The company-level description that the emergence criterion refers to | No recorded measure | CE:93 |
+
+Notes:
+- The coupling among the three substrates is a tensor $\Gamma_{ij}$ on the state (CE:123-127). It is not a state coordinate. Its proposed metrics are "process adherence, culture-values alignment, participation intensity" (CE:310).
+- No page gives a metric $g_{ij}$ over these coordinates, so $\lvert\dot{X}\rvert$ still has no value even if the coordinates are accepted. Each coordinate has its own rate of change.
+- With a countable coordinate, the per-coordinate rate $\dot{X}^i$ is measurable at once (for example headcount change per quarter). Force and kinetic energy also need the mass tensor entry for that direction, which has no recorded observable.
+
 ## Questions for the owner
 
 - Is the reading of "different considerations" above correct (several definitions per quantity, all listed)?
-- Which state coordinates should an organization use first? The pages give no answer, and every rate quantity depends on it.
+- Which of the candidate state coordinates above should a company use first? Every rate quantity depends on the choice.
