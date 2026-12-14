@@ -136,3 +136,36 @@ What the records leave open for this goal:
 - No record lists the constraints of a country. For a firm the records give `P_min` = "Fixed costs + depreciation" (EI:76-86) and the inputs "budget, labor-hours, attention" (EL:160).
 - No record states how a constraint changes with time, or how to forecast that change.
 - PR is marked "Conceptual architecture" (PR:644). No experiment has run on it.
+
+## Owner's correction and base constraints (2026-12-14, later the same day)
+
+Owner's words, verbatim: "semi-reflective means self-reflective and responsive (lifelike based on evironment, intelligent itself). The JEPA are tools fo rthese things and mayb egood representational systems no? constraints are derived from base physics on certain levels, but then some people believe insane things tha tdrive motion forward too. so we're working on a higher order theory  right?  So we need to consider how this could b emost useful. So yes w eneed to know these. the base constraints ar ematerial, energy, and the ability to create, convert, translate and other sourt of modalities tha tneed to be considered. Likely complex economic systems take all of this into account as well. I'm trying to figur eout how to imagine this theory usefully and functionally"
+
+This replaces my earlier reading of "semi-reflective". The owner's meaning: the system reflects on itself, responds to its environment, and is itself intelligent. My earlier reading (the forecast changes the system) is one case of that and is not the main point.
+
+Records that match each part (BF = `docs/theory/belief_field.md`, P5 = `docs/theory/05_ontology_and_open_questions.md`, CE = `docs/applications/companies_as_entities.md`):
+
+| Owner's point | What the record says | Source |
+|---|---|---|
+| Constraints come from base physics | The actual potential field `V(X)`: "the real landscape of forces, attractors, barriers, and gradients". It exists whether or not the entity knows it | BF:45 |
+| Beliefs drive motion | "The entity acts on V̂, not on V" | BF:49 |
+| Beliefs that do not match the constraints | The gap `ΔV = V̂ − V` is "where the dynamics concentrate". The table names delusion, surprise, fragile, wasteful and inertia | BF:85-96 |
+| Beliefs can change the constraints | A collective belief field can be self-fulfilling ("modifies V to match itself") or self-defeating | BF:324-336 |
+| Self-reflective | Auto-modeling: "representation of the entity's own states" | P5:216 |
+| Self-reflective and its effect on a forecast | Recursive causation: "the entity's state includes its model of its state". It "makes prediction harder from outside" | BF:270 |
+| How to observe belief | Infer `V̂` from behavior ("what it prepares for, what it ignores") and `V` from outcomes | BF:98 |
+| JEPA as a tool | Transformers and world models are described as belief-field generators. No page names JEPA | BF:364-376 |
+
+The owner's list of base constraints, against the records:
+
+| Owner's constraint | Nearest record | Fit |
+|---|---|---|
+| Material | Physical substrate: "employees, offices, servers, inventory, equipment" | CE:105. Direct |
+| Energy | Energy definition (GM:369-371), firm `P_min` (EI:76-86), inputs "budget, labor-hours, attention" (EL:160) | Direct |
+| Ability to create, convert, translate | Coupling tensor `Γ_ij` between the physical, informational and mimetic substrates | CE:123-127. Loose. The record defines coupling strength. It does not name creation, conversion or translation as constraints |
+
+What the records leave open here:
+
+- No record defines the ability to create, convert or translate as a measurable quantity.
+- No record states how long a gap `ΔV` can last before the constraints correct it. A long-horizon forecast needs that quantity.
+- No record connects these constraints to the models that economics already uses for material and energy limits.
