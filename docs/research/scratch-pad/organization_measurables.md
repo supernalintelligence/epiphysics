@@ -169,3 +169,41 @@ What the records leave open here:
 - No record defines the ability to create, convert or translate as a measurable quantity.
 - No record states how long a gap `ΔV` can last before the constraints correct it. A long-horizon forecast needs that quantity.
 - No record connects these constraints to the models that economics already uses for material and energy limits.
+
+## Candidate base constraints with data series (draft for the owner to choose)
+
+Owner's request, verbatim: "So yes w eneed to know these. the base constraints ar ematerial, energy, and the ability to create, convert, translate and other sourt of modalities tha tneed to be considered."
+
+Status of this section: every measure and data series below is my candidate. None comes from a page in this repo. I named the series from memory and did not open them in this session, so coverage years are approximate and unverified. Nothing here is fit for a visitor page until the owner chooses and the series are checked.
+
+### Country
+
+| Constraint | Candidate measure | Candidate public series | Approximate history |
+|---|---|---|---|
+| Material | Domestic material consumption, tonnes per year | UNEP International Resource Panel, Global Material Flows Database | 1970 onward |
+| Material | Iron and steel production | Correlates of War, National Material Capabilities | 1816 onward |
+| Energy | Primary energy consumption | Energy Institute, Statistical Review of World Energy | 1965 onward |
+| Energy | Primary energy consumption | Correlates of War, National Material Capabilities | 1816 onward |
+| Create | Gross fixed capital formation; research spending as a share of output | World Bank, World Development Indicators | 1960 onward |
+| Convert | Energy used per unit of output (energy intensity) | World Bank, World Development Indicators | 1990 onward |
+| Convert | Range of products a country can make (economic complexity index) | Harvard Growth Lab, Atlas of Economic Complexity | 1960s onward |
+| Translate, reading A: move goods | Freight volume; logistics performance index | World Bank | 2007 onward for the index |
+| Translate, reading B: move information between forms | Internet bandwidth and use | International Telecommunication Union | 1990s onward |
+| Scale, for normalization | Population and output | Maddison Project Database | Centuries |
+
+### Company
+
+| Constraint | Candidate measure | Candidate public series |
+|---|---|---|
+| Material | Property, plant and equipment; inventory | Annual reports filed with the US Securities and Exchange Commission (EDGAR) |
+| Energy | Energy purchased; the firm's survival threshold "Fixed costs + depreciation" (EI:76-86, from the records) | Annual reports; CDP climate disclosures for energy use |
+| Create | Research and development expense; capital expenditure | Annual reports |
+| Convert | Gross margin; revenue per unit of assets | Annual reports |
+| Translate | No candidate until the owner states the meaning | |
+
+### Points the owner must settle
+
+- "Translate" has two readings above. They need different data.
+- "Create" and "convert" overlap in these measures. A definition must separate them, or one must be dropped.
+- Economics already uses several of these series: growth models with energy as an input, input-output tables, and the economic complexity index. A test must show what the two-field reading (`V` and `V̂`, BF:45-49) adds to those models.
+- The Correlates of War series is the longest and already combines material and energy. It suits a first backtest over 100 years or more.
