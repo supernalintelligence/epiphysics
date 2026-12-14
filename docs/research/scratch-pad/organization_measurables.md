@@ -108,3 +108,31 @@ Notes:
 
 - Is the reading of "different considerations" above correct (several definitions per quantity, all listed)?
 - Which of the candidate state coordinates above should a company use first? Every rate quantity depends on the choice.
+
+## Owner's stated main goal (2026-12-14)
+
+Owner's words, verbatim: "the bigges tthign is long time forecasting of large-scale systems, countries, companies, etc in terms of their 'physical' constraitns noting that they can chnge (because it is a chaotic system) and semi-reflective"
+
+My reading, not confirmed by the owner:
+
+- The target is a forecast of what bounds a large system over a long horizon, and the path inside those bounds is secondary.
+- The bounds can change with time.
+- "semi-reflective" means reflexive: the forecast, or the system's own model of itself, changes the system.
+
+Records that already address each part (PR = `docs/research/predictive_representation_dynamics.md`, GA = `docs/research/gap_analysis_universal_prediction_2026-06-10.md`, BF = `docs/theory/belief_field.md`):
+
+| Part of the goal | What the record says | Source |
+|---|---|---|
+| Chaos limits the path forecast | No model beats the Lyapunov horizon for trajectory prediction; the prediction claim is horizon-relative | GA:82 |
+| What to forecast past that horizon | "Switch from trajectory prediction to basin prediction at t > τ_L": basins of attraction and transition probabilities between them | PR:154-157 |
+| Long horizons are irreversible | Long timescales hold regime changes, entity death and structural transformation; the Lagrangian needs the drift term `a_i` | PR:145-150 |
+| Which level predicts at long horizons | "Regime-level agents dominate long-horizon prediction"; scoring must be per timescale | PR:565-570 |
+| Reflexivity | The model is an entity coupled to the system; add a self-coupling term `κ_self` | PR:159-164 |
+| Reflexivity in markets | Collective belief `V̂` modifies `V` (Soros) | BF:245 |
+| Detection of reflexivity | Measure if accuracy falls after predictions become public | PR:610-611 |
+
+What the records leave open for this goal:
+
+- No record lists the constraints of a country. For a firm the records give `P_min` = "Fixed costs + depreciation" (EI:76-86) and the inputs "budget, labor-hours, attention" (EL:160).
+- No record states how a constraint changes with time, or how to forecast that change.
+- PR is marked "Conceptual architecture" (PR:644). No experiment has run on it.
