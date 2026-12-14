@@ -223,3 +223,16 @@ This replaces "approximate and unverified" above for the series listed as checke
 | World Bank World Development Indicators, International Telecommunication Union, EDGAR, CDP | Not checked in this session | |
 
 Terms of use: the Correlates of War terms require a citation of each dataset in the form its page gives.
+
+### Load check of the long country series (2026-12-14)
+
+I downloaded version 7 of the National Material Capabilities data to a temporary folder and read the abridged file. It is not stored in this repo.
+
+- 17,121 rows, 217 states, years 1816 to 2022.
+- Columns: `stateabb`, `ccode`, `year`, `milex`, `milper`, `irst` (iron and steel), `pec` (primary energy consumption), `tpop`, `upop`, `cinc`, `version`.
+- Sample, United States, `irst` and `pec`: 1816: 80 and 254. 1900: 10,352 and 256,081. 1950: 87,848 and 1,241,836. 2022: 80,535 and 3,436,075.
+- Source: [correlatesofwar.org](https://correlatesofwar.org/data-sets/national-material-capabilities).
+
+### Correction (2026-12-14)
+
+Two sections above state "No record lists the constraints of a country". That is incomplete. The survival threshold table gives a row for a nation-state: persistence loop "Tax base + governance loop", threshold "Minimum viable state budget" (`docs/theory/02_5_entity_interaction.md:87`). The records give no observable for it and no material or energy constraint for a country.
