@@ -258,3 +258,28 @@ Limits:
 - Only states that exist at both dates are counted, so states that ended are left out. That raises the correlations.
 - The quantities are totals. A large country stays large, so part of the stability is size.
 - A rank correlation says nothing about the level of a bound or about when a bound stops an entity.
+
+### Check of the remaining series (2026-12-14, by direct query)
+
+Measured for the United States through the World Bank data interface. Other countries can have fewer years.
+
+| Series | Indicator code | Years with data |
+|---|---|---|
+| Gross fixed capital formation, share of output | `NE.GDI.FTOT.ZS` | 1970 to 2024 |
+| Research and development spending, share of output | `GB.XPD.RSDV.GD.ZS` | 1996 to 2023 |
+| Energy intensity of primary energy | `EG.EGY.PRIM.PP.KD` | 2000 to 2022 |
+| Energy use per person | `EG.USE.PCAP.KG.OE` | 1990 to 2024 |
+| Individuals using the Internet, share of population | `IT.NET.USER.ZS` | 1990 to 2024 |
+
+This corrects the table above: I wrote "1960 onward" for capital formation and research spending and "1990 onward" for energy intensity. The measured starts are 1970, 1996 and 2000.
+
+Company filings: the public data interface of the US Securities and Exchange Commission answered a query for one firm's research and development expense (HTTP 200). I did not read the values.
+
+Still unchecked: the year range of the economic complexity index, and CDP energy disclosures.
+
+Consequence: the measures for "create" and "convert" reach back 25 to 55 years. Only material, energy and population reach back 200 years. A backtest of the conversion ability over a long horizon needs a different measure or a shorter horizon.
+
+### Defaults applied while two questions wait for the owner
+
+- "Translate": both readings (move goods, move information between forms) stay in the table until the owner picks one.
+- Several readings per physics quantity: the tables keep every reading and choose none, as first stated at the top of this note.
