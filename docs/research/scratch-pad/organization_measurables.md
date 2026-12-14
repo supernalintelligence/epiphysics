@@ -236,3 +236,25 @@ I downloaded version 7 of the National Material Capabilities data to a temporary
 ### Correction (2026-12-14)
 
 Two sections above state "No record lists the constraints of a country". That is incomplete. The survival threshold table gives a row for a nation-state: persistence loop "Tax base + governance loop", threshold "Minimum viable state budget" (`docs/theory/02_5_entity_interaction.md:87`). The records give no observable for it and no material or energy constraint for a country.
+
+### Descriptive check: how stable are the bounds? (2026-12-14)
+
+Reason: I told the owner that material and energy bounds "change slowly, so they can be forecast far ahead". I had no evidence for that. This check measures it on the long country series. It is a description of the data, and it tests no claim of the theory.
+
+Method: for each start year (every 5 years from 1816), take the states present at both the start year and the later year, and compute the Spearman rank correlation of the quantity between the two years. At least 15 states per pair.
+
+| Quantity | After 25 years | After 50 years | After 100 years |
+|---|---|---|---|
+| Population (`tpop`) | 0.98 (lowest 0.95) | 0.93 (lowest 0.86) | 0.86 (lowest 0.69) |
+| Primary energy consumption (`pec`) | 0.93 (lowest 0.83) | 0.82 (lowest 0.58) | 0.67 (lowest 0.41) |
+| Iron and steel production (`irst`) | 0.86 (lowest 0.82) | 0.64 (lowest 0.53) | 0.45 (one start year only) |
+
+Values are the median over start years. Median number of states per pair: 22 to 44.
+
+What it shows: the order of countries by energy use holds well for 25 years and weakens by 100 years. Steel order weakens faster. Population order is the most stable.
+
+Limits:
+
+- Only states that exist at both dates are counted, so states that ended are left out. That raises the correlations.
+- The quantities are totals. A large country stays large, so part of the stability is size.
+- A rank correlation says nothing about the level of a bound or about when a bound stops an entity.
