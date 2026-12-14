@@ -283,3 +283,12 @@ Consequence: the measures for "create" and "convert" reach back 25 to 55 years. 
 
 - "Translate": both readings (move goods, move information between forms) stay in the table until the owner picks one.
 - Several readings per physics quantity: the tables keep every reading and choose none, as first stated at the top of this note.
+
+### Last two series (2026-12-14, by web search)
+
+| Series | Result | Source |
+|---|---|---|
+| Economic complexity index | A ranking series from the Observatory of Economic Complexity, republished by Our World in Data, covers 1964 to 2016. The Harvard Atlas offers bulk downloads; I found no page that states its year range. The two sources give different figures | [Our World in Data](https://ourworldindata.org/grapher/economic-complexity-rankings), [Atlas downloads](https://atlas.hks.harvard.edu/data-downloads/) |
+| CDP company energy disclosures | Not free. Company data needs a paid data license. Only data for cities, states and regions is open | [cdp.net](https://cdp.net/en/data-licenses) |
+
+Consequence: for a company, energy use has no free public series in this list. The annual reports remain the free source, and they report energy cost in few cases.
