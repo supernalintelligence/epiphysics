@@ -207,3 +207,19 @@ Status of this section: every measure and data series below is my candidate. Non
 - "Create" and "convert" overlap in these measures. A definition must separate them, or one must be dropped.
 - Economics already uses several of these series: growth models with energy as an input, input-output tables, and the economic complexity index. A test must show what the two-field reading (`V` and `V̂`, BF:45-49) adds to those models.
 - The Correlates of War series is the longest and already combines material and energy. It suits a first backtest over 100 years or more.
+
+### Check of the series (2026-12-14, by web search)
+
+This replaces "approximate and unverified" above for the series listed as checked. I read search results and source pages. I did not download any data file.
+
+| Series | Result | Source |
+|---|---|---|
+| Correlates of War, National Material Capabilities | Checked. Version 6.0 covers 1816 to 2016, per state and year: total population, urban population, iron and steel production, energy consumption, military personnel, military expenditure. A version 7.0 is listed; I did not check its years | [v6.0](https://correlatesofwar.org/?p=326), [v7.0](https://correlatesofwar.org/data-sets/national-material-capabilities) |
+| UNEP Global Material Flows Database | Checked. The December 2023 update covers 1970 to 2024 for more than 200 countries and territories, with domestic material consumption as a core indicator | [resourcepanel.org](https://resourcepanel.org/global-material-flows-database), [UN note](https://seea.un.org/node/3947) |
+| Energy Institute, Statistical Review of World Energy | Checked. Primary energy consumption from 1965. Our World in Data republishes it as a file for 1965 to 2024 | [Our World in Data](https://ourworldindata.org/grapher/primary-energy-cons) |
+| World Bank Logistics Performance Index | Checked. First edition November 2007, 150 countries, repeated about every two years. It is a short series | [lpi.worldbank.org](https://lpi.worldbank.org/report) |
+| Maddison Project Database 2023 | Checked. Output per person and population for 169 countries, from year 1 to 2022. License CC BY 4.0 | [rug.nl](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023?lang=en) |
+| Atlas of Economic Complexity | Exists, with a data download page. Year range not confirmed | [atlas.hks.harvard.edu](https://atlas.hks.harvard.edu/data-downloads/) |
+| World Bank World Development Indicators, International Telecommunication Union, EDGAR, CDP | Not checked in this session | |
+
+Terms of use: the Correlates of War terms require a citation of each dataset in the form its page gives.
