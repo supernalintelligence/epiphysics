@@ -327,3 +327,15 @@ Existing code: `engine/` stores typed, directed relations with evidence, and ass
 World Religion Data comes from the same project as the long country series above, so joining them by state and year should be direct. I have not tested the join.
 
 Proposed test, not started: does a belief measure improve a forecast over the physical series alone?
+
+### Join test of the religion data with the long country series (2026-12-17, measured)
+
+I downloaded `WRP_national.csv` and the abridged country series (version 7) from correlatesofwar.org and joined them by state code and year.
+
+| Measure | Result |
+|---|---|
+| Religion file | 1,995 rows, 84 columns, 200 states, 14 years from 1945 to 2010 |
+| Rows that match a row in the country series | 1,979 of 1,995 (99.2%) |
+| Rows with no match | 16. The first eight are in 1950 to 1980, for example state 51 in 1960 and state 600 in 1955. I did not check the cause |
+
+Consequence: one table can hold followers of each religion beside energy, steel and population, per state, at 14 dates. This is a load check. It tests no claim of the theory.
