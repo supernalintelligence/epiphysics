@@ -370,3 +370,38 @@ Limits:
 - The file counts followers. It does not measure strength of belief or the effect of a belief on action.
 
 What this shows: over 25 to 50 years, which states are mostly Christian or mostly Muslim changes about as slowly as which states use the most energy. It tests no claim of the theory, and it does not show that belief predicts anything.
+
+### First test: does religion data improve a 25-year forecast of energy use? (2026-12-17, measured, one run)
+
+Why I ran it: I recommended this test twice and got no answer. It changes only this note.
+
+Design, fixed before the run:
+
+- Target: growth of primary energy use of a state over 25 years, as `log(pec[t+25] / pec[t])`.
+- Test start years: 1975, 1980, 1985. Each model trains only on start years at least 25 years earlier, so no later outcome reaches the training data.
+- Model A: the mean growth in the training data.
+- Model B: physical measures at the start year (energy use, population, energy growth over the previous 10 years).
+- Model C: B plus five religion shares (Christian, Muslim, Buddhist, Hindu, not religious).
+- Model D: B plus region. Model E: D plus the religion shares.
+- Fit: least squares with a small ridge term. Error: root mean square error on the test rows, 387 in total.
+
+| Model | Root mean square error | Mean absolute error |
+|---|---|---|
+| A mean | 1.77 | 1.65 |
+| B physical | 1.30 | 1.10 |
+| C physical and religion | 3.41 | 1.53 |
+| D physical and region | 1.49 | 1.25 |
+| E physical, region and religion | 2.12 | 1.47 |
+
+Resampling states 4,000 times: C minus B is 0.40 to 3.60 (95% range), and E minus D is 0.18 to 1.14. Both ranges are above zero, so the religion shares made this forecast worse. B minus A is -0.59 to -0.34, so the physical measures made it better.
+
+Result: negative. Follower shares did not improve this forecast. They made it worse.
+
+Limits, which decide how much this result means:
+
+- All models are poor. The spread of the target in the test rows is 0.70, and the best error is 1.30. Energy growth from 1945 to 1970 was much higher than from 1975 to 2010, so a model trained on the first period overshoots the second.
+- The training data has 92 to 220 rows, mostly states that existed by 1960. Many test states are newer and have religion mixes the training data never held, so the model extrapolates. This explains the large errors of C.
+- The file counts followers. The theory speaks of a belief field and of a gap between belief and the actual potential (`docs/theory/belief_field.md`). Follower shares measure neither.
+- One target (energy), one horizon (25 years), one run. I changed nothing after I saw the result.
+
+What this does and does not say: adding a count of followers to a linear model does not help. It says nothing about whether a measure of the belief gap would help, because this list has no such measure yet.
