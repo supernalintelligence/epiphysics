@@ -292,3 +292,38 @@ Consequence: the measures for "create" and "convert" reach back 25 to 55 years. 
 | CDP company energy disclosures | Not free. Company data needs a paid data license. Only data for cities, states and regions is open | [cdp.net](https://cdp.net/en/data-licenses) |
 
 Consequence: for a company, energy use has no free public series in this list. The annual reports remain the free source, and they report energy cost in few cases.
+
+## Graph design for bounds and beliefs (2026-12-17, draft for the owner to choose)
+
+Owner's words: "what is the graph network or graph system that we can use to describe this and how that would work with our representational thin. we have some recent chats/conversations thinking abou tthings related to things that have force as well lik e'gods' becau ethey cause change becuase people believen them etc... things like th."
+
+My reading: which graph structure can hold entities, physical bounds and beliefs, where a thing that people believe in exerts force.
+
+Proposal (my synthesis, untested): a directed hypergraph with typed links that change over time.
+
+| Part | Content | Record |
+|---|---|---|
+| Base structure | One link can join many events | The cause-plex is a hypergraph, `docs/theory/00b_event_layer.md:81` |
+| Node state | A vector, because a plain graph loses state, coupling type and scale | `docs/research/predictive_representation_dynamics.md`, section 6. That section prefers regions in an embedding space. The hybrid is my proposal |
+| Belief node | A religion, nation, market or company, carried by people, texts and shared ideas | `docs/theory/02_meta_entities.md`, sections 2.1 to 2.4 |
+| Force of a belief node | Shared beliefs add up: `V̂_collective = Σ w_j V̂_j`. People act on that field | `docs/theory/belief_field.md`, "Collective Belief Fields" |
+| Loop | Actions renew the belief | `docs/theory/02_5_entity_interaction.md:58` |
+
+Two distinctions, both mine:
+
+- Content and effect are separate claims. What a belief says can be false while its effect on people is real.
+- Removal test: without believers, texts and practices, the force of a belief node goes to zero. The force of gravity does not.
+
+Existing code: `engine/` stores typed, directed relations with evidence, and assertions with valid dates. It has no group links, no belief node type and no force calculation.
+
+### Candidate belief measures (by web search; no file downloaded)
+
+| Series | Coverage | Limit | Source |
+|---|---|---|---|
+| World Religion Data v1.1 | Followers of each religion per state, every five years, 1945 to 2010 | Missing cases are imputed. Counts followers, not strength of belief | [Correlates of War](https://correlatesofwar.org/?p=316) |
+| World Values Survey | Seven waves, 1981 to 2022; 66 countries and territories in wave 7 | Free for non-profit use. Confidence in government: variable not confirmed | [WVS](https://www.worldvaluessurvey.org/WVSEVStrend.jsp) |
+| Business confidence | United States from 1950; Denmark and Ireland 1985; Turkey 1991; Brazil 1995 | Start dates come from a mirror, not from the OECD | [Economy.com](https://www.economy.com/united-states/business-confidence) |
+
+World Religion Data comes from the same project as the long country series above, so joining them by state and year should be direct. I have not tested the join.
+
+Proposed test, not started: does a belief measure improve a forecast over the physical series alone?
