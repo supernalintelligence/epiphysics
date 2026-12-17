@@ -339,3 +339,34 @@ I downloaded `WRP_national.csv` and the abridged country series (version 7) from
 | Rows with no match | 16. The first eight are in 1950 to 1980, for example state 51 in 1960 and state 600 in 1955. I did not check the cause |
 
 Consequence: one table can hold followers of each religion beside energy, steel and population, per state, at 14 dates. This is a load check. It tests no claim of the theory.
+
+### The 16 unmatched rows, and how stable the religion shares are (2026-12-17, measured)
+
+Unmatched rows: 13 of the 16 fall one or two years before the first year of that state in the country series (for example Jamaica 1960, first year 1962; Kuwait 1960, first year 1961). The other 3 (Morocco 1955, Tunisia 1955, Japan 1950) fall inside the span of the state. I did not check why the country series omits those years.
+
+Stability, same method as "Descriptive check: how stable are the bounds?" above: Spearman rank correlation across states between a start year and a later year, median over start years.
+
+| Share of population | 25 years | 50 years | 65 years (one start year) |
+|---|---|---|---|
+| Christian | 0.93 | 0.83 | 0.56 |
+| Muslim | 0.94 | 0.89 | 0.81 |
+| Buddhist | 0.74 | 0.74 | 0.56 |
+| Hindu | 0.77 | 0.69 | 0.57 |
+| Not religious | 0.72 | 0.53 | 0.61 |
+
+Start years: 9 at 25 years, 4 at 50 years, 1 at 65 years. States present at both dates: 63 or 64 at the smallest.
+
+The largest religious group of a state is the same group after 25 years in 957 of 1,039 pairs (92%), after 50 years in 293 of 324 (90%), and after 65 years in 59 of 63 (94%).
+
+For comparison, the bounds at 25 and 50 years: population 0.98 and 0.93, primary energy 0.93 and 0.82, iron and steel 0.86 and 0.64.
+
+Limits:
+
+- The periods differ. The bounds run from 1816, the religion data from 1945.
+- The bounds are totals and the religion values are shares, so the two rows of numbers do not measure the same kind of thing.
+- The religion file imputes missing cases, which can make a series look more stable than it is.
+- Only states present at both dates count.
+- Buddhist and Hindu shares are zero in most states, so many ranks are tied.
+- The file counts followers. It does not measure strength of belief or the effect of a belief on action.
+
+What this shows: over 25 to 50 years, which states are mostly Christian or mostly Muslim changes about as slowly as which states use the most energy. It tests no claim of the theory, and it does not show that belief predicts anything.
