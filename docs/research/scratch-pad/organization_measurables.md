@@ -446,3 +446,13 @@ How this fits the standard form above (my synthesis):
 - Information layers (internet, phone, satellite) have links that depend little on distance.
 - Technology changes the link matrix of a layer over time, so `A[i, j, layer]` becomes `A[i, j, layer, t]`. A new technology can add a layer.
 - A movie is this model shown over time: nodes on a map, one layer shown at a time, and the links that change. Nothing is built, and the owner has not asked for a build.
+
+### Sources for the standard names (2026-12-17, by web search; abstracts only, full texts not read)
+
+| Part of the form | Source | What the source confirms |
+|---|---|---|
+| 2. Layers as a tensor | De Domenico and others, "Mathematical Formulation of Multilayer Networks", Physical Review X 3, 041022 (2013), [arXiv:1307.4977](https://arxiv.org/abs/1307.4977) | A matrix is not enough for networks with several link types or with time. The paper builds a tensor form that covers both |
+| 3. Group links | Battiston and others, "Networks beyond pairwise interactions: structure and dynamics", Physics Reports 874 (2020), [arXiv:2006.01764](https://arxiv.org/abs/2006.01764) | Many interactions join three or more nodes. The review covers hypergraphs and the dynamics on them (diffusion, spreading, social dynamics) |
+| 4. Fractional membership | Airoldi, Blei, Fienberg and Xing, "Mixed Membership Stochastic Blockmodels", Journal of Machine Learning Research 9 (2008), [jmlr.org](https://www.jmlr.org/papers/v9/airoldi08a.html) | Each node has a vector of membership fractions over groups, so a node can belong to several groups |
+
+Still unchecked: the aggregate link formula `S^T A S`, the name "networked dynamical system" for the update rule, and the stocks and flows tradition. No source here combines all five parts with a survival condition. That combination is my synthesis.
