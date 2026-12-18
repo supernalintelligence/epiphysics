@@ -471,3 +471,37 @@ Setup: 6 nodes with random link strengths, 2 groups of 3, and a linear update ru
 Meaning: the aggregate is exact only when the members of a group are alike. The spread inside a group measures how much the group node misleads, which supports keeping the spread as part of the state of the aggregate.
 
 Limits: a linear rule, random links, 6 nodes. My first run of this check used a wrong normalization, and I corrected it before I recorded these numbers. It shows a property of the arithmetic. It tests no claim about real systems.
+
+### Working default for the layers, and a diagram (2026-12-17)
+
+Default applied while the layer question waits for the owner: extraction, delivery and movement, money, information and belief, authority, kinship. The owner can add, remove or split any of them.
+
+Diagram of the form (syntax checked with a Mermaid validator). Solid arrows are interaction layers. Dotted arrows are memberships from a grouping map.
+
+```mermaid
+flowchart TB
+  subgraph BASE["Base: entities with state vectors"]
+    P1["Person 1"]
+    P2["Person 2"]
+    P3["Person 3"]
+    L["Land and resources"]
+  end
+  subgraph VIEWS["Grouping maps: many views of the same base"]
+    R["Religion (fractions of persons)"]
+    S["State"]
+    C["Company"]
+  end
+  L -- "extraction" --> P1
+  P1 -- "delivery and movement" --> P2
+  P2 -- "money" --> P3
+  P1 -- "information and belief" --> P3
+  P1 -. "0.7 member" .-> R
+  P2 -. "1.0 member" .-> R
+  P2 -. "member" .-> S
+  P3 -. "member" .-> S
+  P3 -. "member" .-> C
+  S -- "authority" --> C
+  R -- "mean force and spread" --> S
+```
+
+The diagram is an illustration with invented nodes. It shows the structure and no data. Kinship and group links are not drawn.
