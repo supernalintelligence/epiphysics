@@ -435,3 +435,14 @@ Open points:
 - Which layers, and which measure for the strength of each link.
 - Whether a belief is part of a node's state, a node of its own, or both.
 - No part of this form has been tested.
+
+### Geography, information links and a movie (2026-12-17, owner's idea, not built)
+
+Owner's words: "How should we think about this? we could make a big movie on it. THere are geographic constraints but coupling via information (internet/phone/sattelite etc) and things like that. and they change how things process and flow etc."
+
+How this fits the standard form above (my synthesis):
+
+- Geography is a property of the layers that move matter: extraction, delivery, movement of people. In those layers the strength of a link falls with distance and with terrain.
+- Information layers (internet, phone, satellite) have links that depend little on distance.
+- Technology changes the link matrix of a layer over time, so `A[i, j, layer]` becomes `A[i, j, layer, t]`. A new technology can add a layer.
+- A movie is this model shown over time: nodes on a map, one layer shown at a time, and the links that change. Nothing is built, and the owner has not asked for a build.
