@@ -405,3 +405,33 @@ Limits, which decide how much this result means:
 - One target (energy), one horizon (25 years), one run. I changed nothing after I saw the result.
 
 What this does and does not say: adding a count of followers to a linear model does not help. It says nothing about whether a measure of the belief gap would help, because this list has no such measure yet.
+
+### Status of the energy test above (2026-12-17)
+
+Off-target. The owner did not ask for an energy forecast: "we are looking at graph representation on all sorts of models and not trygin gto do energy use predictions." The test reduced a force model to one number that predicts another. It stays here as a record and supports no claim.
+
+## Standard form for the representation (2026-12-17, draft for the owner to choose)
+
+Owner's words: "We need to think about this appropriately at the high level like connected graph diagrams of emergent systems how complexity systems are written down etc. Involves diffrent domains of resources, intractoins (resourc extraction) delivery, movement, people, and their survival, and beliefs, and government structures (aggregate network). I almost thik of this as av ery huge matrix where submatrices could be grouped and aggregated (christians could be an aggregate of individuals who believe in christianity) an daverage forces go somewhere, but there may be fractionization things lik etht an interaction between them etc. I'd like this conceptually considred hierarchichally knowing that there is no perfect ontoligy. The interactions and what they do are increase or dcrease the vecoe on that (kind of even hmm sorts of reps) i don't knwo what the best way to do this would be, but we're trying to find representation. and it mighb e a multi-cube with different interaction methods that perate on different domains. in different manners (multi-graphs with mulit-edge connectors). Please help me to standardize my thought pattern into wholistic connectionism of sorts."
+
+Proposed form (my synthesis; the standard names come from my memory of the complex systems literature and I did not check them against sources in this pass): a hierarchical multilayer network with dynamics. It has five parts.
+
+| Part | Definition | Owner's phrase | Standard name | Record in this repo |
+|---|---|---|---|---|
+| 1. Nodes with state | Each entity `i` has a state vector `x_i` (resources, people, beliefs, position) | "the vecoe" | State vector | `X`, `docs/theory/01_generalized_mechanics.md` |
+| 2. Layers | One matrix of links per interaction type: `A[i, j, layer]`. Each link has a direction, a strength and a sign | "multi-cube", "multi-graphs" | Multilayer network, adjacency tensor | Coupling tensor `T^i_j`, `01_generalized_mechanics.md:537-584` |
+| 3. Group links | One link can join many nodes | "mulit-edge connectors" | Hypergraph | Cause-plex, `docs/theory/00b_event_layer.md:81` |
+| 4. Grouping maps | A matrix `S[i, group]` gives the fraction of entity `i` that belongs to each group. Rows can be fractions, and groups can overlap. Aggregate link matrix: `S^T A S`. Aggregate state: the mean, and also the spread, inside each group | "submatrices could be grouped and aggregated", "fractionization" | Coarse-graining, block model, mixed membership | Meta-entities, `docs/theory/02_meta_entities.md`; mean field `V(X)`, `01_generalized_mechanics.md:609-615` |
+| 5. Update rule and survival | `dx_i/dt = f(x_i) + sum over layers and j of A[i, j, layer] * g_layer(x_i, x_j)`. An entity persists while its inflow of causal power stays above its threshold | "increase or dcrease", "survival" | Networked dynamical system, stocks and flows | Survival threshold `P_min`, `docs/theory/02_5_entity_interaction.md:74-89` |
+
+How "no perfect ontology" enters: the base (parts 1 to 3) is fixed, and part 4 is plural. Each grouping map `S` is one view (by religion, by state, by firm, by class). No view is the true one. The records say the same of domains: "There is no privileged decomposition of S into economic, psychological, physical" (`01_generalized_mechanics.md:582`). A group counts as an entity when its macro description carries more causal information than its members do (`02_meta_entities.md:74`).
+
+Candidate layers, from the owner's list: extraction (environment to entity), delivery and movement (goods, people), exchange (money), information and belief, authority (government), kinship and reproduction.
+
+What the aggregate keeps and loses: the mean force of a group is the "average force". The spread inside the group is what the mean drops. A large spread is the sign that the group should be split, and this is where fractionalization shows.
+
+Open points:
+
+- Which layers, and which measure for the strength of each link.
+- Whether a belief is part of a node's state, a node of its own, or both.
+- No part of this form has been tested.
