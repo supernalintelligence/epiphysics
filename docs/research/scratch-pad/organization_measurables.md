@@ -456,3 +456,18 @@ How this fits the standard form above (my synthesis):
 | 4. Fractional membership | Airoldi, Blei, Fienberg and Xing, "Mixed Membership Stochastic Blockmodels", Journal of Machine Learning Research 9 (2008), [jmlr.org](https://www.jmlr.org/papers/v9/airoldi08a.html) | Each node has a vector of membership fractions over groups, so a node can belong to several groups |
 
 Still unchecked: the aggregate link formula `S^T A S`, the name "networked dynamical system" for the update rule, and the stocks and flows tradition. No source here combines all five parts with a survival condition. That combination is my synthesis.
+
+### Numeric check of the grouping formula (2026-12-17, toy example, not data)
+
+Setup: 6 nodes with random link strengths, 2 groups of 3, and a linear update rule (`dx/dt = A x`).
+
+| Claim | Result |
+|---|---|
+| With whole memberships, `S^T A S` equals the sum of the links between each pair of groups | True |
+| With fractional memberships (one node 0.7 in one group and 0.3 in the other), the total link weight is kept | True |
+| When all members of a group have the same state, the group means predict the total force on each group exactly | True, error 0 |
+| When members differ, the prediction from the means has an error that grows with the spread | Spread 0.05: median error 1%. Spread 0.2: 4%. Spread 0.5: 9%, and 27% at the 95th percentile (2,000 random draws each) |
+
+Meaning: the aggregate is exact only when the members of a group are alike. The spread inside a group measures how much the group node misleads, which supports keeping the spread as part of the state of the aggregate.
+
+Limits: a linear rule, random links, 6 nodes. My first run of this check used a wrong normalization, and I corrected it before I recorded these numbers. It shows a property of the arithmetic. It tests no claim about real systems.
