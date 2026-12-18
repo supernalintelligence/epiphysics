@@ -505,3 +505,15 @@ flowchart TB
 ```
 
 The diagram is an illustration with invented nodes. It shows the structure and no data. Kinship and group links are not drawn.
+
+### Source for the update rule (2026-12-17, first two pages of the paper read)
+
+Barzel and Barabási, "Universality in network dynamics", Nature Physics 9, 673 to 681 (2013), [author copy](https://www.barabasi.com/media/pub_imports/files/432.pdf). Equation 1 of the paper:
+
+`dx_i/dt = W(x_i) + sum over j of A_ij * Q(x_i, x_j)`
+
+The paper calls the first term the "self-dynamics" of a node ("influx, degradation or reproduction") and says the second term "captures the interactions of i with its neighbours". It calls the form "a rather general deterministic description of systems governed by pairwise interactions". The same form covers the spread of an infection or an idea, chemical reactions, populations at sites, and gene regulation, with a different `W` and `Q` for each.
+
+This matches part 5 of the form above for one layer and one number per node. Three extensions are mine and have no source here: several layers in one equation, a vector state per node, and a survival condition.
+
+The paper also measures how far a change at one node spreads: for some rules a change crosses the network with no loss, and for others it decays with distance. For this project that is a candidate way to ask how far a change in one entity reaches. I have not applied it.
