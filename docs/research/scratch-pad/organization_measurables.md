@@ -517,3 +517,24 @@ The paper calls the first term the "self-dynamics" of a node ("influx, degradati
 This matches part 5 of the form above for one layer and one number per node. Three extensions are mine and have no source here: several layers in one equation, a vector state per node, and a survival condition.
 
 The paper also measures how far a change at one node spreads: for some rules a change crosses the network with no loss, and for others it decays with distance. For this project that is a candidate way to ask how far a change in one entity reaches. I have not applied it.
+
+### Summary of the network dynamics paper (2026-12-21, all nine pages of the main text read; supplement not read)
+
+Barzel and Barabási, "Universality in network dynamics", Nature Physics 9, 673 to 681 (2013). The owner asked for this summary.
+
+Method: write the system as equation 1 above, let it settle, change one node a little, and measure how every other node responds.
+
+| Measure | Meaning | Two classes in the paper |
+|---|---|---|
+| Stability | How much a node responds when its neighbors change | "Uniform" (the same for all nodes) or "heterogeneous" (nodes with more links are more stable) |
+| Impact | How much a node changes its neighbors | Uniform, or it scales with the number of links |
+| Propagation | How far a change travels | "Conservative" (no loss with distance) or "dissipative" (decay with distance) |
+| Cascade size | How many nodes change in total | Set by impact and propagation together |
+
+Main result: the class of a system depends only on the leading terms of its interaction rule. It does not depend on the shape of the network or on the fine details of the rule.
+
+Evidence in the paper: simulations of four models (chemical reactions, populations at sites, gene regulation, epidemic spread); email data from a network of 2,668 users; yeast data with 55 perturbed genes and 6,222 measured genes, where the class was found from response data with no map of the links.
+
+Limits the authors state: "further work is needed to generalize our approach to non-stationary phenomena and to dynamical processes that cannot be cast in the form of equation (1)". They name threshold models as not covered.
+
+For this project (my reading): the paper offers a way to classify one interaction layer by measurement when its rule is unknown. It has one layer, one number per node, pairwise links only and no survival condition, and it assumes a steady state, which a country does not have. Nothing here has been applied.
