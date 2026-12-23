@@ -27,7 +27,7 @@ Owner's words, 2026-12-23, verbatim:
 
 Current reading: the story opens the home page. Scrolling plays it, moving dots draw each real thing, and one short line sits at the bottom. The earlier home page content stays below it. "Proper analogies" is read as a real example at each level, taken from the theory pages (candle, cell, body, company, country, religion), because this project adds no analogies of its own. The atom and molecule lines say what is left when each is taken apart, because "outlive" wrongly compares lifespans. No disclaimer shows during the story. The scroll position is eased, and dots, lines, labels and text fade from one scene to the next.
 
-First reading: one page on the site that tells the whole story in order (assemble, survive, grow, then what has been tested), carried by moving dots and graphs the reader can operate.
+First reading, since replaced: one page on the site that tells the whole story in order (assemble, survive, grow, then what has been tested), carried by moving dots and graphs the reader can operate.
 
 Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables greater variety of things (like life, society which enables 'ideas' an dother entities to exist in supporte frameworks) trying to ground from pphysics all the way up".
 
@@ -39,7 +39,7 @@ Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables grea
 | `src/components/home/ResearchExperience.module.css` | Colors, type and buttons of the research pages | Reuse |
 | `/overview` | Five steps of the test method | Keep. It covers method, not how things assemble |
 | `/research-map` | Claims and evidence | Link to it |
-| `src/components/home/research-progress.json` | Published results | Reuse in the Test part, so results have one source |
+| `src/components/home/research-progress.json` | Published results | Linked from the sources list. The other results are listed in `evidence.ts` |
 | `src/components/story-graph` | Relations between articles | Not related |
 | `docs/theory/*` | Every claim in the story | Quote or restate, with the source linked in each chapter |
 | `docs/research/scratch-pad/organization_measurables.md` | Draft ladder and support chain | Not used on the page. It is marked as a draft for the owner |
@@ -54,9 +54,9 @@ Lines and links live in `src/components/story/script.ts`. Each scene is computed
 | Assemble | Molecule | Bonds break, the atoms drift off whole | `persistence_reversal.md` 50 |
 | Assemble | Flame | A candle burns down and goes out | `01_5_causors.md` 117-133 |
 | Assemble | Network | Links are added until most dots join | `01c_thermodynamic_emergence_of_life.md` 135-159 |
-| Survive | Cell | Repair keeps pace with wear, then falls behind | `persistence_reversal.md` 55; `02_5_entity_interaction.md` 66-91 |
+| Survive | Cell | Repair keeps pace with wear, then falls behind | `02_5_entity_interaction.md` 66-91 |
 | Survive | Heredity | One double strand becomes two, and gains add up | `01c_thermodynamic_emergence_of_life.md` 183-200 |
-| Survive | Body | Every dot in a figure is swapped | `persistence_reversal.md` 56 |
+| Survive | Body | Most dots in a figure are swapped | `persistence_reversal.md` 55-57 |
 | Survive | Company | Staff change, then the key people go | `persistence_reversal.md` 57, 102 |
 | Survive | Country | Imports replace production, then stop | `02_5_entity_interaction.md` 172-203 |
 | Grow | Religion | People, then a book, then spreading ideas | `02_meta_entities.md` 203-211 |

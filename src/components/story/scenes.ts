@@ -231,7 +231,7 @@ function turnover(slots: number, seed: number, rate: number, stays: (i: number) 
 const figure = (x: number, y: number) => Math.hypot(x, y - .82) < .17
   || limb(x, y, 0, .5, 0, -.02) < .19 || limb(x, y, .22, .52, .5, -.06) < .075 || limb(x, y, -.22, .52, -.5, -.06) < .075
   || limb(x, y, .11, -.1, .2, -.95) < .095 || limb(x, y, -.11, -.1, -.2, -.95) < .095;
-/** Every cell is swapped. The figure stays. */
+/** Most cells are swapped. The figure stays. */
 export function body(replace = true): Simulation & { filled(): number } {
   const place = fill(170, figure, [-.6, .6, -1.06, 1], 21), parts = turnover(170, 23, .0035);
   return {
@@ -277,14 +277,14 @@ export function country(imports = .7): Simulation {
     step(now) {
       t = now; cut = t > .53;
       const target = cut ? (available() >= SURVIVAL ? own : 0) : 1 - imports * ease(t / .25);
-      own += (target - own) * .018; flow += .012;
+      own += (target - own) * .018; flow += .004;
     },
     frame(tall) {
       const at = (p: Point, side: number) => { const size = tall ? .72 : 1; return { x: (p.x + side * .85) * size, y: p.y * size }; };
       const dots = field(), power = Math.min(available(), 1), up = (i: number) => (i * 37 % 84) / 84 < power;
       land.forEach((p, i) => { if (up(i)) dots[i] = { ...at(p, -1), r: 3, tone: (i * 37 % 84) / 84 < own ? 'base' : 'mark', alpha: 1 }; });
       other.forEach((p, i) => { dots[84 + i] = { ...at(p, 1), r: 2.4, tone: 'base', alpha: .6 }; });
-      if (!cut) for (let i = 0; i < 40; i++) { const k = (flow + i / 40) % 1, side = 1 - 2 * k; dots[168 + i] = { ...at({ x: Math.sin(i * 2.1) * .05, y: Math.sin(i * 2.1) * .05 + Math.sin(k * Math.PI) * .3 }, side), r: 2.4, tone: 'mark', alpha: ease(t / .2) }; }
+      if (!cut) for (let i = 0; i < 40; i++) { const k = i / 39, side = 1 - 2 * k, pulse = .5 + .5 * Math.sin((k * 3 - flow) * Math.PI * 2); dots[168 + i] = { ...at({ x: Math.sin(i * 2.1) * .05, y: Math.sin(i * 2.1) * .05 + Math.sin(k * Math.PI) * .3 }, side), r: 1.6 + 1.8 * pulse, tone: 'mark', alpha: ease(t / .2) * (.25 + .75 * pulse) }; }
       return { dots, edges: links.flatMap(([a, b]) => up(a) && up(b) && (a * 37 % 84) / 84 < own ? [{ a, b, alpha: .4 }] : []), labels: [], soft: .07 };
     },
     value: () => Math.min(available(), 1),
@@ -306,7 +306,7 @@ export function religion(): Simulation {
       const dots = field(), narrow = tall ? .8 : 1, read = ease((t - .3) / .15), spread = ease((t - .62) / .25);
       people.forEach((p, i) => { dots[i] = { x: p.x * narrow, y: p.y, r: i % 6 ? 2.6 : 4.4, tone: 'base', alpha: 1 }; });
       if (read) book.forEach((p, i) => { if (i / 52 < read) dots[84 + i] = { ...p, r: 2.8, tone: 'mark', alpha: 1 }; });
-      if (spread) for (let i = 0; i < 80; i++) { const d = .62 + ((i % 4 / 4 + t * 2) % 1) * .85 * spread, a = Math.PI * (.06 + Math.floor(i / 4) / 19 * .88); dots[136 + i] = { x: Math.cos(a) * d * 1.15 * narrow, y: .12 + Math.sin(a) * d * .72, r: 2.4, tone: 'mark', alpha: spread * Math.max(.1, 1.3 - d * .8) }; }
+      if (spread) for (let i = 0; i < 80; i++) { const d = .62 + i % 4 / 4 * .85 * spread, pulse = .5 + .5 * Math.sin((i % 4 / 4 - t * 3) * Math.PI * 2), a = Math.PI * (.06 + Math.floor(i / 4) / 19 * .88); dots[136 + i] = { x: Math.cos(a) * d * 1.15 * narrow, y: .12 + Math.sin(a) * d * .72, r: 2.4, tone: 'mark', alpha: spread * (.25 + .75 * pulse) }; }
       return { dots, edges: Array.from({ length: 14 }, (_, i) => limbs(i * 6, .5)).flat(), labels: [], soft: .022 };
     },
   };
@@ -342,7 +342,7 @@ export function energy(): Simulation {
   return {
     step(now) { t = now; },
     frame(tall) {
-      const dots = field(), labels: Label[] = [tall ? { x: 0, y: -1.13, text: 'Energy per gram. Each step is ten times more.' } : { x: -.95, y: .56, text: 'Energy per gram. Each step is ten times more.' }];
+      const dots = field(), labels: Label[] = [tall ? { x: 0, y: -1.13, text: 'Energy use per gram, on a log scale' } : { x: -.95, y: .56, text: 'Energy use per gram, on a log scale' }];
       energyRates.forEach(([, value, short], k) => {
         const grown = ease(.25 + t * 4), height = (Math.log10(value) + 1) / 7 * 1.6 * grown, along = -1.4 + k * .4;
         for (let i = 0; i < 27; i++) { const up = i / 26 * height; dots[k * 27 + i] = { x: tall ? -.45 + up * .75 : along, y: tall ? 1 - k * .27 : -.5 + up, r: i === 26 ? 6 : 2.2, tone: k === 7 ? 'mark' : 'base', alpha: 1 }; }

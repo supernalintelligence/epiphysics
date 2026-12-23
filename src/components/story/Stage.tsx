@@ -38,13 +38,29 @@ export function glide(at: number, target: number, ms: number) {
 const VERTEX = `attribute vec3 spot; attribute vec4 tint; uniform vec2 room; uniform float scale; varying vec4 color;
 void main() { gl_Position = vec4(spot.x / room.x * 2. - 1., 1. - spot.y / room.y * 2., 0., 1.); gl_PointSize = spot.z * scale; color = tint; }`;
 const FRAGMENT = `precision mediump float; varying vec4 color; uniform float round;
-void main() { float far = round * length(gl_PointCoord - .5) * 2.; float near = max(0., 1. - far);
-gl_FragColor = vec4(color.rgb, 1.) * color.a * mix(1., min(1., near * near * near * .75 + smoothstep(.34, .04, far) * .7), round); }`;
+void main() { float glow = 1.;
+if (round > .5) { float far = length(gl_PointCoord - .5) * 2.; float near = max(0., 1. - far); glow = min(1., near * near * near * .75 + smoothstep(.34, .04, far) * .7); }
+gl_FragColor = vec4(color.rgb, 1.) * color.a * glow; }`;
+
+/** The same drawing without the glow, for browsers that have no WebGL. */
+function plain(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const ink = (d: Float32Array, i: number) => `rgba(${d[i + 3] * 255},${d[i + 4] * 255},${d[i + 5] * 255},${d[i + 6]})`;
+  return {
+    size(_width: number, _height: number, dpr: number) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); },
+    draw(points: Float32Array, lines: Float32Array) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < lines.length; i += 14) { ctx.strokeStyle = ink(lines, i); ctx.beginPath(); ctx.moveTo(lines[i], lines[i + 1]); ctx.lineTo(lines[i + 7], lines[i + 8]); ctx.stroke(); }
+      for (let i = 0; i < points.length; i += 7) { const r = points[i + 2] * .16; ctx.fillStyle = ink(points, i); ctx.fillRect(points[i] - r / 2, points[i + 1] - r / 2, r, r); }
+    },
+  };
+}
 
 /** Draws glowing points and thin lines in two calls, however many there are. */
 function brush(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
-  if (!gl) return null;
+  if (!gl) return plain(canvas);
   const program = gl.createProgram()!;
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
     const shader = gl.createShader(type)!; gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
@@ -67,8 +83,13 @@ function brush(canvas: HTMLCanvasElement) {
   };
 }
 
-/** What a scene shows besides its dots. The last scene's fades out before the next one's fades in. */
-type Extras = { edges: Edge[]; labels: Label[]; values: number[]; now: number; name?: string };
+type Fading<T> = Map<string | number, { item: T; shown: number }>;
+/** Fades in what is wanted now and fades out the rest, each item on its own, so nothing appears or vanishes in one frame. */
+export function fade<T>(held: Fading<T>, wanted: [string | number, T][], step: number, jump = false) {
+  const now = new Map(wanted);
+  now.forEach((item, key) => { const h = held.get(key); held.set(key, { item, shown: jump ? 1 : Math.min(1, (h?.shown ?? 0) + step * .035) }); });
+  held.forEach((h, key) => { if (!now.has(key)) { h.shown -= jump ? 1 : step * .06; if (h.shown <= 0) held.delete(key); } });
+}
 
 /** Draws the scene at the current story position. `progress` counts screens scrolled. */
 export default function Stage({ progress, paused, className }: { progress: React.MutableRefObject<number>; paused: boolean; className: string }) {
@@ -90,9 +111,9 @@ export default function Stage({ progress, paused, className }: { progress: React
       speed[i] = (rng() - .5) * .9; pull[i] = .1 + rng() * .09; depth[i] = rng();
     }
     // Everything a dot has eases toward the scene, so nothing switches between frames.
-    const alpha = row(), size = row(), warm = row(), loose = row(), spread = row(), points = new Float32Array(COUNT * 7);
+    const alpha = row(), size = row(), warm = row(), loose = row(), spread = row(), home = row(), points = new Float32Array(COUNT * 7);
     let width = 0, height = 0, tall = false, visible = true, frame = 0, last = 0, clock = 0, zoom = 1, shown = -2, drawnAt = -1, settling = 0, ahead = 0, inked = false;
-    let current: Extras | null = null, leaving: Extras | null = null, arrive = 1, leave = 0;
+    const lines: Fading<Edge> = new Map(), labels: Fading<Label> = new Map(), curves: Fading<{ values: number[]; now: number }> = new Map();
     const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 
     const take = (scene: number) => {
@@ -110,11 +131,11 @@ export default function Stage({ progress, paused, className }: { progress: React
       const f = frames[now], jump = reduced.matches || drawnAt < 0, near = jump ? 1 : 1 - .91 ** step;
       if (scene !== shown) {
         shown = scene; [...takes.keys()].forEach(k => { if (Math.abs(k - scene) > 1) takes.delete(k); });
-        leaving = jump ? null : current; leave = leaving ? arrive : 0; arrive = jump ? 1 : 0;
         window.clearTimeout(ahead); ahead = window.setTimeout(prepare, 120);
       }
-      leave = Math.max(0, leave - step * .06); if (!leave) { leaving = null; arrive = jump ? 1 : Math.min(1, arrive + step * .03); }
-      current = { edges: f.edges, labels: f.labels, values, now, name: scene < 0 ? undefined : script[scene].curve };
+      fade(lines, f.edges.map(e => [e.a * DOTS + e.b, e]), step, jump);
+      fade(labels, f.labels.map(l => [l.text, l]), step, jump);
+      fade(curves, values.length ? [[script[scene].curve!, { values, now }]] : [], step, jump);
 
       const [from, to] = (scene >= 0 && script[scene].zoom) || [.97, 1], aim = from + (to - from) * t;
       zoom = jump ? aim : zoom + (aim - zoom) * Math.min(1, .05 * step);
@@ -127,6 +148,7 @@ export default function Stage({ progress, paused, className }: { progress: React
         const d = f.dots[i], free = d.tone === 'field';
         alpha[i] += (d.alpha - alpha[i]) * near; size[i] += (d.r - size[i]) * near; loose[i] += (+free - loose[i]) * near;
         warm[i] += (+(d.tone === 'mark') - warm[i]) * near; spread[i] += ((free ? .5 : f.soft ?? .016 + d.r * .0062) - spread[i]) * near;
+        const lead = i * SWARM; home[i] = jump ? 1 : Math.max(0, 1 - Math.hypot(d.x - px[lead], d.y - py[lead]) * 6);
         const gray = loose[i] * .55, w = warm[i], red = (BASE[0] + (MARK[0] - BASE[0]) * w) / 255, green = (BASE[1] + (MARK[1] - BASE[1]) * w) / 255, blue = (BASE[2] + (MARK[2] - BASE[2]) * w) / 255;
         for (let j = 0; j < SWARM; j++) {
           const n = i * SWARM + j, a = angle[n] + clock * speed[n], tx = d.x + Math.cos(a) * reach[n] * spread[i], ty = d.y + Math.sin(a) * reach[n] * spread[i];
@@ -143,33 +165,31 @@ export default function Stage({ progress, paused, className }: { progress: React
           points[q + 6] = alpha[i] * (j ? .5 * (1 - faint) + (.25 + depth[n] * .45) * faint : .95);
         }
       }
-      const lines: number[] = [];
-      for (const [x, fade] of [[leaving, leave], [current, arrive]] as const) for (const e of x?.edges ?? []) for (const end of [e.a, e.b]) {
-        const n = end * SWARM; lines.push(X(px[n]), Y(py[n]), 1, BASE[0] / 255, BASE[1] / 255, BASE[2] / 255, e.alpha * fade);
-      }
-      pen?.draw(points, new Float32Array(lines));
+      // A line shows only as far as both its dots have arrived.
+      const ends = new Float32Array(lines.size * 14); let at = 0;
+      lines.forEach(({ item: e, shown }) => {
+        const strength = e.alpha * shown * Math.min(home[e.a], home[e.b]);
+        for (const end of [e.a, e.b]) { const n = end * SWARM; ends.set([X(px[n]), Y(py[n]), 1, BASE[0] / 255, BASE[1] / 255, BASE[2] / 255, strength], at); at += 7; }
+      });
+      pen?.draw(points, ends);
 
-      const wordy = (x: Extras | null) => !!x && (x.labels.length > 0 || x.values.length > 0);
       if (inked) ctx.clearRect(0, 0, width, height);
-      inked = wordy(leaving) || wordy(current);
-      for (const [x, fade] of [[leaving, leave], [current, arrive]] as const) {
-        if (!x || !fade) continue;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = fade;
-        for (const l of x.labels) {
-          ctx.font = `${l.strong ? 600 : 400} ${low ? 10 : tall ? 13 : 15}px Inter, sans-serif`; ctx.fillStyle = l.strong ? '#f1f7f4' : '#a9bab3';
-          ctx.fillText(l.text, X(l.x), Y(l.y));
-        }
-        if (x.values.length && !low) curve(x.values, x.now, x.name!, fade);
-      }
+      inked = labels.size + curves.size > 0;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      labels.forEach(({ item: l, shown }) => {
+        ctx.globalAlpha = shown; ctx.font = `${l.strong ? 600 : 400} ${low ? 10 : tall ? 13 : 15}px Inter, sans-serif`; ctx.fillStyle = l.strong ? '#f1f7f4' : '#a9bab3';
+        ctx.fillText(l.text, X(l.x), Y(l.y));
+      });
+      if (!low) curves.forEach(({ item, shown }, name) => curve(item.values, item.now, String(name), shown));
       drawnAt = progress.current;
     };
     /** The run so far, drawn along the foot of the screen. */
-    const curve = (values: number[], now: number, name: string, fade: number) => {
+    const curve = (values: number[], now: number, name: string, shown: number) => {
       const inset = tall ? 20 : 48, room = width - inset * 2, floor = height - 34, rise = height * .085;
       const at = (i: number): [number, number] => [inset + i / (values.length - 1) * room, floor - values[i] * rise];
-      ctx.globalAlpha = .9 * fade; ctx.strokeStyle = `rgb(${MARK})`; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+      ctx.globalAlpha = .9 * shown; ctx.strokeStyle = `rgb(${MARK})`; ctx.lineWidth = 2; ctx.lineJoin = 'round';
       ctx.beginPath(); for (let i = 0; i <= now; i++) ctx.lineTo(...at(i)); ctx.stroke();
-      const [x, y] = at(now); ctx.globalAlpha = fade; ctx.fillStyle = '#ffd9c7'; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+      const [x, y] = at(now); ctx.globalAlpha = shown; ctx.fillStyle = '#ffd9c7'; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
       ctx.textAlign = 'left'; ctx.fillStyle = '#a9bab3'; ctx.font = '400 13px Inter, sans-serif'; ctx.fillText(name, inset, floor + 16);
     };
 
@@ -178,9 +198,9 @@ export default function Stage({ progress, paused, className }: { progress: React
       if (!visible || document.hidden || !width) { last = 0; return; }
       const still = reduced.matches || held.current, step = Math.min(3, last ? (time - last) / 16.7 : 1); last = time;
       if (!still) clock += step * .016;
-      if (!still || drawnAt !== progress.current || settling-- > 0) { paint(step); frame = requestAnimationFrame(loop); } else last = 0;
+      if (!still || drawnAt !== progress.current || settling > 0) { settling -= step * 16.7; paint(step); frame = requestAnimationFrame(loop); } else last = 0;
     };
-    const start = () => { settling = 90; if (!frame) frame = requestAnimationFrame(loop); };
+    const start = () => { settling = reduced.matches ? 0 : 2000; if (!frame) frame = requestAnimationFrame(loop); };
     const fit = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       for (const c of [el, over]) { c.width = width * dpr; c.height = height * dpr; }
@@ -197,13 +217,13 @@ export default function Stage({ progress, paused, className }: { progress: React
     resize.observe(el); seen.observe(el);
     el.addEventListener('webglcontextlost', lost); el.addEventListener('webglcontextrestored', restored);
     window.addEventListener('scroll', start, { passive: true }); window.addEventListener('pointermove', move, { passive: true });
-    document.addEventListener('visibilitychange', start); reduced.addEventListener('change', start);
+    document.addEventListener('visibilitychange', start); reduced.addEventListener('change', fit);
     wake.current = start;
     return () => {
       cancelAnimationFrame(frame); window.clearTimeout(ahead); resize.disconnect(); seen.disconnect(); wake.current = () => {};
       el.removeEventListener('webglcontextlost', lost); el.removeEventListener('webglcontextrestored', restored);
       window.removeEventListener('scroll', start); window.removeEventListener('pointermove', move);
-      document.removeEventListener('visibilitychange', start); reduced.removeEventListener('change', start);
+      document.removeEventListener('visibilitychange', start); reduced.removeEventListener('change', fit);
     };
   }, [progress]);
 

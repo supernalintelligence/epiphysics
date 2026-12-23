@@ -2,7 +2,7 @@ import * as scenes from './scenes';
 import { DOTS, SURVIVAL, largestGroup, type Simulation } from './scenes';
 import { energyRates } from './evidence';
 import { opening, screens, script, span, starts } from './script';
-import { glide, locate, record } from './Stage';
+import { fade, glide, locate, record } from './Stage';
 
 const play = (sim: Simulation, ticks: number, to = 1) => { for (let i = 0; i <= ticks * to; i++) sim.step(i / ticks); return sim; };
 const ticksOf = (id: string) => script.find(s => s.id === id)!.ticks;
@@ -75,4 +75,26 @@ it('eases the scroll position without overshooting, and skips most of a long jum
   while (at !== 2 && path.length < 400) { at = glide(at, 2, 16.7); path.push(at); }
   expect(at).toBe(2); expect(path.length).toBeGreaterThan(20); expect(path).toEqual([...path].sort((a, b) => a - b));
   expect(glide(0, 20, 16.7)).toBeCloseTo(19.2); expect(glide(20, 1, 16.7)).toBeCloseTo(1.8);
+});
+
+it('fades every line and label by itself, with no jump when a scene changes twice in a row', () => {
+  const held: Parameters<typeof fade<string>>[0] = new Map(), level = (k: string) => held.get(k)?.shown ?? 0;
+  let before = [0, 0, 0];
+  ['a', 'a', 'b', 'c', 'c', 'a'].forEach((name, n) => { for (let i = 0; i < (n === 2 ? 3 : 40); i++) {
+    fade(held, [[name, name]], 1);
+    const now = ['a', 'b', 'c'].map(level);
+    now.forEach((v, k) => expect(Math.abs(v - before[k])).toBeLessThan(.07)); before = now;
+  } });
+  expect(before).toEqual([1, 0, 0]);
+});
+
+it('never sends a lit dot across the screen between neighboring frames', () => {
+  [scenes.country, scenes.religion].forEach(make => {
+    const { frames } = record(make, 900, false);
+    const leaps = frames.slice(1).flatMap((f, n) => f.dots.filter((d, i) => {
+      const was = frames[n].dots[i];
+      return d.tone === was.tone && d.tone !== 'field' && Math.hypot(d.x - was.x, d.y - was.y) > .3;
+    }));
+    expect(leaps).toEqual([]);
+  });
 });
