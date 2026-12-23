@@ -838,3 +838,83 @@ What the toy shows:
 Limit seen in the results: in case 4b the pattern returns from records at 0.6% of their first level. A continuous quantity never reaches zero, so the toy cannot show a store that is lost for good by decay. A real model needs a threshold, such as the "Minimum viable mimetic network" of `02_5_entity_interaction.md`.
 
 Other limits: one religion, no second entity, no geography, no layers, and rules chosen by me.
+
+## Relationships as tensor couplers: four toy checks (2026-12-23)
+
+Owner's words, verbatim: "Relationships are tensor couplers. etc. but yes if you want to do toys and can figure out any proper things to consider, then that would b esplendid."
+
+My reading: a relationship between two entities is a coupling tensor, as in `docs/theory/01_generalized_mechanics.md` section 5b (`F^i = T^i_j F^j`), and a typed link with a sign is too weak. I am free to run toys and to name what they show that needs thought.
+
+### The form
+
+Each entity has a state with `d` components. The relationship from entity `b` to entity `a` is a `d` by `d` block `K_ab`: entry `(i, j)` says how component `j` of `b` moves component `i` of `a`. All blocks together make one large matrix. This is the owner's earlier picture: "a very huge matrix where submatrices could be grouped and aggregated".
+
+Three consequences for the earlier parts of this note:
+
+- The layer form `A[i, j, layer]` is the special case where every block is diagonal: each component of `b` moves only the same component of `a`. Off-diagonal entries are links across layers, for example money in one entity moving belief in the other. Section 5b says of these: "The off-diagonal terms are where the real explanatory work happens."
+- The fields of a support link that I listed above (what is supplied, sign, direction) are not separate fields. They are readings of the block: which entries are not zero, their signs, and how `K_ab` compares with `K_ba`.
+- Section 5b says the component labels "are a coordinate choice". So a property of a relationship is real only if it stays the same when the axes change. Check 1 tests which properties do.
+
+Definition used below (mine): for a pair, the reciprocal part is `(K_ab + K_ba^T) / 2` and the antagonistic part is `(K_ab - K_ba^T) / 2`. The reciprocal part is what the two entities do to each other alike. The antagonistic part is where one gains and the other loses.
+
+### Check 1: which properties of a relationship survive a change of axes
+
+Setup: two entities, three components, random blocks. 500 random rotations of the axes, the same rotation for both entities.
+
+| Property | Result under rotation |
+|---|---|
+| Sign of a single entry of `K_ab` | 48% of entries change sign |
+| Size of the reciprocal part | No change (below 1e-15) |
+| Size of the antagonistic part | No change (below 1e-15) |
+| Eigenvalues of the reciprocal part (positive: mutual; negative: competitive) | No change (below 1e-15) |
+| Eigenvalues of the whole system | No change (below 1e-14) |
+
+Under a stretch of the axes (a change of units, not a rotation): the system eigenvalues do not change, and the sizes of the two parts change from 0.53 to 1.26.
+
+What needs thought: "this link is positive" is a statement about one entry in one choice of axes, and half of such statements reverse under another choice. The split into reciprocal and antagonistic holds under rotation. It does not hold under a change of units, so it needs a measure of size on the state space. The theory has a candidate: the mass tensor `M_ij` (`p_i = M_ij Ẋ^j`). I have not worked this out.
+
+### Check 2: what each pure type does to the dynamics
+
+Setup: two entities, each decays at rate 1 alone, coupling strength 0.6 in every component.
+
+| Type (effect on a, effect on b) | Slowest decay rate | Oscillation | Slowest mode |
+|---|---|---|---|
+| Mutual (+, +) | 0.40 | none | a and b move together |
+| Competitive (-, -) | 0.40 | none | a and b move apart |
+| Antagonistic (+, -) | 1.00 | 0.60 | out of phase |
+| One-way (+, 0) | 1.00 | none | one entity only |
+
+What needs thought: mutual and competitive coupling give the same persistence. Both make a slow mode that lasts 2.5 times longer than either entity alone. They differ in what persists: a shared level, or a difference between the two. Rivalry is a persistent structure in the same sense as alliance. The antagonistic type adds no persistence and gives cycles. This is a standard property of linear systems, and I have not checked a source for it in this session.
+
+### Check 3: links across components give the cascade of section 5b
+
+Setup: entity `a` is pushed in one component. Coupling between `a` and `b` is diagonal (layers only). The off-diagonal coupling inside `a` varies.
+
+| Off-diagonal coupling inside a | Share of a's response outside the pushed component | Share of total response in b's other components |
+|---|---|---|
+| 0.0 | 0% | 0% |
+| 0.2 | 36% | 8% |
+| 0.4 | 61% | 14% |
+
+What it shows: a model with layers and no links across layers cannot carry a shock from one domain to another. The prediction of section 5b (compartmentalized against integrated entities) needs the off-diagonal entries. The response reaches components of `b` that no link between `a` and `b` touches directly.
+
+### Check 4: aggregation of couplers that disagree
+
+Setup: 100 member-to-member couplers between two groups. A share of them has the opposite sign. Ratio: size of the mean coupler divided by the mean size of the couplers.
+
+| Share of member links with opposite sign | Ratio |
+|---|---|
+| 0% | 0.96 |
+| 25% | 0.52 |
+| 50% | 0.10 |
+
+What needs thought: two groups can have a group-level relationship near zero while every member-level relationship is strong. The mean alone hides this. This ratio is a candidate measure for the owner's "fractionization", and it belongs next to "mean plus spread" in part 4 of the form.
+
+### Proper things to consider, in order of weight (my view)
+
+1. **Valence must be defined without reference to axes.** The theory's `κ_sys` does this for part and whole, because it is a derivative of persistence. The interaction table of `02_5_entity_interaction.md` (mutualistic, parasitic and so on) is stated per entity and has no formula. The reciprocal and antagonistic split is one candidate formula, with the limit found in check 1.
+2. **The model needs links across layers.** Check 3. The default layer list (extraction, delivery, money, information and belief, authority, kinship) should be read as axes of one coupler, not as separate networks.
+3. **Aggregates need a coherence number as well as a mean.** Check 4.
+4. **Persistence does not tell alliance from rivalry.** Check 2. The mode shape does.
+
+Limits: all four checks use linear rules, random or uniform blocks, and two to three components. None uses data. The definitions of the reciprocal and antagonistic parts and of the coherence ratio are mine and are in no source I have read.
