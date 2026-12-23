@@ -1155,7 +1155,7 @@ Data read directly on 2026-12-23: World Bank open data (five series, 2007 to 202
 
 Parts of the composite index in 2016: military spending 604 against 145 billion USD; military personnel 1.38 against 2.33 million; iron and steel 78 against 808 million tonnes; primary energy 3.29 against 5.68 million (thousand tonnes of coal equivalent).
 
-Finding: the ratio of China to the US runs from 0.10 to 1.73 across published measures of size. The measures disagree on which country is larger. So "the mass of China" cannot be read from any one of them, and the choice of measure decides the answer. This is the direction problem of the section above, in numbers.
+Finding: the ratio of China to the US runs from 0.10 to 1.73 across the output measures and the two composite measures, and it is 4.14 by population alone. The measures disagree on which country is larger. So "the mass of China" cannot be read from any one of them, and the choice of measure decides the answer. This is the direction problem of the section above, in numbers.
 
 Quirk in the file: the urban population of the US changes from 75 million (2000) to 198 million (2016). That is a change of definition in the data set, and I did not use the column.
 
@@ -1190,7 +1190,7 @@ So the cohesion block is empty. This is the main gap for any statement about "en
 
 ### What the table says about method
 
-1. Size has no agreed measure, and the published ones differ by a factor of 17 in the ratio.
+1. Size has no agreed measure. The output and composite measures differ by a factor of 17 in the ratio, and by a factor of 41 when population alone is included.
 2. A dynamic measure of mass needs a controlled push, and history gives none.
 3. Cohesion has no comparable series in what I found.
 
