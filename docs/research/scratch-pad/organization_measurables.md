@@ -787,3 +787,54 @@ Limits: one number per unit, one layer, a linear rule, no survival condition, no
 - Support links have a rule in words and no check.
 - No measure exists for the idea, record and people levels of a religion. The company case has one in money.
 - The closure score here is prediction error of a known linear model. The published measures (Rosas, Hoel) are information measures, and I have not read their full definitions.
+
+## Kinds of "supported by", and a toy with support links (2026-12-23)
+
+Owner's words, verbatim: "sounds good. but the supported by has differnet valences or maneners, right?"
+
+Answer: yes. The theory pages already give the sign of a link. They do not give the manner. The manner list below is mine.
+
+### Sign (valence): already in the theory
+
+- Between a part and its whole: `κ_sys = ∂ρ_ac(meta) / ∂ρ_ac(sub)`. Positive means the part's persistence adds to the whole's. Negative is "parasitic". Zero is "decoupled" (`docs/theory/02_meta_entities.md`, section 2.5).
+- Between two entities: mutualistic, commensal, parasitic, competitive, predatory, and "mutualistic with lag" (`docs/theory/02_5_entity_interaction.md:130-140`).
+- The sign changes with time: "the same interaction can change type depending on timescale, intensity, or state" (`02_5`, line 142), and "parasites can become organs" (`02_meta_entities.md` 2.5, with mitochondria as the example).
+- Only a fraction of a part's activity supports the whole: causal efficiency `η` (same section 2.5).
+
+### Manner: a candidate list (mine, not in the theory)
+
+| Property of a support link | Values | Example from the religion chain above |
+|---|---|---|
+| What is supplied | Energy and matter; units (members); a held pattern (a store); a way to copy; protection or permission | Food to bodies; practitioners to a congregation; a canon to the tradition; teaching; a state that permits worship |
+| Necessity | Required, or replaceable by a second source | Bodies are required. The two stores (minds and records) can each rebuild the other |
+| Sign | Positive, zero, negative (from the theory) | See above |
+| Speed of failure when removed | Fast or slow | Energy is fast. Records decay slowly |
+| Direction | One way, or both ways (a loop) | People hold the idea, and the idea changes how many people remain |
+| Fraction used | `η` between 0 and 1 (from the theory) | Not stated for a religion |
+
+So a support link is a typed link with several fields. This fits the multilayer form: the "what is supplied" field is the layer.
+
+### Toy with support links
+
+Setup: three quantities. `B` is people, `M` is the pattern held in minds, `R` is records. `E` is the energy supply. People need energy. The pattern spreads by teaching (from `M`) and by reading (from `R`), and only among people. Records are written by minds and decay slowly. One link has a sign `k`: the effect of the idea on the number of people. All numbers are arbitrary. I wrote the rules to express the removal cases, so the toy checks that the rules are coherent. It is not evidence about religions.
+
+| Case | Result |
+|---|---|
+| Steady state (`k` = +0.2) | `B` 1.21, `M` 1.05, `R` 0.96 |
+| 1. Remove the records | `M` falls only to 1.03. Records are half rebuilt at time 3.2 |
+| 2. Remove the pattern from minds, keep records | `M` is half rebuilt at time 1.3, by reading |
+| 3. Remove both stores | `M` and `R` stay at zero. People continue |
+| 4. No people for time 50, then people return | Records left 0.58. `M` half rebuilt at time 5.8 |
+| 4b. No people for time 500, then people return | Records left 0.006. `M` half rebuilt at time 10.9 |
+| 5. Remove energy | People below 1% at time 12.3. `M` is zero. Records still 0.38 at time 100 |
+| 6. Sign of the idea-to-people link | `k` +0.2: `B` 1.21. `k` 0: `B` 1.00. `k` -0.2: `B` 0.86 |
+
+What the toy shows:
+
+1. Two stores that can rebuild each other give a pattern that survives the loss of one store. Loss of both is permanent, with the people still present (case 3). This is "necessity: replaceable" in numbers.
+2. The speed of failure differs by link: energy removes people in time 12, and records lose half their content in time 70.
+3. One signed link changes the size of the supporting level (case 6). A belief with a negative effect on its carriers still persists in the toy, at a lower level.
+
+Limit seen in the results: in case 4b the pattern returns from records at 0.6% of their first level. A continuous quantity never reaches zero, so the toy cannot show a store that is lost for good by decay. A real model needs a threshold, such as the "Minimum viable mimetic network" of `02_5_entity_interaction.md`.
+
+Other limits: one religion, no second entity, no geography, no layers, and rules chosen by me.
