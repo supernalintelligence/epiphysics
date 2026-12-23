@@ -110,7 +110,7 @@ export function molecule(): Simulation {
       const dots = field(), apart = ease((t - .5) / .4), edges: Edge[] = []; let n = 0; const starts: number[] = [];
       rings.forEach(([x, y, count], k) => {
         starts.push(n); const size = k ? .22 : .32;
-        for (let i = 0; i < count; i++) { const a = i * 2.4, d = size * Math.sqrt((i + .5) / count), out = 1 + apart * (k ? .75 : 0); dots[n++] = { x: x * out + Math.cos(a) * d, y: y * out + Math.sin(a) * d, r: 3.2, tone: k ? 'base' : 'mark', alpha: 1 }; }
+        for (let i = 0; i < count; i++) { const a = i * 2.4, d = size * Math.sqrt((i + .5) / count), out = 1 + apart * (k ? .42 : 0); dots[n++] = { x: x * out + Math.cos(a) * d, y: y * out + Math.sin(a) * d, r: 3.2, tone: k ? 'base' : 'mark', alpha: 1 }; }
       });
       if (apart < .15) for (let k = 1; k < 4; k++) for (let j = 0; j < 4; j++) edges.push({ a: starts[0] + j, b: starts[k] + j, alpha: .9 * (1 - apart / .15) });
       return { dots, edges, labels: [] };
@@ -124,7 +124,7 @@ export function flame(): Simulation {
   const candle = fill(80, () => true, [-.17, .17, 0, .8], 9); let heat = .15, wax = 1;
   return {
     step(t) {
-      wax = clamp(1 - t / .7);
+      wax = clamp(1 - t / .6);
       heat += wax ? .07 * heat * (1 - heat) : -.035 * heat;
       if (!wax && heat < .02) heat = 0;
     },
@@ -169,7 +169,7 @@ export function cell(seed = 11): Simulation {
   let whole = pairs.map(() => true); const share = () => whole.filter(Boolean).length / whole.length;
   return {
     step(t) {
-      const [wear, repair] = t < .58 ? [.2, 1] : [.9, .4], y = share();
+      const [wear, repair] = t < .5 ? [.2, 1] : [.9, .4], y = share();
       whole = whole.map(ok => ok ? rng() >= wear * .05 : rng() < repair * y * .05);
     },
     frame() {
@@ -202,7 +202,7 @@ export function heredity(accuracy = .98, seed = 5): Simulation {
       members = Array.from({ length: count }, () => rng() < accuracy ? clamp(parent() + normal(rng) * .03) : fresh());
     },
     frame(tall) {
-      const split = ease((t - .25) / .45) * (tall ? .5 : .62);
+      const split = ease((t - .25) / .45) * (tall ? .64 : .62);
       return { labels: [], dots: Array.from({ length: DOTS }, (_, i): Dot => {
         const side = i < 108 ? -1 : 1, strand = i % 2, k = Math.floor(i % 108 / 2) / 53, a = k * Math.PI * 4 + strand * Math.PI + t * 4;
         return { x: side * split + Math.cos(a) * .3, y: (k - .5) * 1.95, r: 2.4 + 1.3 * Math.sin(a), tone: strand ? 'mark' : 'base', alpha: .75 + .25 * Math.sin(a) };
@@ -212,15 +212,15 @@ export function heredity(accuracy = .98, seed = 5): Simulation {
   };
 }
 
-/** Parts wear out and are replaced from the dust. `replace` false leaves the gaps open. */
-function turnover(slots: number, seed: number, rate: number) {
+/** Parts wear out and are replaced from the dust. `replace` false leaves the gaps open, `stays` marks parts that never leave. */
+function turnover(slots: number, seed: number, rate: number, stays: (i: number) => boolean = () => false) {
   const rng = random(seed), occupant = Array.from({ length: slots }, (_, i) => i), first = new Array(slots).fill(true), empty = new Array(slots).fill(0);
   const waiting = Array.from({ length: DOTS - slots }, (_, i) => slots + i);
   return {
     occupant, first,
     step(replace = true) {
       for (let i = 0; i < slots; i++) {
-        if (occupant[i] >= 0) { if (rng() < rate) { waiting.push(occupant[i]); occupant[i] = -1; first[i] = false; empty[i] = 0; } }
+        if (occupant[i] >= 0) { if (!stays(i) && rng() < rate) { waiting.push(occupant[i]); occupant[i] = -1; first[i] = false; empty[i] = 0; } }
         else if (replace && ++empty[i] > 8) occupant[i] = waiting.shift() as number;
       }
     },
@@ -233,7 +233,7 @@ const figure = (x: number, y: number) => Math.hypot(x, y - .82) < .17
   || limb(x, y, .11, -.1, .2, -.95) < .095 || limb(x, y, -.11, -.1, -.2, -.95) < .095;
 /** Every cell is swapped. The figure stays. */
 export function body(replace = true): Simulation & { filled(): number } {
-  const place = fill(170, figure, [-.6, .6, -1.06, 1], 21), parts = turnover(170, 23, .007);
+  const place = fill(170, figure, [-.6, .6, -1.06, 1], 21), parts = turnover(170, 23, .0035);
   return {
     step() { parts.step(replace); },
     frame() {
@@ -247,21 +247,21 @@ export function body(replace = true): Simulation & { filled(): number } {
 }
 
 const FLOORS = 12, DESKS = 9;
-/** People come and go. Each floor hangs on one key person; `keep` stops them from leaving. */
-export function company(keep = false): Simulation {
-  const slots = FLOORS * DESKS, parts = turnover(slots, 31, .006), middle = (DESKS - 1) / 2, spine: [number, number][] = []; let lost = 0;
+/** People come and go. Each floor hangs on one key person, who leaves last; `keep` makes them stay. */
+export function company(keep = false, replace = true): Simulation {
+  const slots = FLOORS * DESKS, middle = (DESKS - 1) / 2, key = (i: number) => i % DESKS === middle, parts = turnover(slots, 31, .006, key), spine: [number, number][] = []; let lost = 0;
   for (let f = 0; f < FLOORS; f++) {
     for (let d = 0; d < DESKS; d++) if (d !== middle) spine.push([f * DESKS + middle, f * DESKS + d]);
     if (f) spine.push([f * DESKS + middle, (f - 1) * DESKS + middle]);
   }
-  const key = (i: number) => i % DESKS === middle, alive = (i: number) => !(key(i) && Math.floor(i / DESKS) >= FLOORS - lost);
+  const alive = (i: number) => parts.occupant[i] >= 0 && !(key(i) && Math.floor(i / DESKS) >= FLOORS - lost);
   const joined = () => largestGroup(slots, spine, alive);
   return {
-    step(t) { if (t < .55) parts.step(); lost = keep ? 0 : Math.round(clamp((t - .6) / .3) * (FLOORS - 1)); },
+    step(t) { parts.step(replace); lost = keep ? 0 : Math.round(clamp((t - .52) / .35) * (FLOORS - 1)); },
     frame() {
       const dots = field(), group = new Set(joined());
-      parts.occupant.forEach((d, i) => { if (d >= 0 && group.has(i)) dots[d] = { x: (i % DESKS - middle) * .13, y: -.95 + Math.floor(i / DESKS) * .165, r: key(i) ? 5 : 3.2, tone: key(i) ? 'mark' : 'base', alpha: 1 }; });
-      return { dots, edges: spine.flatMap(([a, b]) => group.has(a) && group.has(b) && parts.occupant[a] >= 0 && parts.occupant[b] >= 0 ? [{ a: parts.occupant[a], b: parts.occupant[b], alpha: .22 }] : []), labels: [] };
+      parts.occupant.forEach((d, i) => { if (group.has(i)) dots[d] = { x: (i % DESKS - middle) * .13, y: -.95 + Math.floor(i / DESKS) * .165, r: key(i) ? 5 : 3.2, tone: key(i) ? 'mark' : 'base', alpha: 1 }; });
+      return { dots, edges: spine.flatMap(([a, b]) => group.has(a) && group.has(b) ? [{ a: parts.occupant[a], b: parts.occupant[b], alpha: .22 }] : []), labels: [] };
     },
     value: () => joined().length / slots,
   };
@@ -275,7 +275,7 @@ export function country(imports = .7): Simulation {
   const available = () => Math.round((own + (cut ? 0 : imports * ease(t / .25))) * 100) / 100;
   return {
     step(now) {
-      t = now; cut = t > .62;
+      t = now; cut = t > .53;
       const target = cut ? (available() >= SURVIVAL ? own : 0) : 1 - imports * ease(t / .25);
       own += (target - own) * .018; flow += .012;
     },
@@ -322,7 +322,7 @@ export function levels(): Simulation {
   return {
     step(now) { t = now; },
     frame(tall) {
-      const people = tall ? upright : wide, narrow = tall ? .74 : 1, level = Math.min(3, Math.floor(t * 4)), dots = Array.from({ length: DOTS }, (_, i): Dot => {
+      const people = tall ? upright : wide, narrow = tall ? .74 : 1, level = t < .14 ? 0 : t < .4 ? 1 : t < .7 ? 2 : 3, dots = Array.from({ length: DOTS }, (_, i): Dot => {
         if (level === 0) return { ...cells[i], x: cells[i].x * narrow, r: 3.4, tone: 'base', alpha: 1 };
         if (level === 1) return { ...people[i], r: i % 6 ? 2.6 : 4.6, tone: 'base', alpha: 1 };
         if (level === 2) return { ...firms[i], x: firms[i].x * narrow, r: 3, tone: i % 36 < 4 ? 'mark' : 'base', alpha: 1 };
@@ -342,11 +342,12 @@ export function energy(): Simulation {
   return {
     step(now) { t = now; },
     frame(tall) {
-      const dots = field(), labels: Label[] = [];
+      const dots = field(), labels: Label[] = [tall ? { x: 0, y: -1.13, text: 'Energy per gram. Each step is ten times more.' } : { x: -.95, y: .56, text: 'Energy per gram. Each step is ten times more.' }];
       energyRates.forEach(([, value, short], k) => {
-        const grown = ease(t * 11 - k), height = (Math.log10(value) + 1) / 7 * 1.6 * grown, along = -1.4 + k * .4;
-        for (let i = 0; i < 27; i++) { const up = i / 26 * height; dots[k * 27 + i] = { x: tall ? -.45 + up * .75 : along, y: tall ? 1 - k * .27 : -.62 + up, r: i === 26 ? 6 : 2.2, tone: k === 7 ? 'mark' : 'base', alpha: grown ? 1 : .2 }; }
-        labels.push(tall ? { x: -.78, y: 1 - k * .27, text: short } : { x: along, y: -.76, text: short });
+        const grown = ease(.25 + t * 4), height = (Math.log10(value) + 1) / 7 * 1.6 * grown, along = -1.4 + k * .4;
+        for (let i = 0; i < 27; i++) { const up = i / 26 * height; dots[k * 27 + i] = { x: tall ? -.45 + up * .75 : along, y: tall ? 1 - k * .27 : -.5 + up, r: i === 26 ? 6 : 2.2, tone: k === 7 ? 'mark' : 'base', alpha: 1 }; }
+        labels.push(tall ? { x: -.78, y: 1 - k * .27, text: short } : { x: along, y: -.64, text: short, strong: true });
+        labels.push({ x: tall ? -.26 + height * .75 : along, y: tall ? 1 - k * .27 : -.77, text: value.toLocaleString('en-US') });
       });
       return { dots, edges: [], labels };
     },

@@ -1,7 +1,8 @@
 import * as scenes from './scenes';
 import { DOTS, SURVIVAL, largestGroup, type Simulation } from './scenes';
-import { opening, screens, script, starts } from './script';
-import { locate, record } from './Stage';
+import { energyRates } from './evidence';
+import { opening, screens, script, span, starts } from './script';
+import { glide, locate, record } from './Stage';
 
 const play = (sim: Simulation, ticks: number, to = 1) => { for (let i = 0; i <= ticks * to; i++) sim.step(i / ticks); return sim; };
 const ticksOf = (id: string) => script.find(s => s.id === id)!.ticks;
@@ -30,33 +31,48 @@ describe('each scene computes the outcome its line describes', () => {
   });
   it('cell: holds while repair keeps up and is gone after it falls behind', () => {
     [1, 2, 3, 4, 11].forEach(seed => {
-      expect(play(scenes.cell(seed), ticksOf('cell'), .55).value!()).toBeGreaterThan(.6);
+      expect(play(scenes.cell(seed), ticksOf('cell'), .48).value!()).toBeGreaterThan(.6);
       expect(play(scenes.cell(seed), ticksOf('cell')).value!()).toBeLessThan(.02);
     });
   });
   it('heredity: gains build up only when copying is accurate', () => {
     expect(play(scenes.heredity(), 600).value!()).toBeGreaterThan(play(scenes.heredity(.1), 600).value!() + .3);
   });
-  it('body: almost no original cells remain and the figure is still whole, unless replacement stops', () => {
+  it('body: most original cells are gone and the figure is still whole, unless replacement stops', () => {
     const kept = scenes.body(), lost = scenes.body(false); play(kept, ticksOf('body')); play(lost, ticksOf('body'));
-    expect(kept.value!()).toBeLessThan(.05); expect(kept.filled()).toBeGreaterThan(.85); expect(lost.filled()).toBeLessThan(.05);
+    expect(kept.value!()).toBeLessThan(.25); expect(kept.value!()).toBeGreaterThan(.02); expect(kept.filled()).toBeGreaterThan(.9); expect(lost.filled()).toBeLessThan(.25);
   });
   it('company: survives people leaving, not the loss of the few it depends on', () => {
-    expect(play(scenes.company(), ticksOf('company'), .55).value!()).toBe(1);
+    expect(play(scenes.company(), ticksOf('company'), .5).value!()).toBeGreaterThan(.88);
+    expect(play(scenes.company(false, false), ticksOf('company'), .5).value!()).toBeLessThan(.5);
     expect(play(scenes.company(), ticksOf('company')).value!()).toBeLessThan(.15);
-    expect(play(scenes.company(true), ticksOf('company')).value!()).toBe(1);
+    expect(play(scenes.company(true), ticksOf('company')).value!()).toBeGreaterThan(.88);
   });
   it('country: a cut is survivable only when its own production is above the threshold', () => {
-    expect(play(scenes.country(), ticksOf('country'), .55).value!()).toBeGreaterThan(.95);
+    expect(play(scenes.country(), ticksOf('country'), .5).value!()).toBeGreaterThan(.95);
     expect(play(scenes.country(), ticksOf('country')).value!()).toBeLessThan(.05);
     expect(play(scenes.country(.2), ticksOf('country')).value!()).toBeGreaterThan(SURVIVAL);
+  });
+  it('energy: bar heights stay in proportion from the first frame', () => {
+    [0, .1, 1].forEach(t => {
+      const sim = scenes.energy(); sim.step(t);
+      const tops = energyRates.map((_, k) => sim.frame(false).dots[k * 27 + 26].y);
+      expect(tops).toEqual([...tops].sort((a, b) => a - b)); expect(tops[7] - tops[0]).toBeGreaterThan(.1);
+    });
   });
   it('finds the largest connected group', () => { expect(largestGroup(5, [[0, 1], [1, 2], [3, 4]]).sort()).toEqual([0, 1, 2]); });
 });
 
 it('maps every scroll position to one scene, in order, from the opening to the end', () => {
   expect(locate(0)).toEqual({ scene: -1, t: 0 });
-  script.forEach((s, i) => { expect(locate(starts[i])).toEqual({ scene: i, t: 0 }); expect(locate(starts[i] + s.lines.length - .01).scene).toBe(i); });
+  script.forEach((s, i) => { expect(locate(starts[i])).toEqual({ scene: i, t: 0 }); expect(locate(starts[i] + span(s) - .01).scene).toBe(i); });
   expect(locate(screens + 5).scene).toBe(script.length - 1);
   expect(locate(-3).scene).toBe(-1);
+});
+
+it('eases the scroll position without overshooting, and skips most of a long jump', () => {
+  let at = 0; const path = [at];
+  while (at !== 2 && path.length < 400) { at = glide(at, 2, 16.7); path.push(at); }
+  expect(at).toBe(2); expect(path.length).toBeGreaterThan(20); expect(path).toEqual([...path].sort((a, b) => a - b));
+  expect(glide(0, 20, 16.7)).toBeCloseTo(19.2); expect(glide(20, 1, 16.7)).toBeCloseTo(1.8);
 });

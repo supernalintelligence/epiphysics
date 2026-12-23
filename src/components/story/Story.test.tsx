@@ -1,10 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 import React from 'react';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import Story from './Story';
 import { energyRates, otherResults, tests } from './evidence';
-import { parts, screens, script, starts } from './script';
+import { parts, screens, script, span, starts } from './script';
 
 jest.mock('./Stage', () => ({ ...jest.requireActual('./Stage'), __esModule: true, default: ({ paused }: { paused: boolean }) => <div data-testid="stage" data-paused={paused} /> }));
 
@@ -13,12 +13,22 @@ const scrollTo = (screen: number) => act(() => {
   window.dispatchEvent(new Event('scroll'));
 });
 const shown = (box: HTMLElement) => [...box.querySelectorAll('[data-on]')].map(x => x.textContent);
+const motion = (reduce: boolean) => { window.matchMedia = (() => ({ matches: reduce, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia; };
+beforeEach(() => motion(true));
 afterEach(() => jest.restoreAllMocks());
+
+it('glides to a new scroll position when motion is allowed', async () => {
+  motion(false);
+  const { container } = render(<Story />);
+  scrollTo(1.6);
+  expect(shown(container)).toEqual([expect.stringContaining('How things')]);
+  await waitFor(() => expect(shown(container)).toEqual(script[0].lines), { timeout: 3000 });
+});
 
 it('shows one line at a time, in order, as the page scrolls', () => {
   const { container } = render(<Story />);
   expect(shown(container)).toEqual([expect.stringContaining('How things assemble, survive and grow')]);
-  script.forEach((s, i) => s.lines.forEach((line, k) => { scrollTo(starts[i] + k + .5); expect(shown(container)).toEqual([line]); }));
+  script.forEach((s, i) => s.lines.forEach((line, k) => { scrollTo(starts[i] + (k + .5) / s.lines.length * span(s)); expect(shown(container)).toEqual([line]); }));
 });
 
 it('keeps every line short', () => {
@@ -44,6 +54,11 @@ it('pauses and resumes the motion', () => {
   expect(screen.getByTestId('stage')).toHaveAttribute('data-paused', 'false');
 });
 
+it('links past the story', () => {
+  render(<Story />);
+  expect(screen.getByRole('link', { name: 'Skip to the project' })).toHaveAttribute('href', '#home-title');
+});
+
 it('lists the source and status of every scene, the caveats, the open tests and the results', () => {
   const { container } = render(<Story />);
   const sources = container.querySelector('details')!;
@@ -52,13 +67,19 @@ it('lists the source and status of every scene, the caveats, the open tests and 
   script.forEach(s => { expect(text).toContain(`${s.lines.join(' ')} ${s.status}.`); expect(hrefs).toContain(s.source.href); });
   tests.forEach(t => expect(text).toContain(t.claim));
   otherResults.forEach(r => expect(hrefs).toContain(r.href));
-  expect(text).toMatch(/aren’t evidence for the ideas/); expect(text).toMatch(/measure is crude/); expect(text).toMatch(/haven’t been run/);
+  expect(text).toMatch(/aren’t evidence for the ideas/); expect(text).toMatch(/measure is crude/); expect(text).toMatch(/isn’t an argument against trade/); expect(text).toMatch(/haven’t been run/);
 });
 
-it('points every scene at lines that exist on a published page', () => {
-  script.forEach(({ source }) => {
+it('cites lines that say what each scene shows', () => {
+  const says: Record<string, RegExp> = {
+    atom: /Ionize an atom; the proton is fine/, molecule: /Break a bond; the atoms survive/, flame: /heat/, network: /network|catal/i, cell: /entity dissolves/,
+    heredity: /heredit|template|cop(y|ies)/i, body: /Most cells are replaced/, company: /persists[^]*key people leave/, country: /imports it cheaper[^]*not an argument against trade/,
+    religion: /practitioners[^]*textual canons[^]*narratives, rituals/, levels: /levels nest/, energy: /Galaxies \(Milky Way\)[^]*Modern human society[^]*crude metric/, known: /Correlates exist[^]*Unsolved/,
+  };
+  script.forEach(({ id, source }) => {
     const page = fs.readFileSync(path.join(process.cwd(), 'docs', `${source.href}.md`), 'utf8').split('\n');
-    source.at.split(/, |-/).forEach(n => expect(Number(n)).toBeLessThanOrEqual(page.length));
+    const cited = source.at.split(', ').map(r => { const [a, b = a] = r.split('-').map(Number); return page.slice(a - 1, b).join('\n'); }).join('\n');
+    expect(cited).toMatch(says[id]);
   });
 });
 

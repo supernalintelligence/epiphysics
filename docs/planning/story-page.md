@@ -23,7 +23,9 @@ Owner's words, 2026-12-23, verbatim:
 
 > you say 'outlive. but they don't, outlive them. protons are crazy stable. neturons more so etc.... something is not quite right abou tthat
 
-Current reading: the story opens the home page. Scrolling plays it, moving dots draw each real thing, and one short line sits at the bottom. The earlier home page content stays below it. The atom and molecule lines say what is left when each is taken apart, because "outlive" wrongly compares lifespans.
+> iti s pretty great. a little jerky you can take off the  bottom disclaimer during the presenttation please.  fix all that make it cleaner, transitions between are anot all perfect and there needs tob e scroll debouncing
+
+Current reading: the story opens the home page. Scrolling plays it, moving dots draw each real thing, and one short line sits at the bottom. The earlier home page content stays below it. "Proper analogies" is read as a real example at each level, taken from the theory pages (candle, cell, body, company, country, religion), because this project adds no analogies of its own. The atom and molecule lines say what is left when each is taken apart, because "outlive" wrongly compares lifespans. No disclaimer shows during the story. The scroll position is eased, and dots, lines, labels and text fade from one scene to the next.
 
 First reading: one page on the site that tells the whole story in order (assemble, survive, grow, then what has been tested), carried by moving dots and graphs the reader can operate.
 
@@ -53,10 +55,10 @@ Lines and links live in `src/components/story/script.ts`. Each scene is computed
 | Assemble | Flame | A candle burns down and goes out | `01_5_causors.md` 117-133 |
 | Assemble | Network | Links are added until most dots join | `01c_thermodynamic_emergence_of_life.md` 135-159 |
 | Survive | Cell | Repair keeps pace with wear, then falls behind | `persistence_reversal.md` 55; `02_5_entity_interaction.md` 66-91 |
-| Survive | Heredity | One DNA strand pair becomes two | `01c_thermodynamic_emergence_of_life.md` 183-200 |
+| Survive | Heredity | One double strand becomes two, and gains add up | `01c_thermodynamic_emergence_of_life.md` 183-200 |
 | Survive | Body | Every dot in a figure is swapped | `persistence_reversal.md` 56 |
 | Survive | Company | Staff change, then the key people go | `persistence_reversal.md` 57, 102 |
-| Grow | Country | Imports replace production, then stop | `02_5_entity_interaction.md` 172-203 |
+| Survive | Country | Imports replace production, then stop | `02_5_entity_interaction.md` 172-203 |
 | Grow | Religion | People, then a book, then spreading ideas | `02_meta_entities.md` 203-211 |
 | Grow | Levels | The same 216 dots as cells, people, firms, one economy | `02_5_entity_interaction.md` 246-290 |
 | Grow | Energy | Energy use per gram, log scale | `01c_thermodynamic_emergence_of_life.md` 93-131 |
