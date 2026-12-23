@@ -80,7 +80,7 @@ export default function ResearchHome() {
             <li><strong>Keep the score, misses included.</strong></li>
           </ol>
           <p className={s.intro}>The work is early. The first tests are small, and no description has yet been shown to predict better than a simple one.</p>
-          <div className={s.actions}><a className={s.primary} href="#latest-evidence">Latest findings</a><Link className={s.secondary} href="/overview">An introduction</Link><Link className={s.secondary} href="/research-map">Explore the research map</Link></div>
+          <div className={s.actions}><a className={s.primary} href="#latest-evidence">Latest findings</a><Link className={s.secondary} href="/overview">An introduction</Link><Link className={s.secondary} href="/story">How things assemble, survive and grow</Link><Link className={s.secondary} href="/research-map">Explore the research map</Link></div>
         </div>
         <div className={s.kiosk} role="region" aria-labelledby="kiosk-heading">
           <div className={s.visualTop}>
