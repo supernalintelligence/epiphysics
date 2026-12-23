@@ -84,13 +84,13 @@ function brush(canvas: HTMLCanvasElement) {
 }
 
 type Fading<T> = Map<string | number, { item: T; shown: number }>;
-/** Moves each item toward the strength it should have now, a little per frame, so nothing appears, vanishes or flickers. New words wait until old ones are gone. */
-export function fade<T>(held: Fading<T>, wanted: [string | number, T][], step: number, jump = false, strength: (item: T, leaving: boolean) => number = (_, leaving) => leaving ? 0 : 1) {
+/** Moves each item toward the strength it should have now, a little per frame, so nothing appears, vanishes or flickers. New words wait until old ones are gone; words already there hold still. */
+export function fade<T>(held: Fading<T>, wanted: [string | number, T][], step: number, jump = false, strength: (item: T, leaving: boolean, shown: number) => number = (_, leaving, shown) => leaving ? shown : 1) {
   const now = new Map(wanted);
   held.forEach((h, key) => { if (!now.has(key)) { h.shown -= jump ? 1 : step * .06; if (h.shown <= 0) held.delete(key); } });
   const leaving = [...held.keys()].some(key => !now.has(key));
   now.forEach((item, key) => {
-    const shown = held.get(key)?.shown ?? 0, gap = strength(item, leaving) - shown;
+    const shown = held.get(key)?.shown ?? 0, gap = strength(item, leaving, shown) - shown;
     held.set(key, { item, shown: shown + (jump ? gap : Math.max(-.06 * step, Math.min(.035 * step, gap))) });
   });
 }
@@ -117,7 +117,7 @@ export default function Stage({ progress, paused, className }: { progress: React
     // Everything a dot has eases toward the scene, so nothing switches between frames.
     const alpha = row(), size = row(), warm = row(), loose = row(), spread = row(), home = row(), points = new Float32Array(COUNT * 7);
     let width = 0, height = 0, tall = false, visible = true, frame = 0, last = 0, clock = 0, zoom = 1, shown = -2, drawnAt = -1, settling = 0, ahead = 0, inked = false;
-    const lines: Fading<Edge> = new Map(), labels: Fading<Label> = new Map(), curves: Fading<{ values: number[]; now: number }> = new Map();
+    const lines: Fading<Edge & { long: number }> = new Map(), labels: Fading<Label> = new Map(), curves: Fading<{ values: number[]; now: number }> = new Map();
     const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
 
     const take = (scene: number) => {
@@ -168,11 +168,12 @@ export default function Stage({ progress, paused, className }: { progress: React
           points[q + 6] = alpha[i] * (j ? .5 * (1 - faint) + (.25 + depth[n] * .45) * faint : .95);
         }
       }
-      // A line shows only as far as both its dots have arrived.
-      fade(lines, f.edges.map(e => [e.a * DOTS + e.b, e]), step, jump, e => e.alpha * Math.min(home[e.a], home[e.b]));
+      // A new line shows only as far as both its dots have arrived. An old one fades out, at once if it stretches.
+      fade(lines, f.edges.map(e => [e.a * DOTS + e.b, { ...e, long: Math.hypot(f.dots[e.a].x - f.dots[e.b].x, f.dots[e.a].y - f.dots[e.b].y) }]), step, jump, e => e.alpha * Math.min(home[e.a], home[e.b]));
       const ends = new Float32Array(lines.size * 14); let at = 0;
       lines.forEach(({ item: e, shown }) => {
-        for (const end of [e.a, e.b]) { const n = end * SWARM; ends.set([X(px[n]), Y(py[n]), 1, BASE[0] / 255, BASE[1] / 255, BASE[2] / 255, shown], at); at += 7; }
+        const a = e.a * SWARM, b = e.b * SWARM, whole = Math.max(0, 1 - Math.max(0, Math.hypot(px[a] - px[b], py[a] - py[b]) - e.long) * 8);
+        for (const end of [e.a, e.b]) { const n = end * SWARM; ends.set([X(px[n]), Y(py[n]), 1, BASE[0] / 255, BASE[1] / 255, BASE[2] / 255, shown * whole], at); at += 7; }
       });
       pen?.draw(points, ends);
 

@@ -99,6 +99,8 @@ it('moves a line by small steps when its dots are sent elsewhere, and never show
     fade(names, [[name, name]], 1); expect([...names.values()].filter(n => n.shown > 0).length).toBeLessThan(2);
   } });
   expect(names.get('joined up')!.shown).toBe(1);
+  for (let i = 0; i < 60; i++) fade(names, [['joined up', ''], ['late', '']], 1);
+  for (let i = 0; i < 60; i++) { fade(names, [['joined up', '']], 1); expect(names.get('joined up')!.shown).toBe(1); }
 });
 
 it('never sends a lit dot across the screen between neighboring frames', () => {
