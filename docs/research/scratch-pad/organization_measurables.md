@@ -918,3 +918,86 @@ What needs thought: two groups can have a group-level relationship near zero whi
 4. **Persistence does not tell alliance from rivalry.** Check 2. The mode shape does.
 
 Limits: all four checks use linear rules, random or uniform blocks, and two to three components. None uses data. The definitions of the reciprocal and antagonistic parts and of the coherence ratio are mine and are in no source I have read.
+
+## How to evaluate this properly and simply: persistence, the Lindy effect and historical tests (2026-12-23)
+
+Owner's words, verbatim: "please evaluate hwo to do this properly and simply. knowing that these are starting to ge tinteresting. lindy effect is interesting etc. wondering how we can post-evaluate any of htis and apply it to complex systems in different manners. historieans and tpeople like Ray dalio have very good book on all fo this too with the things that cause civs to fail"
+
+My reading: find the simplest correct way to test the ideas above against the record of real systems, with the Lindy effect and the writers on the failure of civilizations as inputs. This section is an evaluation and a plan. I ran one small toy and no test on real data.
+
+Basis: for each published source I read a search summary on 2026-12-23 and no full text. I have not read Dalio's book or Tainter's book.
+
+### The simple core: measure persistence
+
+The theory's central claims are about persistence: an entity exists while a loop is intact and repair keeps up with decay (`docs/theory/02_5_entity_interaction.md:66-72`). Persistence is also the best recorded property of historical entities, because start and end dates exist for states, firms, languages and texts. So the simplest correct test object is the lifetime, and the standard method is survival analysis: how the risk of ending changes with age and with the state of the entity.
+
+### The Lindy effect, stated exactly
+
+- Definition: the expected remaining life grows in proportion to the age already reached. This is equal to lifetimes with a power-law (Pareto) distribution, where the risk of ending falls as 1 / age (Eliazar, "Lindy's Law", Physica A 486, 2017; summary read).
+- Its opposite case is constant risk: the expected remaining life is the same at every age.
+- A caution in the literature: a Lindy pattern can appear in a population even when each member has a constant risk (arXiv:2308.09045; summary read).
+
+What published counts say (summaries read):
+
+| Entity | Finding | Source |
+|---|---|---|
+| Empires | Lifetimes fit constant risk, mean about 220 years, 41 empires | Arbesman, "The Life-Spans of Empires", 2011 |
+| Empires, larger set | Constant risk, time scale about 300 years | Ciliberti, Cliodynamics, 2025 |
+| Public companies | "approximately constant hazard rate", half-life about 10 years, over 25,000 firms, 1950 to 2009 | Daepp, Hamilton, West, Bettencourt, "The mortality of companies", J. R. Soc. Interface, 2015 |
+| Ideas, texts, technologies | The usual domain of the Lindy claim. I found no count in this session | not checked |
+
+So the record, as summarized, says that states and firms do not follow Lindy. An old empire is not safer than a young one.
+
+### Toy: three causes that look alike
+
+Expected remaining life at ages 0, 10, 30, 100 (arbitrary time units):
+
+| Population | Remaining life |
+|---|---|
+| A. Every entity has the same constant risk | 30, 30, 30, 30 |
+| B. Each entity has its own constant risk, and the risks differ | 31, 50, 74, 132 |
+| C. Each entity's own risk falls as it ages | 38, 79, 145, 302 |
+
+B and C both give a Lindy pattern. In B no entity becomes stronger: the fragile ones end first and the survivors are the ones that were robust from the start. In C each entity becomes stronger with age. Lifetimes alone cannot separate B from C. That needs the state of each entity over time.
+
+### A hypothesis that joins this to the ladder (mine, not tested)
+
+Risk shape depends on the substrate:
+
+- An entity that must keep a body alive (people, buildings, cash) pays a maintenance cost at every moment, so its risk does not fall with age. This matches the constant risk of states and firms. The theory has the mechanism: `P_min` grows with complexity, and an entity can become "maintenance-trapped" (`02_5_entity_interaction.md`, below the `P_min` table).
+- A pattern held in stores that many carriers copy (a text, a method, a belief) gains copies with age, and each copy lowers the risk of loss. This would give Lindy.
+- A religion or a nation has both: an institutional body with constant risk and a pattern with falling risk. The removal cases in the support toy above show the same split (the pattern returned from records after the people were gone).
+
+This is testable with lifetimes of two kinds of entity, and the toy above says what else the test needs: per-entity state, to separate cause B from cause C.
+
+### What the writers on failure name, in the terms of this note
+
+| Writer | Causes named | Term in this note or in the theory |
+|---|---|---|
+| Turchin | Population relative to productive capacity; elite overproduction; state fiscal health; social cohesion; political instability (repo: `docs/theory/02_meta_entities.md:217`) | Throughput against `P_min`; competitive coupling inside the authority layer; money layer; reciprocal coupling; slow decay rate |
+| Dalio | A power score that is "a roughly equal average of 18 measures", with eight main ones: education, competitiveness, innovation and technology, economic output, share of world trade, military strength, financial center strength, reserve currency status. Also internal conflict, external order and wealth gaps (summary read) | A state vector per country with about 18 components. He gives no coupling between components that I found |
+| Tainter | Complexity grows to solve problems, with "diminishing returns on complexity investments" (secondary summary) | The maintenance trap of `02_5_entity_interaction.md` |
+| Scheffer and others, 2021 | Before three transformations of Pueblo societies, recovery from disturbances became slower ("critical slowing down") | The slowest decay rate of check 2 above |
+
+Two readings follow. First, these writers supply state variables and causes, and the form above supplies the couplings between them, which is the part they leave in words. Second, Scheffer's measure is the bridge from the tensor toys to data: the coupling blocks cannot be observed, but the recovery time after a shock can, and it is the slowest eigenvalue.
+
+### How to test after the fact without fooling ourselves
+
+1. Write the measure and the pass rule before looking at outcomes.
+2. Treat each writer's scheme as fitted to the past. Dalio and Turchin chose their variables knowing how the cases ended. A fair test uses cases or periods they did not use.
+3. Compare against plain baselines: age alone, size alone, and "same as last period".
+4. Use numbers, not a language model, for any test on past events. A model may know the outcome from its training (`docs/research/knowledge-snapshots.md`: "Asking the model to pretend it lives in the past does not demonstrate that it has forgotten the future").
+5. State the sample size. 41 empires is small, and the end date of a state is a judgment.
+6. For the strongest evidence, make dated predictions about outcomes that have not happened, as that page recommends.
+
+### Three test designs, simplest first
+
+| Design | Question | Data needed | Cost | Reply word |
+|---|---|---|---|---|
+| 1. Risk shape by kind of entity | Do bodies show constant risk and patterns show Lindy? | Published lifetime lists: empires, firms, and one kind of pattern (for example how long books stay in print or how long words stay in use) | About half a day. The pattern data is not yet found | "lindy" |
+| 2. Recovery speed before failure | Does recovery from shocks slow before a known failure? | One long series per case, for example the country series already used in this note | About half a day per case | "recovery" |
+| 3. State now, survival later | Do the state variables at one date predict survival after it, better than age and size? | Seshat (414 polities, 51 variables, 100-year steps; access for download not confirmed) or Dalio's 18 scores (published as PDF) | Several days, and the data access is not confirmed | "state" |
+
+My recommendation: design 1 first. It tests the one new claim of this section, it needs only start and end dates, and its result is clear in both directions.
+
+Limits: the substrate hypothesis is mine. The table of writers rests on summaries. I did not confirm that any of the data sets can be downloaded.
