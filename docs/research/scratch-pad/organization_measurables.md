@@ -716,3 +716,74 @@ Basis: `docs/theory/02_meta_entities.md` section 3.1 and sections 2.1 to 2.4; `d
 - A second entity for comparison. The same table for a company would use `docs/applications/companies_as_entities.md`, which has the same three substrates.
 
 Limits: every statement in the table is a quotation or a direct reading of the page named. The four points under "What the chain shows" are my reading. No part is tested.
+
+## Second pass on the ladder: what a level is, a second entity, and stacked grouping (2026-12-23)
+
+Owner's words, verbatim: "probably should contineu and consider it thoughtfully"
+
+This section corrects my first ladder, compares a second entity, and extends the five-part form to several levels with a toy check. The first three subsections are reasoning on repo pages and on the sources listed above. Nothing here is tested on real systems.
+
+### Four corrections to my first ladder
+
+1. **The ladder is not one line.** A religion needs people, buildings and texts at the same time, and these are not levels of each other. Rosas et al. describe closed levels as a lattice ordered by coarse-graining (summary checked above), which is a partial order. This agrees with the owner's "no perfect ontology" and with the multilayer form: one entity can rest on several lower entities through different layers.
+2. **Two relations were mixed.** "Part of" is one relation: a congregation is made of people. "Supported by" is a second relation: a canon of texts is not made of readers, but it stops being copied without them. The grouping map `S` carries "part of". The form has nothing yet for "supported by".
+3. **A working definition of substrate (mine).** A substrate is a set of units that can hold a state that lasts, together with a way to copy that state to other units. Genome, learned belief, imitation and writing each fit this. An entity "lives on" a substrate when its pattern is held in those states. The three substrates of `docs/theory/02_meta_entities.md` 2.1 to 2.3 fit: bodies and places, records, minds that imitate.
+4. **Separation of rates is the condition for a level.** Simon's point (repo: `02_meta_entities.md` 1.2) is that links inside a unit are much stronger than links between units. Pattee's point is that a symbol changes slowly relative to the dynamics it controls. Both say that a level exists where the inside settles fast and the whole changes slowly. The toy check below measures this.
+
+### Why variety grows (my reading of explanations A, B and D together)
+
+The number of possible entities at a level depends on three things: how many kinds of stable unit the level below supplies, how many ways they can be joined, and how much the store of the level can hold. Each new store raises the third number by a large factor: a genome holds more than a molecule's shape, a culture holds more than one mind, a written record holds more than living memory. This is a statement of the idea, with no count behind it.
+
+### A second entity: the company
+
+Basis: `docs/applications/companies_as_entities.md` (three substrates at lines 99 to 127) and `docs/theory/02_5_entity_interaction.md` (table of `P_min`).
+
+| Level | Religion (from the chain above) | Company | Difference |
+|---|---|---|---|
+| Idea level | Narratives, rituals, moral intuitions | "Mimetic substrate": exists "only in the minds of current practitioners and in the social dynamics among them" | Same structure |
+| Record level | Canon, legal codes, curricula | "contracts, codebases, process documents, org charts, legal filings" | Same structure |
+| People and places | Practitioners, worship spaces | "employees, offices, servers, inventory, equipment" | Same structure |
+| Stated survival quantity | "Minimum viable mimetic network" (no number) | "Fixed costs + depreciation", core loop "Revenue cycle" | The company has a measured quantity, in money |
+| Stated coherence test | none on the page | `λ_min(Γ) > κ_c` for the coupling among the three substrates | The company page has a formal test. The religion page has words |
+
+Reading: the two entities have the same three-substrate structure, and the company is the easier first case because its link to the physical level is recorded in accounts. This matches the earlier finding in this note that money is one of the interaction layers.
+
+### Extension of the five-part form to several levels
+
+| Addition | Content | Status |
+|---|---|---|
+| Stacked grouping maps | `S1[unit, group]`, `S2[group, supergroup]`, and so on. Links at level 2 are `S2^T (S1^T A S1) S2` | Formula checked below |
+| Support links | A second link type, separate from membership: entity `e` needs entity `f`. Rule: `e` continues only while `f` has throughput above its own `P_min` | Stated only. Not in the toy |
+| Closure score per level | How well the aggregate state at a level predicts its own later value, without the detail below | Measured below on a toy |
+
+### Toy check of stacked levels
+
+Setup: 24 units in 6 groups of 4; the 6 groups in 2 supergroups of 3. Each unit has one number. The rule is linear diffusion on weighted links. Link weight inside a group is `r`, between groups of one supergroup is 1, between supergroups is `1/r`. Each weight is then multiplied by a random factor `exp(h * normal)`. The reduced model at each level uses only the aggregate links. Error is the largest difference between the reduced model and the true aggregate over five times (0.03 to 3.0), divided by the starting spread. Median of 200 random cases.
+
+Results:
+
+- Grouping in two steps equals grouping in one step with `S1 S2`: true.
+- With equal weights inside each block (`h = 0`), the reduced model is exact at both levels (error below 1e-13).
+
+| Random factor `h` | Ratio `r` | Error at group level | Error at supergroup level |
+|---|---|---|---|
+| 0.5 | 1 | 0.046 | 0.051 |
+| 0.5 | 3 | 0.037 | 0.034 |
+| 0.5 | 10 | 0.025 | 0.009 |
+| 0.5 | 30 | 0.012 | 0.003 |
+| 1.0 | 1 | 0.111 | 0.136 |
+| 1.0 | 3 | 0.082 | 0.060 |
+| 1.0 | 10 | 0.057 | 0.022 |
+| 1.0 | 30 | 0.032 | 0.008 |
+
+What it shows: an aggregate level predicts itself better when links inside units are stronger relative to links between units, and worse when members differ more. This is correction 4 in numbers, on a toy.
+
+Correction during the work: my first run divided the error by the final spread of the aggregate. When the system had already become uniform, that divisor was near zero and gave false errors near 1.0. I changed the divisor to the starting spread and report only those numbers.
+
+Limits: one number per unit, one layer, a linear rule, no survival condition, no support links, and no belief. The toy says nothing about real societies.
+
+### What remains open
+
+- Support links have a rule in words and no check.
+- No measure exists for the idea, record and people levels of a religion. The company case has one in money.
+- The closure score here is prediction error of a known linear model. The published measures (Rosas, Hoel) are information measures, and I have not read their full definitions.
