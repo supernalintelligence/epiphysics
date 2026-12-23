@@ -291,8 +291,8 @@ export function copyModel(seed = 5): Model {
       const dots = field(), column = (values: number[], start: number, cx: number, tone: Tone) => values.forEach((v, i) => {
         dots[start + i] = { x: cx + ((i * 37 % count) / count - .5) * .75, y: -.75 + v * 1.5, r: 4, tone, alpha: .95 };
       });
-      column(copied, 0, -.6, 'base'); column(blind, count, .6, 'mark');
-      return { dots, edges: [], labels: [{ x: -.6, y: -.96, text: 'with heredity' }, { x: .6, y: -.96, text: 'without heredity' }] };
+      column(copied, 0, -.78, 'base'); column(blind, count, .78, 'mark');
+      return { dots, edges: [], labels: [{ x: -.78, y: -.96, text: 'with heredity' }, { x: .78, y: -.96, text: 'without heredity' }] };
     },
     chart: () => ({ title: 'Average coupling to the energy source', xLabel: 'generations', xMax: 40, ends: ['0', '40'], series: [{ label: 'with heredity', tone: 'base', points: [...withCopy] }, { label: 'without heredity', tone: 'mark', points: [...without] }] }),
     readout: () => `Generation ${generation}. Average coupling is ${percent(mean(copied))} with heredity and ${percent(mean(blind))} without.`,
