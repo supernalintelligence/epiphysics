@@ -6,9 +6,9 @@ import { researchStages } from './research-stages';
 jest.mock('./RepresentationLattice', () => ({ __esModule: true, default: ({ stage }: { stage: number }) => <div data-testid="lattice" data-stage={stage} /> }));
 
 describe('ResearchHome first screen', () => {
-  it('says what Epiphysics is in the first heading and lead', () => {
+  it('says what Epiphysics is in its heading and lead', () => {
     render(<ResearchHome />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Which description of a changing thing predicts it best?');
+    expect(screen.getByRole('heading', { level: 2, name: 'Which description of a changing thing predicts it best?' })).toBeInTheDocument();
     expect(screen.getByText(/Epiphysics is an open research project that tests which description helps predict what happens next/)).toBeInTheDocument();
   });
 

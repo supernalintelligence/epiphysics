@@ -1,6 +1,6 @@
 ---
 title: "Story page: how things assemble, survive and grow"
-description: "Request, reuse inventory and chapter plan for the scroll story at /story."
+description: "Request, reuse inventory and scene plan for the scroll story that opens the home page."
 date: 2026-12-23
 draft: true
 tts:
@@ -17,7 +17,15 @@ Owner's words, 2026-12-23, verbatim:
 
 > To create a very full and complete evaluation storyline of how this  epiphysics works and how it is able to function with everything. Tells a very complete story about how things assemble and survive and grow, telling more of a story on the page. It's a very powerful view. We have some examples of how we do it in the future. Dots and graphs and things like that might be very valuable to work with that directly. Can you please plan and code that? thie is for epiphysicss
 
-Reading: one page on the site that tells the whole story in order (assemble, survive, grow, then what has been tested), carried by moving dots and graphs the reader can operate.
+> this shodl be scroll based and far les text. it shoudl be epic and interesting.
+
+> this is pretty good but there is a lot of text.  we need to describe it graphically and minimal text on the bottoma nd use proper analogies as we go up higher.  needs humanization and evaluation. but it should be hero landing page i believe. we can expand the story to be better.
+
+> you say 'outlive. but they don't, outlive them. protons are crazy stable. neturons more so etc.... something is not quite right abou tthat
+
+Current reading: the story opens the home page. Scrolling plays it, moving dots draw each real thing, and one short line sits at the bottom. The earlier home page content stays below it. The atom and molecule lines say what is left when each is taken apart, because "outlive" wrongly compares lifespans.
+
+First reading: one page on the site that tells the whole story in order (assemble, survive, grow, then what has been tested), carried by moving dots and graphs the reader can operate.
 
 Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables greater variety of things (like life, society which enables 'ideas' an dother entities to exist in supporte frameworks) trying to ground from pphysics all the way up".
 
@@ -34,26 +42,29 @@ Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables grea
 | `docs/theory/*` | Every claim in the story | Quote or restate, with the source linked in each chapter |
 | `docs/research/scratch-pad/organization_measurables.md` | Draft ladder and support chain | Not used on the page. It is marked as a draft for the owner |
 
-## Chapters
+## Scenes
 
-| Part | Chapter | Live model | Source |
+Lines and links live in `src/components/story/script.ts`. Each scene is computed in `scenes.ts`.
+
+| Part | Scene | What the dots do | Source |
 |---|---|---|---|
-| Assemble | A bond | A change runs down an open chain and fades | `01_5_causors.md` 2.1, 2.2 (lines 190-199, 366) |
-| Assemble | A loop | Candle flame with four steps. Remove the wax | `01_5_causors.md` 0, 2.2 (lines 117-133, 199-201) |
-| Assemble | A threshold | Random links. The largest group appears suddenly | `01c_thermodynamic_emergence_of_life.md` 3 (lines 135-159) |
-| Survive | Repair and wear | Bonds break and are repaired by what is still intact | `02_5_entity_interaction.md` 1 (lines 66-91) |
-| Survive | Parts leave, the pattern stays | Dots are replaced one at a time | `persistence_reversal.md` (lines 41-77) |
-| Survive | Keystones | Remove an outer dot or the center | `02_5_entity_interaction.md` 6 (lines 297-307, 443) |
-| Grow | Supply from outside | Imports replace an internal loop, then stop | `02_5_entity_interaction.md` 2, 4b (lines 95-125, 172-203) |
-| Grow | Copies | Two populations, with and without heredity | `01c_thermodynamic_emergence_of_life.md` 4.2 (lines 183-200) |
-| Grow | Levels | Groups become the dots of the next level | `02_5_entity_interaction.md` 5 (lines 246-290); `02_meta_entities.md` 1.2 (lines 78-84) |
-| Grow | People, records, ideas | Switch each layer of a religion off | `02_meta_entities.md` 2, 3.1 (lines 108-144, 201-219) |
-| Test | Status | Which level transitions are established | `cross_level_tracing.md` (lines 90-97) |
-| Test | What would count against it | Tests named by the pages, and published results | `cross_level_tracing.md` (lines 100-106); `01c_thermodynamic_emergence_of_life.md` 7 (line 308); `persistence_reversal.md` (line 104); `research-progress.json`; `docs/experiments/results/` |
+| Assemble | Atom | Electrons are stripped, the protons stay | `persistence_reversal.md` 49 |
+| Assemble | Molecule | Bonds break, the atoms drift off whole | `persistence_reversal.md` 50 |
+| Assemble | Flame | A candle burns down and goes out | `01_5_causors.md` 117-133 |
+| Assemble | Network | Links are added until most dots join | `01c_thermodynamic_emergence_of_life.md` 135-159 |
+| Survive | Cell | Repair keeps pace with wear, then falls behind | `persistence_reversal.md` 55; `02_5_entity_interaction.md` 66-91 |
+| Survive | Heredity | One DNA strand pair becomes two | `01c_thermodynamic_emergence_of_life.md` 183-200 |
+| Survive | Body | Every dot in a figure is swapped | `persistence_reversal.md` 56 |
+| Survive | Company | Staff change, then the key people go | `persistence_reversal.md` 57, 102 |
+| Grow | Country | Imports replace production, then stop | `02_5_entity_interaction.md` 172-203 |
+| Grow | Religion | People, then a book, then spreading ideas | `02_meta_entities.md` 203-211 |
+| Grow | Levels | The same 216 dots as cells, people, firms, one economy | `02_5_entity_interaction.md` 246-290 |
+| Grow | Energy | Energy use per gram, log scale | `01c_thermodynamic_emergence_of_life.md` 93-131 |
+| Test | Understood | Bridges as solid as each link is established | `cross_level_tracing.md` 90-97 |
 
 ## Rules for the page
 
-- Each model computes its result in the browser. No outcome is drawn by hand. The models are toys and the page says so.
+- Each model computes its result in the browser. The page calls them illustrations. The atom, molecule, religion and level scenes are drawings with no outcome to compute.
 - Only the energy rate density chart shows measured values. It carries the caveat from its source.
-- Every chapter shows its status and links to its source.
-- All text is in the HTML without scripts. Reduced motion shows each model already settled.
+- Status, sources, caveats and open tests sit in one closed list at the end of the story.
+- All text is in the HTML without scripts. Reduced motion removes drift and easing.

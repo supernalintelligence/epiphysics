@@ -1,67 +1,68 @@
 import fs from 'fs';
 import path from 'path';
+import React from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import Story from './Story';
-import { chapters, domains, energyRates, otherResults, tests, transitions } from './chapters';
+import { energyRates, otherResults, tests } from './evidence';
+import { parts, screens, script, starts } from './script';
 
-const doc = (href: string) => fs.readFileSync(path.join(process.cwd(), 'docs', `${href}.md`), 'utf8');
+jest.mock('./Stage', () => ({ ...jest.requireActual('./Stage'), __esModule: true, default: ({ paused }: { paused: boolean }) => <div data-testid="stage" data-paused={paused} /> }));
 
-beforeAll(() => {
-  const observer = class { observe() {} disconnect() {} unobserve() {} };
-  Object.assign(window, { IntersectionObserver: observer, ResizeObserver: observer });
-  // Reduced motion settles each change at once, so the models step without waiting for frames. Drawing itself is not covered.
-  window.matchMedia = jest.fn().mockReturnValue({ matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn() });
-  jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as CanvasRenderingContext2D);
+const scrollTo = (screen: number) => act(() => {
+  jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ top: -screen * 100, height: screens * 100 + window.innerHeight } as DOMRect);
+  window.dispatchEvent(new Event('scroll'));
 });
+const shown = (box: HTMLElement) => [...box.querySelectorAll('[data-on]')].map(x => x.textContent);
+afterEach(() => jest.restoreAllMocks());
 
-it('shows every chapter with its status and a source page that exists', () => {
-  render(<Story />);
-  chapters.forEach(c => {
-    const card = screen.getByRole('region', { name: c.title });
-    expect(within(card).getByRole('link', { name: c.source.label })).toHaveAttribute('href', c.source.href);
-    expect(card).toHaveTextContent(c.status);
-    expect(doc(c.source.href)).toBeTruthy();
-  });
-  tests.forEach(t => expect(doc(t.href)).toBeTruthy());
-});
-
-const words = (text: string) => text.replace(/[*$\\]|sim|\{,\}/g, '').replace(/’/g, "'");
-/** Cells of the table row whose first cell is `name`. */
-const row = (page: string, name: string) => {
-  const line = page.split('\n').find(l => l.startsWith('|') && words(l.split('|')[1]).trim() === words(name));
-  return line?.split('|').slice(1, -1).map(cell => words(cell).trim()) ?? [];
-};
-
-it('repeats the numbers and statuses recorded on the theory pages, row by row', () => {
-  const life = doc('/theory/01c_thermodynamic_emergence_of_life');
-  energyRates.forEach(([name, value]) => expect(Number(row(life, name)[1])).toBe(value));
-  const ladder = doc('/theory/cross_level_tracing');
-  // The page shortens one status: "Correlates exist (...; no principled derivation)".
-  transitions.forEach(t => expect(row(ladder, `${t.from} → ${t.to}`)[1]).toMatch(new RegExp(`^${t.status === 'Correlates only' ? 'Correlates exist' : t.status}`)));
-  const survival = doc('/theory/02_5_entity_interaction');
-  domains.forEach(([name, , least]) => expect(row(survival, name)[2].replace('+', 'and')).toBe(least));
-  otherResults.forEach(x => expect(doc(x.href)).toContain(`title: "${x.title}"`));
-});
-
-it('a control changes the model already on screen, and Start again restores it', () => {
-  render(<Story />);
-  const card = screen.getByRole('region', { name: 'A few bonds carry the load' });
-  act(() => { fireEvent.click(within(card).getByLabelText('Remove the center')); });
-  expect(screen.getByText(/center removed\. 20%/)).toBeInTheDocument();
-  act(() => { fireEvent.click(within(card).getByLabelText('Add backup links')); });
-  expect(screen.getByText(/center removed\. 98%/)).toBeInTheDocument();
-  act(() => { fireEvent.click(screen.getByRole('button', { name: 'Start again' })); });
-  expect(screen.getByText(/center in place/)).toBeInTheDocument();
-});
-
-it('announces the outcome of a control once', () => {
-  jest.useFakeTimers();
+it('shows one line at a time, in order, as the page scrolls', () => {
   const { container } = render(<Story />);
-  const live = container.querySelector('[aria-live]')!;
-  act(() => { jest.advanceTimersByTime(3000); });
-  expect(live).toBeEmptyDOMElement();
-  act(() => { fireEvent.click(screen.getByLabelText('Wax supply')); });
-  act(() => { jest.advanceTimersByTime(3000); });
-  expect(live).toHaveTextContent('The flame is out.');
-  jest.useRealTimers();
+  expect(shown(container)).toEqual([expect.stringContaining('How things assemble, survive and grow')]);
+  script.forEach((s, i) => s.lines.forEach((line, k) => { scrollTo(starts[i] + k + .5); expect(shown(container)).toEqual([line]); }));
+});
+
+it('keeps every line short', () => {
+  script.flatMap(s => s.lines).forEach(line => expect(line.split(' ').length).toBeLessThanOrEqual(13));
+});
+
+it('marks the current part and links to each', () => {
+  render(<Story />);
+  const nav = screen.getByRole('navigation', { name: 'Parts of the story' });
+  parts.forEach(p => {
+    const link = within(nav).getByRole('link', { name: p });
+    expect(document.getElementById(link.getAttribute('href')!.slice(1))).toBeInTheDocument();
+    scrollTo(starts[script.findIndex(s => s.part === p)] + .35);
+    expect(link).toHaveAttribute('aria-current', 'step');
+  });
+});
+
+it('pauses and resumes the motion', () => {
+  render(<Story />);
+  fireEvent.click(screen.getByRole('button', { name: 'Pause motion' }));
+  expect(screen.getByTestId('stage')).toHaveAttribute('data-paused', 'true');
+  fireEvent.click(screen.getByRole('button', { name: 'Resume motion' }));
+  expect(screen.getByTestId('stage')).toHaveAttribute('data-paused', 'false');
+});
+
+it('lists the source and status of every scene, the caveats, the open tests and the results', () => {
+  const { container } = render(<Story />);
+  const sources = container.querySelector('details')!;
+  expect(sources).not.toHaveAttribute('open');
+  const text = sources.textContent!, hrefs = [...sources.querySelectorAll('a')].map(a => a.getAttribute('href'));
+  script.forEach(s => { expect(text).toContain(`${s.lines.join(' ')} ${s.status}.`); expect(hrefs).toContain(s.source.href); });
+  tests.forEach(t => expect(text).toContain(t.claim));
+  otherResults.forEach(r => expect(hrefs).toContain(r.href));
+  expect(text).toMatch(/aren’t evidence for the ideas/); expect(text).toMatch(/measure is crude/); expect(text).toMatch(/haven’t been run/);
+});
+
+it('points every scene at lines that exist on a published page', () => {
+  script.forEach(({ source }) => {
+    const page = fs.readFileSync(path.join(process.cwd(), 'docs', `${source.href}.md`), 'utf8').split('\n');
+    source.at.split(/, |-/).forEach(n => expect(Number(n)).toBeLessThanOrEqual(page.length));
+  });
+});
+
+it('states the energy gap the numbers give', () => {
+  const value = (name: string) => energyRates.find(r => r[2] === name)![1];
+  expect(value('Society') / value('Galaxy')).toBe(1_000_000);
 });

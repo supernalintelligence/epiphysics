@@ -1,10 +1,4 @@
-import type { Metadata } from 'next';
-import Story from '@/components/story/Story';
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  title: 'How things assemble, survive and grow | Epiphysics',
-  description: 'A story in moving dots and graphs: bonds, loops, repair, copies and levels, and what has been tested so far.',
-  alternates: { canonical: '/story' },
-};
-
-export default function StoryPage() { return <Story />; }
+/** The story is the home page's opening. */
+export default function StoryPage() { redirect('/'); }

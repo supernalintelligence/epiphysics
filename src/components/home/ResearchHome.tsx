@@ -71,7 +71,7 @@ export default function ResearchHome() {
       <section className={s.hero} aria-labelledby="home-title">
         <div className={s.heroCopy}>
           <p className={s.eyebrow}>What is Epiphysics?</p>
-          <h1 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h1>
+          <h2 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h2>
           <p className={s.lead}>You can describe the same team, company or machine in many ways. Epiphysics is an open research project that tests which description helps predict what happens next.</p>
           <p className={s.intro}>It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team’s effort goes. <a href="#everyday-uses">See five everyday examples</a>.</p>
           <ol className={s.glance} aria-label="How a test works">
@@ -80,7 +80,7 @@ export default function ResearchHome() {
             <li><strong>Keep the score, misses included.</strong></li>
           </ol>
           <p className={s.intro}>The work is early. The first tests are small, and no description has yet been shown to predict better than a simple one.</p>
-          <div className={s.actions}><a className={s.primary} href="#latest-evidence">Latest findings</a><Link className={s.secondary} href="/overview">An introduction</Link><Link className={s.secondary} href="/story">How things assemble, survive and grow</Link><Link className={s.secondary} href="/research-map">Explore the research map</Link></div>
+          <div className={s.actions}><a className={s.primary} href="#latest-evidence">Latest findings</a><Link className={s.secondary} href="/overview">An introduction</Link><Link className={s.secondary} href="/research-map">Explore the research map</Link></div>
         </div>
         <div className={s.kiosk} role="region" aria-labelledby="kiosk-heading">
           <div className={s.visualTop}>

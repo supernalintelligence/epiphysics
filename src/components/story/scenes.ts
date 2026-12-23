@@ -1,0 +1,377 @@
+/**
+ * The scenes behind the landing story. Each one is a small simulation played once from
+ * start to end, so scrolling can move through it in both directions. Nothing here is
+ * measured data except `energyRates`. The same 216 dots make every shape.
+ */
+import { energyRates, transitions } from './evidence';
+
+export const DOTS = 216;
+export const SAMPLES = 160;
+export const SURVIVAL = .6;
+
+export type Tone = 'field' | 'base' | 'mark';
+export type Dot = { x: number; y: number; r: number; tone: Tone; alpha: number };
+export type Edge = { a: number; b: number; alpha: number };
+export type Label = { x: number; y: number; text: string; strong?: boolean };
+/** `soft` is how far particles spread around their dot, so solid shapes blend and separate things stay apart. */
+export type Frame = { dots: Dot[]; edges: Edge[]; labels: Label[]; soft?: number };
+type Point = { x: number; y: number };
+/** `t` runs from 0 to 1 over the scene. `tall` asks for a layout that fits a phone. */
+export interface Simulation { step(t: number): void; frame(tall: boolean): Frame; value?(): number }
+
+export function random(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const normal = (rng: () => number) => Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(2 * Math.PI * rng());
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const ease = (v: number) => { const c = clamp(v); return c * c * (3 - 2 * c); };
+
+const scatter = (() => { const rng = random(7); return Array.from({ length: DOTS }, () => ({ x: (rng() * 2 - 1) * 2.2, y: (rng() * 2 - 1) * 1.3 })); })();
+/** Unassembled dots: the dust every shape forms from and returns to. */
+const field = (): Dot[] => scatter.map(p => ({ ...p, r: 1.2, tone: 'field', alpha: .5 }));
+
+/** Spreads `count` points evenly inside a shape. */
+function fill(count: number, inside: (x: number, y: number) => boolean, [x0, x1, y0, y1]: number[], seed = 3): Point[] {
+  const rng = random(seed), points: Point[] = [];
+  while (points.length < count) {
+    let best: Point | null = null, gap = -1;
+    for (let tries = 0; tries < 14;) {
+      const p = { x: x0 + rng() * (x1 - x0), y: y0 + rng() * (y1 - y0) };
+      if (!inside(p.x, p.y)) continue;
+      tries++;
+      const d = points.reduce((m, q) => Math.min(m, Math.hypot(p.x - q.x, p.y - q.y)), Infinity);
+      if (d > gap) { gap = d; best = p; }
+    }
+    points.push(best!);
+  }
+  return points;
+}
+const near = (points: Point[], reach: number) => {
+  const pairs: [number, number][] = [];
+  points.forEach((p, i) => { for (let j = i + 1; j < points.length; j++) if (Math.hypot(p.x - points[j].x, p.y - points[j].y) < reach) pairs.push([i, j]); });
+  return pairs;
+};
+/** Distance from a point to a line segment, for drawing limbs. */
+const limb = (x: number, y: number, ax: number, ay: number, bx: number, by: number) => {
+  const t = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2));
+  return Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay));
+};
+
+/** Members of the largest connected group among the live nodes. */
+export function largestGroup(count: number, pairs: [number, number][], alive: (i: number) => boolean = () => true) {
+  const parent = Array.from({ length: count }, (_, i) => i);
+  const root = (i: number): number => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  for (const [a, b] of pairs) if (alive(a) && alive(b)) parent[root(a)] = root(b);
+  const groups = new Map<number, number[]>();
+  for (let i = 0; i < count; i++) if (alive(i)) { const r = root(i); const g = groups.get(r); if (g) g.push(i); else groups.set(r, [i]); }
+  return [...groups.values()].reduce<number[]>((best, g) => g.length > best.length ? g : best, []);
+}
+
+export function dust(): Simulation {
+  let t = 0;
+  return {
+    step(now) { t = now; },
+    frame: () => ({ edges: [], labels: [], soft: .16, dots: Array.from({ length: DOTS }, (_, i) => {
+      const d = .12 + 1.5 * Math.sqrt(i / DOTS), a = i % 3 * Math.PI * 2 / 3 + d * 2.6 - t * 1.6 + Math.sin(i * 12.9) * .28;
+      return { x: Math.cos(a) * d * 1.2, y: Math.sin(a) * d * .55, r: 1.6 + 1.6 * (1 - d / 1.7), tone: i % 9 ? 'base' : 'mark', alpha: .85 };
+    }) }),
+  };
+}
+
+/** Ionize an atom and the protons are left. */
+export function atom(): Simulation {
+  let t = 0;
+  return {
+    step(now) { t = now; },
+    frame() {
+      const dots = field(), gone = ease((t - .5) / .3);
+      for (let i = 0; i < 18; i++) { const a = i * 2.4, d = .13 * Math.sqrt(i / 18); dots[i] = { x: Math.cos(a) * d, y: Math.sin(a) * d, r: 5, tone: 'mark', alpha: 1 }; }
+      for (let i = 0; i < 150; i++) {
+        const ring = i % 3, a = Math.floor(i / 3) / 50 * Math.PI * 2 + t * 5, tilt = ring * Math.PI / 3 + .3, u = Math.cos(a) * .95, v = Math.sin(a) * .3;
+        if (i / 150 >= gone) dots[18 + i] = { x: u * Math.cos(tilt) - v * Math.sin(tilt), y: u * Math.sin(tilt) + v * Math.cos(tilt), r: 1.8, tone: 'base', alpha: .9 };
+      }
+      return { dots, edges: [], labels: [] };
+    },
+  };
+}
+
+/** Break the bonds and the atoms drift off whole. */
+export function molecule(): Simulation {
+  const rings = [[0, 0, 60], [-.62, -.42, 40], [.62, -.42, 40], [0, .74, 40]]; let t = 0;
+  return {
+    step(now) { t = now; },
+    frame() {
+      const dots = field(), apart = ease((t - .5) / .4), edges: Edge[] = []; let n = 0; const starts: number[] = [];
+      rings.forEach(([x, y, count], k) => {
+        starts.push(n); const size = k ? .22 : .32;
+        for (let i = 0; i < count; i++) { const a = i * 2.4, d = size * Math.sqrt((i + .5) / count), out = 1 + apart * (k ? .75 : 0); dots[n++] = { x: x * out + Math.cos(a) * d, y: y * out + Math.sin(a) * d, r: 3.2, tone: k ? 'base' : 'mark', alpha: 1 }; }
+      });
+      if (apart < .15) for (let k = 1; k < 4; k++) for (let j = 0; j < 4; j++) edges.push({ a: starts[0] + j, b: starts[k] + j, alpha: .9 * (1 - apart / .15) });
+      return { dots, edges, labels: [] };
+    },
+  };
+}
+
+/** Heat melts wax, and burning wax makes heat. The candle burns down, then the loop has nothing to run on. */
+export function flame(): Simulation {
+  const fire = fill(120, (x, y) => y > 0 && y < 1 && Math.abs(x) < .62 * Math.sqrt(y) * (1 - y) ** .8, [-.4, .4, 0, 1]);
+  const candle = fill(80, () => true, [-.17, .17, 0, .8], 9); let heat = .15, wax = 1;
+  return {
+    step(t) {
+      wax = clamp(1 - t / .7);
+      heat += wax ? .07 * heat * (1 - heat) : -.035 * heat;
+      if (!wax && heat < .02) heat = 0;
+    },
+    frame() {
+      const dots = field(), top = -.95 + .8 * wax, size = .35 + .65 * heat;
+      candle.forEach((p, i) => { if (p.y < .8 * wax) dots[i] = { x: p.x, y: p.y - .95, r: 2.6, tone: 'base', alpha: .8 }; });
+      fire.forEach((p, i) => { if (heat && i / 120 < heat) dots[80 + i] = { x: p.x * size, y: top + .06 + p.y * 1.05 * size, r: 3.4 * (1.15 - p.y * .7), tone: 'mark', alpha: 1 }; });
+      return { dots, edges: [], labels: [], soft: .055 };
+    },
+    value: () => heat,
+  };
+}
+
+const KINDS = 150;
+const LINKS = (() => {
+  const rng = random(41), pairs: [number, number][] = [], seen = new Set<number>();
+  while (pairs.length < KINDS * 1.5) {
+    const a = Math.floor(rng() * KINDS), b = Math.floor(rng() * KINDS), key = Math.min(a, b) * KINDS + Math.max(a, b);
+    if (a !== b && !seen.has(key)) { seen.add(key); pairs.push([a, b]); }
+  }
+  return pairs;
+})();
+/** Random links stand in for chemistry. The largest group stays small, then takes in most dots. */
+export function network(): Simulation {
+  const home = fill(KINDS, (x, y) => Math.hypot(x, y) < 1, [-1, 1, -1, 1], 5); let pairs: [number, number][] = [];
+  return {
+    step(t) { pairs = LINKS.slice(0, Math.round(clamp(t / .9) * 2.6 * KINDS / 2)); },
+    frame() {
+      const group = new Set(largestGroup(KINDS, pairs)), lit = (i: number) => group.size > 3 && group.has(i), dots = field();
+      home.forEach((p, i) => { dots[i] = { ...p, r: lit(i) ? 3.8 : 2, tone: lit(i) ? 'mark' : 'base', alpha: lit(i) ? 1 : .6 }; });
+      return { dots, edges: pairs.map(([a, b]) => ({ a, b, alpha: lit(a) ? .5 : .16 })), labels: [] };
+    },
+    value: () => largestGroup(KINDS, pairs).length / KINDS,
+  };
+}
+
+/** A membrane whose intact bonds do the repairing. It lasts only while repair outpaces wear. */
+export function cell(seed = 11): Simulation {
+  const count = 96, rng = random(seed), pairs: [number, number][] = [];
+  for (let i = 0; i < count; i++) pairs.push([i, (i + 1) % count], [i, (i + 2) % count]);
+  const inside = fill(90, (x, y) => Math.hypot(x, y) < .76 && Math.hypot(x - .12, y - .08) > .3, [-.76, .76, -.76, .76], 8);
+  let whole = pairs.map(() => true); const share = () => whole.filter(Boolean).length / whole.length;
+  return {
+    step(t) {
+      const [wear, repair] = t < .58 ? [.2, 1] : [.9, .4], y = share();
+      whole = whole.map(ok => ok ? rng() >= wear * .05 : rng() < repair * y * .05);
+    },
+    frame() {
+      const dots = field(), held = new Array(count).fill(0), y = share();
+      pairs.forEach(([a, b], i) => { if (whole[i]) { held[a]++; held[b]++; } });
+      for (let i = 0; i < count; i++) if (held[i]) {
+        const a = i / count * Math.PI * 2, d = .95 + .025 * Math.sin(a * 5) + (1 - held[i] / 4) * .08;
+        dots[i] = { x: Math.cos(a) * d, y: Math.sin(a) * d * .92, r: 3.2, tone: 'base', alpha: 1 };
+      }
+      inside.forEach((p, i) => { if (i / 90 < y * 1.3) dots[count + i] = { ...p, r: 1.6, tone: 'base', alpha: .55 }; });
+      for (let i = 0; i < 30; i++) if (i / 30 < y * 1.6) { const a = i * 2.4, d = .2 * Math.sqrt(i / 30); dots[186 + i] = { x: .12 + Math.cos(a) * d, y: .08 + Math.sin(a) * d, r: 3.4, tone: 'mark', alpha: 1 }; }
+      return { dots, edges: pairs.flatMap(([a, b], i) => whole[i] ? [{ a, b, alpha: .55 }] : []), labels: [] };
+    },
+    value: share,
+  };
+}
+
+/** Better-coupled members leave more copies, so gains accumulate. `accuracy` is how often a copy is faithful. */
+export function heredity(accuracy = .98, seed = 5): Simulation {
+  const count = 54, rng = random(seed), fresh = () => clamp(.2 + normal(rng) * .07);
+  let members = Array.from({ length: count }, fresh), tick = 0, t = 0;
+  const parent = () => {
+    const weights = members.map(v => Math.exp(v * 9)); let pick = rng() * weights.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < count; i++) { pick -= weights[i]; if (pick <= 0) return members[i]; }
+    return members[count - 1];
+  };
+  return {
+    step(now) {
+      t = now; if (++tick % 14) return;
+      members = Array.from({ length: count }, () => rng() < accuracy ? clamp(parent() + normal(rng) * .03) : fresh());
+    },
+    frame(tall) {
+      const split = ease((t - .25) / .45) * (tall ? .5 : .62);
+      return { labels: [], dots: Array.from({ length: DOTS }, (_, i): Dot => {
+        const side = i < 108 ? -1 : 1, strand = i % 2, k = Math.floor(i % 108 / 2) / 53, a = k * Math.PI * 4 + strand * Math.PI + t * 4;
+        return { x: side * split + Math.cos(a) * .3, y: (k - .5) * 1.95, r: 2.4 + 1.3 * Math.sin(a), tone: strand ? 'mark' : 'base', alpha: .75 + .25 * Math.sin(a) };
+      }), edges: Array.from({ length: 36 }, (_, i) => { const a = (i % 18) * 6 + (i < 18 ? 0 : 108); return { a, b: a + 1, alpha: .4 }; }) };
+    },
+    value: () => members.reduce((a, b) => a + b, 0) / count,
+  };
+}
+
+/** Parts wear out and are replaced from the dust. `replace` false leaves the gaps open. */
+function turnover(slots: number, seed: number, rate: number) {
+  const rng = random(seed), occupant = Array.from({ length: slots }, (_, i) => i), first = new Array(slots).fill(true), empty = new Array(slots).fill(0);
+  const waiting = Array.from({ length: DOTS - slots }, (_, i) => slots + i);
+  return {
+    occupant, first,
+    step(replace = true) {
+      for (let i = 0; i < slots; i++) {
+        if (occupant[i] >= 0) { if (rng() < rate) { waiting.push(occupant[i]); occupant[i] = -1; first[i] = false; empty[i] = 0; } }
+        else if (replace && ++empty[i] > 8) occupant[i] = waiting.shift() as number;
+      }
+    },
+    originals: () => first.filter(Boolean).length / slots,
+  };
+}
+
+const figure = (x: number, y: number) => Math.hypot(x, y - .82) < .17
+  || limb(x, y, 0, .5, 0, -.02) < .19 || limb(x, y, .22, .52, .5, -.06) < .075 || limb(x, y, -.22, .52, -.5, -.06) < .075
+  || limb(x, y, .11, -.1, .2, -.95) < .095 || limb(x, y, -.11, -.1, -.2, -.95) < .095;
+/** Every cell is swapped. The figure stays. */
+export function body(replace = true): Simulation & { filled(): number } {
+  const place = fill(170, figure, [-.6, .6, -1.06, 1], 21), parts = turnover(170, 23, .007);
+  return {
+    step() { parts.step(replace); },
+    frame() {
+      const dots = field();
+      parts.occupant.forEach((d, i) => { if (d >= 0) dots[d] = { ...place[i], r: 3.4, tone: parts.first[i] ? 'mark' : 'base', alpha: 1 }; });
+      return { dots, edges: [], labels: [], soft: .05 };
+    },
+    value: parts.originals,
+    filled: () => parts.occupant.filter(d => d >= 0).length / 170,
+  };
+}
+
+const FLOORS = 12, DESKS = 9;
+/** People come and go. Each floor hangs on one key person; `keep` stops them from leaving. */
+export function company(keep = false): Simulation {
+  const slots = FLOORS * DESKS, parts = turnover(slots, 31, .006), middle = (DESKS - 1) / 2, spine: [number, number][] = []; let lost = 0;
+  for (let f = 0; f < FLOORS; f++) {
+    for (let d = 0; d < DESKS; d++) if (d !== middle) spine.push([f * DESKS + middle, f * DESKS + d]);
+    if (f) spine.push([f * DESKS + middle, (f - 1) * DESKS + middle]);
+  }
+  const key = (i: number) => i % DESKS === middle, alive = (i: number) => !(key(i) && Math.floor(i / DESKS) >= FLOORS - lost);
+  const joined = () => largestGroup(slots, spine, alive);
+  return {
+    step(t) { if (t < .55) parts.step(); lost = keep ? 0 : Math.round(clamp((t - .6) / .3) * (FLOORS - 1)); },
+    frame() {
+      const dots = field(), group = new Set(joined());
+      parts.occupant.forEach((d, i) => { if (d >= 0 && group.has(i)) dots[d] = { x: (i % DESKS - middle) * .13, y: -.95 + Math.floor(i / DESKS) * .165, r: key(i) ? 5 : 3.2, tone: key(i) ? 'mark' : 'base', alpha: 1 }; });
+      return { dots, edges: spine.flatMap(([a, b]) => group.has(a) && group.has(b) && parts.occupant[a] >= 0 && parts.occupant[b] >= 0 ? [{ a: parts.occupant[a], b: parts.occupant[b], alpha: .22 }] : []), labels: [] };
+    },
+    value: () => joined().length / slots,
+  };
+}
+
+const coast = (cx: number, seed: number) => (x: number, y: number) => { const a = Math.atan2(y, x - cx); return Math.hypot(x - cx, y) < .46 + .09 * Math.sin(a * 3 + seed) + .05 * Math.sin(a * 7 + seed * 2); };
+/** Imports take over from a country's own production, which shrinks to fit. Then the supply is cut. */
+export function country(imports = .7): Simulation {
+  const land = fill(84, coast(0, 1), [-.65, .65, -.65, .65], 13), other = fill(84, coast(0, 4), [-.65, .65, -.65, .65], 17), links = near(land, .16);
+  let own = 1, cut = false, flow = 0, t = 0;
+  const available = () => Math.round((own + (cut ? 0 : imports * ease(t / .25))) * 100) / 100;
+  return {
+    step(now) {
+      t = now; cut = t > .62;
+      const target = cut ? (available() >= SURVIVAL ? own : 0) : 1 - imports * ease(t / .25);
+      own += (target - own) * .018; flow += .012;
+    },
+    frame(tall) {
+      const at = (p: Point, side: number) => { const size = tall ? .72 : 1; return { x: (p.x + side * .85) * size, y: p.y * size }; };
+      const dots = field(), power = Math.min(available(), 1), up = (i: number) => (i * 37 % 84) / 84 < power;
+      land.forEach((p, i) => { if (up(i)) dots[i] = { ...at(p, -1), r: 3, tone: (i * 37 % 84) / 84 < own ? 'base' : 'mark', alpha: 1 }; });
+      other.forEach((p, i) => { dots[84 + i] = { ...at(p, 1), r: 2.4, tone: 'base', alpha: .6 }; });
+      if (!cut) for (let i = 0; i < 40; i++) { const k = (flow + i / 40) % 1, side = 1 - 2 * k; dots[168 + i] = { ...at({ x: Math.sin(i * 2.1) * .05, y: Math.sin(i * 2.1) * .05 + Math.sin(k * Math.PI) * .3 }, side), r: 2.4, tone: 'mark', alpha: ease(t / .2) }; }
+      return { dots, edges: links.flatMap(([a, b]) => up(a) && up(b) && (a * 37 % 84) / 84 < own ? [{ a, b, alpha: .4 }] : []), labels: [], soft: .07 };
+    },
+    value: () => Math.min(available(), 1),
+  };
+}
+
+/** A small standing person made of six dots. */
+const person = (cx: number, cy: number, s: number): Point[] => [[0, .52], [0, .16], [-.2, .06], [.2, .06], [-.11, -.38], [.11, -.38]].map(([x, y]) => ({ x: cx + x * s, y: cy + y * s }));
+const limbs = (first: number, alpha: number): Edge[] => [0, 2, 3, 4, 5].map(k => ({ a: first + 1, b: first + k, alpha }));
+
+/** People, then texts, then ideas that pass from mind to mind. */
+export function religion(): Simulation {
+  const people = Array.from({ length: 14 }, (_, i) => { const a = Math.PI * (1.06 + i / 13 * .88); return person(Math.cos(a) * 1.25, Math.sin(a) * .62 + .02, .34); }).flat();
+  // An open book: two pages of four lines, rising away from the spine.
+  const book = Array.from({ length: 52 }, (_, i) => { const side = i % 2 ? 1 : -1, k = Math.floor(i / 2), x = .07 + Math.floor(k / 4) % 7 * .075; return k < 24 ? { x: side * x, y: .02 + k % 4 * .085 + x * .28 } : { x: 0, y: -.04 + (i - 48) * .11 }; }); let t = 0;
+  return {
+    step(now) { t = now; },
+    frame(tall) {
+      const dots = field(), narrow = tall ? .8 : 1, read = ease((t - .3) / .15), spread = ease((t - .62) / .25);
+      people.forEach((p, i) => { dots[i] = { x: p.x * narrow, y: p.y, r: i % 6 ? 2.6 : 4.4, tone: 'base', alpha: 1 }; });
+      if (read) book.forEach((p, i) => { if (i / 52 < read) dots[84 + i] = { ...p, r: 2.8, tone: 'mark', alpha: 1 }; });
+      if (spread) for (let i = 0; i < 80; i++) { const d = .62 + ((i % 4 / 4 + t * 2) % 1) * .85 * spread, a = Math.PI * (.06 + Math.floor(i / 4) / 19 * .88); dots[136 + i] = { x: Math.cos(a) * d * 1.15 * narrow, y: .12 + Math.sin(a) * d * .72, r: 2.4, tone: 'mark', alpha: spread * Math.max(.1, 1.3 - d * .8) }; }
+      return { dots, edges: Array.from({ length: 14 }, (_, i) => limbs(i * 6, .5)).flat(), labels: [], soft: .022 };
+    },
+  };
+}
+
+/** The same 216 dots as cells, then 36 people, then 6 firms, then one economy. */
+export function levels(): Simulation {
+  const cells = fill(DOTS, (x, y) => Math.hypot(x * .7, y) < .95, [-1.36, 1.36, -.95, .95], 29);
+  const crowd = (columns: number, across: number, down: number, size: number) => Array.from({ length: 36 }, (_, i) => person((i % columns - (columns - 1) / 2) * across, (36 / columns - 1) / 2 * down - Math.floor(i / columns) * down, size)).flat();
+  const wide = crowd(12, .235, .62, .46), upright = crowd(6, .34, .34, .3);
+  const heights = [7, 9, 6, 9, 8, 6], firms = heights.flatMap((h, f) => Array.from({ length: 36 }, (_, i) => ({ x: (f - 2.5) * .46 + (i % 4 - 1.5) * .085, y: -.85 + Math.floor(i / 4) * .021 * h })));
+  let t = 0;
+  return {
+    step(now) { t = now; },
+    frame(tall) {
+      const people = tall ? upright : wide, narrow = tall ? .74 : 1, level = Math.min(3, Math.floor(t * 4)), dots = Array.from({ length: DOTS }, (_, i): Dot => {
+        if (level === 0) return { ...cells[i], x: cells[i].x * narrow, r: 3.4, tone: 'base', alpha: 1 };
+        if (level === 1) return { ...people[i], r: i % 6 ? 2.6 : 4.6, tone: 'base', alpha: 1 };
+        if (level === 2) return { ...firms[i], x: firms[i].x * narrow, r: 3, tone: i % 36 < 4 ? 'mark' : 'base', alpha: 1 };
+        // A turning globe: dots spread evenly over a sphere, the far side dimmer.
+        const y = 1 - 2 * (i + .5) / DOTS, a = i * 2.399963 + t * 6, r = Math.sqrt(1 - y * y), near = Math.sin(a) * r;
+        return { x: Math.cos(a) * r * .92, y: y * .92, r: 2.6 + 1.4 * near, tone: i % 7 ? 'base' : 'mark', alpha: .6 + .4 * near };
+      });
+      const edges = level === 1 ? Array.from({ length: 36 }, (_, i) => limbs(i * 6, .5)).flat() : level === 3 ? Array.from({ length: DOTS - 21 }, (_, i) => ({ a: i, b: i + 21, alpha: dots[i].alpha > .6 ? .28 : .07 })) : [];
+      return { dots, edges, labels: [], soft: level === 0 ? .035 : .022 };
+    },
+  };
+}
+
+/** Energy use per gram on a scale where each step up is ten times more. */
+export function energy(): Simulation {
+  let t = 0;
+  return {
+    step(now) { t = now; },
+    frame(tall) {
+      const dots = field(), labels: Label[] = [];
+      energyRates.forEach(([, value, short], k) => {
+        const grown = ease(t * 11 - k), height = (Math.log10(value) + 1) / 7 * 1.6 * grown, along = -1.4 + k * .4;
+        for (let i = 0; i < 27; i++) { const up = i / 26 * height; dots[k * 27 + i] = { x: tall ? -.45 + up * .75 : along, y: tall ? 1 - k * .27 : -.62 + up, r: i === 26 ? 6 : 2.2, tone: k === 7 ? 'mark' : 'base', alpha: grown ? 1 : .2 }; }
+        labels.push(tall ? { x: -.78, y: 1 - k * .27, text: short } : { x: along, y: -.76, text: short });
+      });
+      return { dots, edges: [], labels };
+    },
+  };
+}
+
+/** Five levels, joined only as solidly as the link between them is understood. */
+export function known(): Simulation {
+  const names = [transitions[0].from, ...transitions.map(x => x.to)]; let t = 0;
+  return {
+    step(now) { t = now; },
+    frame(tall) {
+      const dots = field(), labels: Label[] = [], spot = (k: number) => tall ? { x: -.25, y: 1 - k * .5 } : { x: -1.5 + k * .75, y: 0 }; let n = 0;
+      names.forEach((text, k) => {
+        const c = spot(k);
+        for (let i = 0; i < 24; i++) { const a = i * 2.4, d = .11 * Math.sqrt(i / 24); dots[n++] = { x: c.x + Math.cos(a) * d, y: c.y + Math.sin(a) * d, r: 3.2, tone: 'base', alpha: 1 }; }
+        labels.push({ x: c.x + (tall ? .42 : 0), y: c.y - (tall ? 0 : .26), text, strong: true });
+      });
+      transitions.forEach(({ status, strength }, k) => {
+        const a = spot(k), b = spot(k + 1), count = [0, 5, 10, 24][strength], shown = ease(t * 6 - k);
+        for (let i = 0; i < count; i++) { const u = .2 + (i + .5) / count * .6; if (u < .2 + shown * .6) dots[n + i] = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, r: 2.6, tone: 'mark', alpha: 1 }; }
+        n += 24;
+        if (shown > .5) labels.push({ x: (a.x + b.x) / 2 + (tall ? .42 : 0), y: (a.y + b.y) / 2 + (tall ? 0 : .16), text: status });
+      });
+      return { dots, edges: [], labels };
+    },
+  };
+}
