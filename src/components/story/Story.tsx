@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import progress from '@/components/home/research-progress.json';
 import r from '@/components/home/ResearchExperience.module.css';
-import { chapters, domains, energyRates, initialControls, tests, transitions, type Chapter } from './chapters';
+import { chapters, domains, energyRates, initialControls, otherResults, tests, transitions, type Chapter } from './chapters';
 import type { Controls } from './models';
 import StoryStage from './StoryStage';
 import s from './Story.module.css';
@@ -22,7 +22,7 @@ function ChapterControls({ chapter, values, onChange }: { chapter: Chapter; valu
       const id = `${chapter.id}-${c.key}`, value = values[c.key];
       if (c.kind === 'range') return <div key={c.key} className={s.range}>
         <label htmlFor={id}>{c.label}</label>
-        <input id={id} type="range" min={c.min} max={c.max} step={c.step} value={value} onChange={e => onChange(c.key, Number(e.target.value))} />
+        <input id={id} type="range" min={c.min} max={c.max} step={c.step} value={value} aria-valuetext={c.names?.[value]} onChange={e => onChange(c.key, Number(e.target.value))} />
         <div aria-hidden="true"><span>{c.low}</span><span>{c.high}</span></div>
       </div>;
       if (c.kind === 'switch') return <label key={c.key} className={s.switch}><input type="checkbox" checked={Boolean(value)} onChange={e => onChange(c.key, e.target.checked ? 1 : 0)} />{c.label}</label>;
@@ -35,6 +35,7 @@ export default function Story() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [run, setRun] = useState(0);
+  const [acted, setActed] = useState(0);
   const [values, setValues] = useState(() => chapters.map(initialControls));
   const cards = useRef<(HTMLElement | null)[]>([]);
   const chapter = chapters[active];
@@ -46,13 +47,13 @@ export default function Story() {
     return () => seen.disconnect();
   }, []);
 
-  const change = (index: number, key: string, value: number) => { setActive(index); setValues(all => all.map((v, i) => i === index ? { ...v, [key]: value } : v)); };
-  const restart = () => { setValues(all => all.map((v, i) => i === active ? initialControls(chapters[i]) : v)); setRun(n => n + 1); };
+  const change = (index: number, key: string, value: number) => { setActive(index); setActed(n => n + 1); setValues(all => all.map((v, i) => i === index ? { ...v, [key]: value } : v)); };
+  const restart = () => { setValues(all => all.map((v, i) => i === active ? initialControls(chapters[i]) : v)); setRun(n => n + 1); setActed(n => n + 1); };
 
   return <div className={`${r.site} ${s.story}`}>
     <div className={`${r.container} ${s.intro}`}>
       <h1 className={r.title}>How things assemble, survive and grow</h1>
-      <p className={r.lead}>Epimechanics describes a flame, a cell, a company and a religion with the same few parts: bonds, loops and repair. This page builds those parts up one step at a time. Then it shows what has been tested and what hasn’t.</p>
+      <p className={r.lead}>Epimechanics describes a flame, a cell, a company and a religion with the same two parts: bonds and loops. This page builds those parts up one step at a time. Then it shows what has been tested and what hasn’t.</p>
       <p className={r.intro}>The moving dots are small models that run in your browser. They illustrate the ideas and aren’t evidence for them.</p>
       <nav className={s.parts} aria-label="Parts of the story">
         {parts.map(p => <a key={p} href={`#${first(p)}`}>{p}</a>)}<a href="#same-parts">Compare</a><a href="#tested">Test</a>
@@ -63,9 +64,9 @@ export default function Story() {
       <div className={s.stage}>
         <div className={s.stageTop}>
           <span><strong>{chapter.part}</strong> {active + 1} of {chapters.length}</span>
-          <span><button type="button" onClick={restart}>Start again</button><button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? 'Resume motion' : 'Pause motion'}</button></span>
+          <span><button type="button" onClick={restart}>Start again</button><button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Resume motion' : 'Pause motion'}</button></span>
         </div>
-        <StoryStage id={chapter.id} controls={values[active]} run={run} paused={paused} />
+        <StoryStage id={chapter.id} controls={values[active]} run={run} acted={acted} paused={paused} />
       </div>
       <div className={s.chapters}>
         {chapters.map((c, i) => <section key={c.id} id={c.id} ref={el => { cards.current[i] = el; }} className={s.chapter} data-active={i === active || undefined} aria-labelledby={`${c.id}-title`}>
@@ -82,7 +83,7 @@ export default function Story() {
       <h2 id="same-title">The same parts in different things</h2>
       <p className={r.intro}>Each of these has a core loop, and a least amount of causal power below which that loop can’t be kept going. A larger, more complex entity usually needs more, so growth can leave something unable to sustain itself without outside help.</p>
       <div className={s.tableWrap}><table className={s.table}>
-        <thead><tr><th scope="col">Entity</th><th scope="col">Core loop</th><th scope="col">What sets the threshold</th></tr></thead>
+        <thead><tr><th scope="col">Entity</th><th scope="col">Core loop</th><th scope="col">Analogue of the minimum power</th></tr></thead>
         <tbody>{domains.map(([name, loop, least]) => <tr key={name}><th scope="row">{name}</th><td>{loop}</td><td>{least}</td></tr>)}</tbody>
       </table></div>
       <p className={s.source}><Link href="/theory/02_5_entity_interaction">The survival threshold</Link></p>
@@ -112,7 +113,12 @@ export default function Story() {
 
       <h3>What has been run so far</h3>
       <p className={r.intro}>The published results are small checks of the project’s research tools. None of them tests the story on this page.</p>
-      <ul className={s.results}>{progress.results.map(x => <li key={x.id}><strong>{x.value}</strong> {x.measure}. <Link href={evidence[x.id]}>{x.linkLabel}</Link></li>)}</ul>
+      <h4>The first evidence reader</h4>
+      <p className={r.intro}>{progress.scope}</p>
+      <ul className={s.results}>{progress.results.map(x => <li key={x.id}><strong>{x.value}</strong> {x.measure}. {x.summary} <Link href={evidence[x.id]}>{x.linkLabel}</Link></li>)}</ul>
+      <p className={r.intro}><strong>Limits:</strong> {progress.limits}</p>
+      <h4>Other published results</h4>
+      <ul className={s.results}>{otherResults.map(x => <li key={x.href}><Link href={x.href}>{x.title}</Link></li>)}</ul>
       <div className={r.actions}><Link className={r.primary} href="/research-map">Explore the research map</Link><Link className={r.secondary} href="/experiments">See the planned experiments</Link><Link className={r.secondary} href="/theory/series_map">Theory and assumptions</Link></div>
     </section>
   </div>;

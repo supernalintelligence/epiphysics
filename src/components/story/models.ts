@@ -5,7 +5,7 @@
  */
 export const DOTS = 216;
 export const TICKS_PER_SECOND = 30;
-const HISTORY = 20 * TICKS_PER_SECOND;
+export const HISTORY = 20 * TICKS_PER_SECOND;
 
 export type Tone = 'field' | 'base' | 'mark';
 export type Dot = { x: number; y: number; r: number; tone: Tone; alpha: number };
@@ -48,13 +48,14 @@ const near = (points: { x: number; y: number }[], reach: number) => {
   return pairs;
 };
 const trace = () => {
-  const values: number[] = [];
+  const values: number[] = []; let rolled = false;
   return {
-    push(v: number) { values.push(v); if (values.length > HISTORY) values.shift(); },
+    push(v: number) { values.push(v); if (values.length > HISTORY) { values.shift(); rolled = true; } },
+    // Once the oldest values drop off, the left edge is no longer the start.
+    axis: () => ({ xLabel: 'time', xMax: HISTORY / TICKS_PER_SECOND, ends: (rolled ? ['20 seconds ago', 'now'] : ['start', 'later']) as [string, string] }),
     points: (): [number, number][] => values.map((v, i) => [i / TICKS_PER_SECOND, v]),
   };
 };
-const TIME = { xLabel: 'time', xMax: HISTORY / TICKS_PER_SECOND, ends: ['start', 'later'] as [string, string] };
 
 /** Size of the largest connected group among the live nodes. */
 export function largestGroup(count: number, pairs: [number, number][], alive: (i: number) => boolean = () => true) {
@@ -84,7 +85,7 @@ export function bondModel(): Model {
       return { dots, edges, labels: [{ x: -1, y: -.24, text: 'a change goes in' }, { x: 1, y: -.24, text: 'it fades out' }] };
     },
     chart: () => null,
-    readout: () => 'An open chain. Each step passes on less than it received, and nothing feeds back to the start.',
+    readout: () => 'An open chain. Each step passes on less than it received, and nothing feeds back to the start. Each repeat here is a new push from outside.',
   };
 }
 
@@ -111,7 +112,7 @@ export function flameModel(): Model {
       if (fuel) labels.push({ x: 1.25, y: .72, text: 'wax' });
       return { dots, edges, labels };
     },
-    chart: () => ({ ...TIME, title: 'Heat in the loop', series: [{ label: 'heat', tone: 'mark', points: history.points() }] }),
+    chart: () => ({ ...history.axis(), title: 'Heat in the loop', series: [{ label: 'heat', tone: 'mark', points: history.points() }] }),
     readout: () => heat === 0 ? (fuel ? 'The wax is back, but there is no heat left to melt it. The loop has to be lit again.' : 'The flame is out.')
       : fuel ? 'Combustion makes the heat that melts the next wax. The loop runs.' : 'No new wax. The loop is losing heat.',
   };
@@ -149,13 +150,14 @@ export function thresholdModel(): Model {
 export function repairModel(seed = 11): Model {
   const count = 48, rng = random(seed), pairs: [number, number][] = [];
   for (let i = 0; i < count; i++) pairs.push([i, (i + 1) % count], [i, (i + 2) % count]);
-  let whole = pairs.map(() => true), wear = 0, repair = 0; const history = trace();
+  let whole = pairs.map(() => true), wear = 0, repair = 0, byChance = false; const history = trace();
   const share = () => whole.filter(Boolean).length / whole.length;
   return {
     step(c) {
       wear = c.wear ?? .3; repair = c.repair ?? 1;
       const y = share();
       whole = whole.map(ok => ok ? rng() >= wear * .05 : rng() < repair * y * .05);
+      if (y > 0 && share() === 0) byChance = repair > wear;
       history.push(share());
     },
     frame() {
@@ -167,10 +169,11 @@ export function repairModel(seed = 11): Model {
       }
       return { dots, edges: pairs.flatMap(([a, b], i): Edge[] => whole[i] ? [{ a, b, alpha: .7, tone: 'base' }] : []), labels: [] };
     },
-    chart: () => ({ ...TIME, title: 'Share of bonds intact', series: [{ label: 'intact bonds', tone: 'base', points: history.points() }] }),
+    chart: () => ({ ...history.axis(), title: 'Share of bonds intact', series: [{ label: 'intact bonds', tone: 'base', points: history.points() }] }),
     readout() {
       const y = share();
-      if (y === 0) return 'Dissolved. No intact bonds are left to do any repair.';
+      if (y === 0) return byChance ? 'Dissolved. Repair was faster than wear on average, but a ring this small can lose its last bonds by chance.' : 'Dissolved. No intact bonds are left to do any repair.';
+      if (wear === 0) return `No wear, so nothing breaks. ${percent(y)} of the bonds are intact.`;
       return repair > wear ? `Repair is faster than wear. ${percent(y)} of the bonds are intact.` : `Wear has caught up with repair. ${percent(y)} of the bonds are intact.`;
     },
   };
@@ -197,7 +200,7 @@ export function turnoverModel(seed = 23): Model {
       occupant.forEach((d, i) => { if (d >= 0) dots[d] = { ...place[i], r: 4.8, tone: first[i] ? 'mark' : 'base', alpha: 1 }; });
       return { dots, edges: pairs.flatMap(([a, b]): Edge[] => occupant[a] >= 0 && occupant[b] >= 0 ? [{ a: occupant[a], b: occupant[b], alpha: .4, tone: 'base' }] : []), labels: [] };
     },
-    chart: () => ({ ...TIME, title: 'What is still there', series: [{ label: 'the pattern', tone: 'base', points: pattern.points() }, { label: 'original parts', tone: 'mark', points: originals.points() }] }),
+    chart: () => ({ ...pattern.axis(), title: 'What is still there', series: [{ label: 'the pattern', tone: 'base', points: pattern.points() }, { label: 'original parts', tone: 'mark', points: originals.points() }] }),
     readout: () => `${percent(kept())} of the original parts remain. ${percent(filled())} of the pattern is filled.`,
   };
 }
@@ -224,7 +227,7 @@ export function keystoneModel(): Model {
       place.forEach((p, i) => { if (alive(i)) dots[i] = { ...p, r: i === 0 ? 11 : i <= BRANCHES ? 6.5 : 4, tone: i === 0 ? 'mark' : 'base', alpha: group.has(i) ? 1 : .35 }; });
       return { dots, edges: pairs().flatMap(([a, b]): Edge[] => alive(a) && alive(b) ? [{ a, b, alpha: group.has(a) ? .65 : .2, tone: 'base' }] : []), labels: [] };
     },
-    chart: () => ({ ...TIME, title: 'Share still connected', series: [{ label: 'largest connected piece', tone: 'base', points: history.points() }] }),
+    chart: () => ({ ...history.axis(), title: 'Share still connected', series: [{ label: 'largest connected piece', tone: 'base', points: history.points() }] }),
     readout: () => `${outer} outer ${outer === 1 ? 'dot' : 'dots'} removed, center ${center ? 'removed' : 'in place'}. ${percent(joined().length / WEB)} of the structure is still connected.`,
   };
 }
@@ -237,8 +240,8 @@ export function supplyModel(): Model {
   return {
     step(c) {
       share = c.imports ?? .7; cut = c.cut ?? 0;
-      // While supply lasts, the internal loop shrinks to what imports leave for it. Cut off, it regrows only above the threshold.
-      const target = cut ? (available() >= SURVIVAL ? 1 : 0) : 1 - share;
+      // While supply lasts, the internal loop shrinks to what imports leave for it. Cut off, it holds above the threshold and dissolves below it.
+      const target = cut ? (available() >= SURVIVAL ? own : 0) : 1 - share;
       own += (target - own) * (cut ? .012 : .018);
       flow = (flow + .012) % 1; total.push(Math.min(available(), 1)); inner.push(own);
     },
@@ -252,18 +255,18 @@ export function supplyModel(): Model {
       for (let i = 0; i < stream; i++) { const t = (flow + i / stream) % 1; dots[88 + i] = { x: .3 - t * .6, y: Math.sin(i * 2.1) * .13, r: 3, tone: 'mark', alpha: 1 }; }
       return { dots, edges, labels: [{ x: -.72, y: -.7, text: 'this entity' }, { x: .72, y: -.7, text: 'its supplier' }] };
     },
-    chart: () => ({ ...TIME, title: 'Power available to the entity', limit: { value: SURVIVAL, label: 'survival threshold' }, series: [{ label: 'total', tone: 'base', points: total.points() }, { label: 'from its own loops', tone: 'mark', points: inner.points() }] }),
+    chart: () => ({ ...total.axis(), title: 'Power available to the entity', limit: { value: SURVIVAL, label: 'survival threshold' }, series: [{ label: 'total', tone: 'base', points: total.points() }, { label: 'from its own loops', tone: 'mark', points: inner.points() }] }),
     readout() {
       if (!cut) return share > 0 ? `Supply is running. The entity's own loops provide ${percent(own)} of what it uses.` : 'No imports. The entity runs on its own loops.';
-      return available() >= SURVIVAL ? 'Supply is cut. The remaining loops are above the threshold, so they regrow.' : 'Supply is cut. The remaining loops are below the threshold, so the entity is dissolving.';
+      return available() >= SURVIVAL ? 'Supply is cut. The remaining loops are above the threshold, so the entity can still maintain itself.' : 'Supply is cut. The remaining loops are below the threshold, so the entity is dissolving.';
     },
   };
 }
 
 export function copyModel(seed = 5): Model {
   const count = 54, rng = random(seed), fresh = () => Math.min(1, Math.max(0, .2 + normal(rng) * .07));
-  let copied = Array.from({ length: count }, fresh), blind = Array.from({ length: count }, fresh), tick = 0, generation = 0, fidelity = 1;
-  const withCopy: [number, number][] = [], without: [number, number][] = [];
+  let copied = Array.from({ length: count }, fresh), blind = Array.from({ length: count }, fresh), tick = 0, generation = 0, fidelity: number | null = null;
+  let withCopy: [number, number][] = [], without: [number, number][] = [];
   const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
   const record = () => { withCopy.push([generation, mean(copied)]); without.push([generation, mean(blind)]); };
   record();
@@ -274,9 +277,14 @@ export function copyModel(seed = 5): Model {
   };
   return {
     step(c) {
-      fidelity = c.fidelity ?? .98;
+      const accuracy = c.fidelity ?? .98;
+      if (fidelity !== null && fidelity !== accuracy) { // A new accuracy is a new run from generation 0.
+        copied = Array.from({ length: count }, fresh); blind = Array.from({ length: count }, fresh);
+        withCopy = []; without = []; tick = 0; generation = 0; record();
+      }
+      fidelity = accuracy;
       if (generation >= 40 || ++tick % 14) return;
-      copied = Array.from({ length: count }, () => rng() < fidelity ? Math.min(1, Math.max(0, parent() + normal(rng) * .03)) : fresh());
+      copied = Array.from({ length: count }, () => rng() < accuracy ? Math.min(1, Math.max(0, parent() + normal(rng) * .03)) : fresh());
       blind = Array.from({ length: count }, fresh); generation++; record();
     },
     frame() {
@@ -336,7 +344,7 @@ export function layersModel(): Model {
     },
     chart: () => null,
     readout() {
-      if (!on[0]) return 'No people or places. Records and ideas need something physical in order to exist and act.';
+      if (!on[0]) return 'No people or places. Records and ideas need something physical to exist and act.';
       if (!on[1] && !on[2]) return 'Only the physical layer is left. The same people can carry a different meta-entity.';
       if (!on[1]) return 'No records. The part that persists when individual people are replaced is gone.';
       if (!on[2]) return 'No ideas passing from mind to mind. The part that lets one practitioner seed a new population is gone.';

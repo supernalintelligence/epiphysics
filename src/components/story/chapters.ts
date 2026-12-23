@@ -1,7 +1,7 @@
 import type { Controls, ModelId } from './models';
 
 export type Control =
-  | { kind: 'range'; key: string; label: string; min: number; max: number; step: number; initial: number; low: string; high: string }
+  | { kind: 'range'; key: string; label: string; min: number; max: number; step: number; initial: number; low: string; high: string; names?: string[] }
   | { kind: 'switch'; key: string; label: string; initial: 0 | 1 }
   | { kind: 'more'; key: string; label: string; initial: 0; max: number };
 export type Part = 'Assemble' | 'Survive' | 'Grow';
@@ -63,7 +63,7 @@ export const chapters: Chapter[] = [
     id: 'keystone', part: 'Survive', title: 'A few bonds carry the load',
     body: [
       'Bonds don’t all count equally. Biological systems tolerate most mutations, but a few are lethal. The theory calls the load-bearing ones keystones.',
-      'Remove some outer dots, then remove the center. After that, add backup links and try again. Redundancy at the keystone is one of the design principles the theory page lists.',
+      'Removing a dot here removes its bonds. Remove some outer dots, then remove the center. After that, add backup links and try again. Redundancy at the keystone is one of the design principles the theory page lists.',
     ],
     controls: [
       { kind: 'more', key: 'outer', label: 'Remove an outer dot', initial: 0, max: 40 },
@@ -88,7 +88,7 @@ export const chapters: Chapter[] = [
     id: 'copies', part: 'Grow', title: 'Copies start where the last one stopped',
     body: [
       'Without heredity, every new structure has to find a good way of drawing on energy from scratch. With heredity, each generation begins where the one before it stopped, so good arrangements accumulate.',
-      'Copying has to be accurate enough. Lower the accuracy and see how much of the gain is lost.',
+      'Copying has to be accurate enough. Lower the accuracy to start a new run, and see how much of the gain is lost.',
     ],
     controls: [{ kind: 'range', key: 'fidelity', label: 'Copying accuracy', min: 0, max: 1, step: .02, initial: .98, low: 'random', high: 'exact' }],
     status: 'Idea, not yet tested', source: { href: '/theory/01c_thermodynamic_emergence_of_life', label: 'Heredity as coupling transmission' },
@@ -99,14 +99,14 @@ export const chapters: Chapter[] = [
       'Herbert Simon’s test for a real unit is that the coupling inside it is much stronger than the coupling between it and its neighbors. When that holds, the group acts as one thing and can become a part of something larger.',
       'The theory nests cells in people, people in firms, and firms in an economy. Each level has its own loops and its own survival threshold. The numbers here are far smaller than real ones.',
     ],
-    controls: [{ kind: 'range', key: 'level', label: 'Level of description', min: 0, max: 3, step: 1, initial: 0, low: 'cells', high: 'economy' }],
+    controls: [{ kind: 'range', key: 'level', label: 'Level of description', min: 0, max: 3, step: 1, initial: 0, low: 'cells', high: 'economy', names: ['cells', 'people', 'firms', 'economy'] }],
     status: 'Research program. See the status of each step below', source: { href: '/theory/02_meta_entities', label: 'When an aggregate becomes an entity' },
   },
   {
     id: 'layers', part: 'Grow', title: 'Ideas join in, and need carriers',
     body: [
       'A major world religion exists as people and places, as records such as texts and laws, and as ideas that pass from mind to mind. Records let it persist when individual people are replaced. Ideas let one practitioner seed a new population.',
-      'Records and ideas need something physical in order to exist and act. Switch each layer off to see what the theory says is lost.',
+      'Records and ideas need something physical to exist and act. Switch each layer off to see what the theory says is lost.',
     ],
     controls: [
       { kind: 'switch', key: 'people', label: 'People and places', initial: 1 },
@@ -141,6 +141,16 @@ export const transitions = [
   { from: 'Chemistry', to: 'Biology', status: 'Partial', strength: 2, note: 'Molecular simulations bridge parts of the gap. The origin of life is unsolved.' },
   { from: 'Biology', to: 'Psychology', status: 'Correlates only', strength: 1, note: 'Neural correlates of mental states exist. A correlate isn’t a derivation.' },
   { from: 'Psychology', to: 'Institutions', status: 'Unsolved', strength: 0, note: 'No accepted method gets from one to the other.' },
+];
+
+/** Published result pages other than the first evidence reader. Titles are the pages' own. */
+export const otherResults = [
+  { title: 'Two compact records, different missed decisions', href: '/experiments/results/2026-11-26-decision-pilot' },
+  { title: 'Two record methods tied on 24 new simulated cases', href: '/experiments/results/2026-11-26-fresh-decision-comparison' },
+  { title: 'A complete record can still contain a wrong verification', href: '/experiments/results/2026-11-26-decision-information-limits' },
+  { title: 'Separate questions recovered the missing evidence, at a larger reading budget', href: '/experiments/results/2026-11-26-retrieval-probe' },
+  { title: 'A delivery protocol ready to test', href: '/experiments/results/2026-11-26-dated-delivery-preparation' },
+  { title: 'One real delivery, checked against its source', href: '/experiments/results/2026-11-26-first-dated-delivery' },
 ];
 
 export const tests = [

@@ -38,18 +38,18 @@ Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables grea
 
 | Part | Chapter | Live model | Source |
 |---|---|---|---|
-| Assemble | A bond | A change runs down an open chain and fades | `01_5_causors.md` 2.1, 2.2 |
-| Assemble | A loop | Candle flame with four steps. Remove the wax | `01_5_causors.md` 0, 2.2 |
-| Assemble | A threshold | Random links. The largest group appears suddenly | `01c_thermodynamic_emergence_of_life.md` 3 |
-| Survive | Repair and wear | Bonds break and are repaired by what is still intact | `02_5_entity_interaction.md` 1 |
-| Survive | Parts leave, the pattern stays | Dots are replaced one at a time | `persistence_reversal.md` |
-| Survive | Keystones | Remove an outer dot or the center | `02_5_entity_interaction.md` 6 |
-| Grow | Supply from outside | Imports replace an internal loop, then stop | `02_5_entity_interaction.md` 2, 4b |
-| Grow | Copies | Two populations, with and without heredity | `01c_thermodynamic_emergence_of_life.md` 4.2 |
-| Grow | Levels | Groups become the dots of the next level | `02_5_entity_interaction.md` 5; `02_meta_entities.md` 1.2 |
-| Grow | People, records, ideas | Switch each layer of a religion off | `02_meta_entities.md` 2, 3.1 |
-| Test | Status | Which level transitions are established | `cross_level_tracing.md` |
-| Test | What would count against it | Tests named by the pages, and published results | `cross_level_tracing.md`; `persistence_reversal.md`; `research-progress.json` |
+| Assemble | A bond | A change runs down an open chain and fades | `01_5_causors.md` 2.1, 2.2 (lines 190-199, 366) |
+| Assemble | A loop | Candle flame with four steps. Remove the wax | `01_5_causors.md` 0, 2.2 (lines 117-133, 199-201) |
+| Assemble | A threshold | Random links. The largest group appears suddenly | `01c_thermodynamic_emergence_of_life.md` 3 (lines 135-159) |
+| Survive | Repair and wear | Bonds break and are repaired by what is still intact | `02_5_entity_interaction.md` 1 (lines 66-91) |
+| Survive | Parts leave, the pattern stays | Dots are replaced one at a time | `persistence_reversal.md` (lines 41-77) |
+| Survive | Keystones | Remove an outer dot or the center | `02_5_entity_interaction.md` 6 (lines 297-307, 443) |
+| Grow | Supply from outside | Imports replace an internal loop, then stop | `02_5_entity_interaction.md` 2, 4b (lines 95-125, 172-203) |
+| Grow | Copies | Two populations, with and without heredity | `01c_thermodynamic_emergence_of_life.md` 4.2 (lines 183-200) |
+| Grow | Levels | Groups become the dots of the next level | `02_5_entity_interaction.md` 5 (lines 246-290); `02_meta_entities.md` 1.2 (lines 78-84) |
+| Grow | People, records, ideas | Switch each layer of a religion off | `02_meta_entities.md` 2, 3.1 (lines 108-144, 201-219) |
+| Test | Status | Which level transitions are established | `cross_level_tracing.md` (lines 90-97) |
+| Test | What would count against it | Tests named by the pages, and published results | `cross_level_tracing.md` (lines 100-106); `01c_thermodynamic_emergence_of_life.md` 7 (line 308); `persistence_reversal.md`; `research-progress.json`; `docs/experiments/results/` |
 
 ## Rules for the page
 

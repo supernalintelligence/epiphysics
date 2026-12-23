@@ -2,25 +2,32 @@
 
 import { useEffect, useRef, useState } from 'react';
 import LineChart from './LineChart';
-import { DOTS, TICKS_PER_SECOND, models, type Chart, type Controls, type Dot, type Model, type ModelId, type Tone } from './models';
+import { DOTS, HISTORY, TICKS_PER_SECOND, models, type Chart, type Controls, type Dot, type Model, type ModelId, type Tone } from './models';
 import s from './Story.module.css';
 
-const SETTLE = 680; // Ticks shown at once when motion is off.
+const SETTLE = HISTORY - 10; // Ticks shown at once when motion is off. Short enough to keep the start on the chart.
 type View = { chart: Chart | null; readout: string };
 const view = (model: Model): View => ({ chart: model.chart(), readout: model.readout() });
 
 /** Runs one model at a time and moves the same dots into each model's arrangement. */
-export default function StoryStage({ id, controls, run, paused }: { id: ModelId; controls: Controls; run: number; paused: boolean }) {
+export default function StoryStage({ id, controls, run, acted, paused }: { id: ModelId; controls: Controls; run: number; acted: number; paused: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const model = useRef<Model | null>(null);
   const live = useRef({ controls, paused });
   const wake = useRef<(changed?: boolean) => void>(() => {});
   const [shown, setShown] = useState<View | null>(null);
+  const [spoken, setSpoken] = useState('');
 
   // Order matters: refs first, then the model, then the control change.
   useEffect(() => { live.current = { controls, paused }; });
-  useEffect(() => { model.current = models[id](); model.current.step(live.current.controls); setShown(view(model.current)); wake.current(true); }, [id, run]);
-  useEffect(() => { wake.current(true); }, [controls, paused]);
+  useEffect(() => { model.current = models[id](); model.current.step(live.current.controls); setShown(view(model.current)); }, [id, run]);
+  useEffect(() => { wake.current(true); }, [id, run, controls, paused]);
+  // Scrolling stays silent. A control the reader used is announced once, after the model has responded.
+  useEffect(() => {
+    if (!acted) return;
+    const timer = setTimeout(() => setSpoken(model.current?.readout() ?? ''), 1500);
+    return () => clearTimeout(timer);
+  }, [acted]);
 
   useEffect(() => {
     const el = canvas.current, ctx = el?.getContext('2d');
@@ -106,5 +113,6 @@ export default function StoryStage({ id, controls, run, paused }: { id: ModelId;
     <div className={s.canvas}><canvas ref={canvas} aria-hidden="true" /></div>
     <div className={s.chartSlot}>{shown?.chart && <LineChart chart={shown.chart} />}</div>
     <p className={s.readout}>{shown?.readout}</p>
+    <p className={s.spoken} aria-live="polite">{spoken}</p>
   </>;
 }

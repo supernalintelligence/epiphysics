@@ -1,4 +1,4 @@
-import { connectedShare, models, SURVIVAL, type Controls, type Model } from './models';
+import { connectedShare, HISTORY, models, SURVIVAL, type Controls, type Model } from './models';
 
 const after = (model: Model, controls: Controls, ticks: number) => { for (let i = 0; i < ticks; i++) model.step(controls); return model; };
 const last = (model: Model, series = 0) => model.chart()!.series[series].points.slice(-1)[0][1];
@@ -50,12 +50,28 @@ describe('story models compute the outcome the text describes', () => {
     expect(last(deep, 0)).toBeGreaterThan(.95); expect(last(deep, 1)).toBeLessThan(SURVIVAL);
     expect(last(after(deep, { imports: .7, cut: 1 }, 600), 0)).toBeLessThan(.05);
     const light = after(models.supply(), { imports: .2, cut: 0 }, 600);
-    expect(last(after(light, { imports: .2, cut: 1 }, 600), 0)).toBeGreaterThan(.95);
+    const own = last(light, 1);
+    expect(own).toBeGreaterThan(SURVIVAL);
+    expect(last(after(light, { imports: .2, cut: 1 }, 600), 0)).toBeCloseTo(own, 5);
   });
 
   it('copies: heredity accumulates gains, and poor copying loses most of them', () => {
     const good = after(models.copies(), { fidelity: .98 }, 600), poor = after(models.copies(), { fidelity: .1 }, 600);
     expect(last(good, 0)).toBeGreaterThan(last(good, 1) + .3);
     expect(last(poor, 0)).toBeLessThan(last(good, 0) - .3);
+    // Lowering the accuracy after a finished run starts a new one.
+    expect(last(after(good, { fidelity: .1 }, 600), 0)).toBeLessThan(.6);
+  });
+
+  it('repair readout: never blames wear when there is none, and explains a loss by chance', () => {
+    expect(after(models.repair(), { wear: 0, repair: 0 }, 5).readout()).toMatch(/^No wear/);
+    const small = [1, 2, 3, 4, 5, 6].map(seed => after(models.repair(seed), { wear: .8, repair: 1 }, 6000)).filter(m => last(m) === 0);
+    expect(small.length).toBeGreaterThan(0);
+    small.forEach(m => expect(m.readout()).toMatch(/by chance/));
+  });
+
+  it('time axis says start only while the start is still on the chart', () => {
+    expect(after(models.parts(), {}, HISTORY).chart()!.ends![0]).toBe('start');
+    expect(after(models.parts(), {}, HISTORY + 1).chart()!.ends![0]).not.toBe('start');
   });
 });
