@@ -659,3 +659,28 @@ The form has one grouping step (`S[i, group]`). A ladder needs grouping maps in 
 My recommendation: option 1 first, because it uses pages the theory already has and shows at once where the ladder has no content.
 
 Limits: the ladder table and the three regularities are my synthesis. No source I found derives one level from the level below, except physics to chemistry. Explanations C and E rest on memory or on secondary summaries.
+
+## Assembly theory and the ladder (2026-12-23)
+
+Owner's words, verbatim: "how does this work with assembly theory?"
+
+Basis: only what the theory pages in this repo say about assembly theory. I read no assembly theory paper in this session.
+
+What the pages say:
+
+- Assembly index is the minimum number of joining steps to build an object from basic parts. Copy number is how many instances exist (`docs/theory/01_generalized_mechanics.md:302-319`).
+- The index is a construction measure and generalized mass is a maintenance measure. The page predicts that the two rise together and gives the index as a lower bound on mass (same lines; also `docs/theory/01_5_causors.md:348-353`).
+- A "social assembly index" and a "mimetic assembly index" are defined in words, with no method of measurement (`01_generalized_mechanics.md`, same section).
+- Three steps in index are predicted: abiotic, autocatalytic, living (`docs/theory/01c_thermodynamic_emergence_of_life.md:322-328`).
+- The criticism that the index is equivalent to a compression measure is recorded, and the pages use the index as a measurement only (`01_generalized_mechanics.md:319`).
+
+Relation to the ladder above (my reading, not tested):
+
+| Ladder element | What assembly theory adds |
+|---|---|
+| Explanation B, growth of combinations | A number for it: built parts are reused, so each level starts from the finished objects of the level below |
+| Explanation D, new store of information | Many copies of an object with a high index need a store that holds the build path. Copy number is the sign of such a store |
+| Threshold between levels | A measured step exists only for chemistry to life. The higher steps have a definition and no measure |
+| Explanation F, closure of a level | Nothing. The index measures how a thing was built. It does not test whether the thing acts as one unit |
+
+So the two measures answer different questions: the index gives the depth of the build history, and the closure check gives whether the result predicts itself. A level in the ladder needs both.
