@@ -787,3 +787,351 @@ Limits: one number per unit, one layer, a linear rule, no survival condition, no
 - Support links have a rule in words and no check.
 - No measure exists for the idea, record and people levels of a religion. The company case has one in money.
 - The closure score here is prediction error of a known linear model. The published measures (Rosas, Hoel) are information measures, and I have not read their full definitions.
+
+## Kinds of "supported by", and a toy with support links (2026-12-23)
+
+Owner's words, verbatim: "sounds good. but the supported by has differnet valences or maneners, right?"
+
+Answer: yes. The theory pages already give the sign of a link. They do not give the manner. The manner list below is mine.
+
+### Sign (valence): already in the theory
+
+- Between a part and its whole: `κ_sys = ∂ρ_ac(meta) / ∂ρ_ac(sub)`. Positive means the part's persistence adds to the whole's. Negative is "parasitic". Zero is "decoupled" (`docs/theory/02_meta_entities.md`, section 2.5).
+- Between two entities: mutualistic, commensal, parasitic, competitive, predatory, and "mutualistic with lag" (`docs/theory/02_5_entity_interaction.md:130-140`).
+- The sign changes with time: "the same interaction can change type depending on timescale, intensity, or state" (`02_5`, line 142), and "parasites can become organs" (`02_meta_entities.md` 2.5, with mitochondria as the example).
+- Only a fraction of a part's activity supports the whole: causal efficiency `η` (same section 2.5).
+
+### Manner: a candidate list (mine, not in the theory)
+
+| Property of a support link | Values | Example from the religion chain above |
+|---|---|---|
+| What is supplied | Energy and matter; units (members); a held pattern (a store); a way to copy; protection or permission | Food to bodies; practitioners to a congregation; a canon to the tradition; teaching; a state that permits worship |
+| Necessity | Required, or replaceable by a second source | Bodies are required. The two stores (minds and records) can each rebuild the other |
+| Sign | Positive, zero, negative (from the theory) | See above |
+| Speed of failure when removed | Fast or slow | Energy is fast. Records decay slowly |
+| Direction | One way, or both ways (a loop) | People hold the idea, and the idea changes how many people remain |
+| Fraction used | `η` between 0 and 1 (from the theory) | Not stated for a religion |
+
+So a support link is a typed link with several fields. This fits the multilayer form: the "what is supplied" field is the layer.
+
+### Toy with support links
+
+Setup: three quantities. `B` is people, `M` is the pattern held in minds, `R` is records. `E` is the energy supply. People need energy. The pattern spreads by teaching (from `M`) and by reading (from `R`), and only among people. Records are written by minds and decay slowly. One link has a sign `k`: the effect of the idea on the number of people. All numbers are arbitrary. I wrote the rules to express the removal cases, so the toy checks that the rules are coherent. It is not evidence about religions.
+
+| Case | Result |
+|---|---|
+| Steady state (`k` = +0.2) | `B` 1.21, `M` 1.05, `R` 0.96 |
+| 1. Remove the records | `M` falls only to 1.03. Records are half rebuilt at time 3.2 |
+| 2. Remove the pattern from minds, keep records | `M` is half rebuilt at time 1.3, by reading |
+| 3. Remove both stores | `M` and `R` stay at zero. People continue |
+| 4. No people for time 50, then people return | Records left 0.58. `M` half rebuilt at time 5.8 |
+| 4b. No people for time 500, then people return | Records left 0.006. `M` half rebuilt at time 10.9 |
+| 5. Remove energy | People below 1% at time 12.3. `M` is zero. Records still 0.38 at time 100 |
+| 6. Sign of the idea-to-people link | `k` +0.2: `B` 1.21. `k` 0: `B` 1.00. `k` -0.2: `B` 0.86 |
+
+What the toy shows:
+
+1. Two stores that can rebuild each other give a pattern that survives the loss of one store. Loss of both is permanent, with the people still present (case 3). This is "necessity: replaceable" in numbers.
+2. The speed of failure differs by link: energy removes people in time 12, and records lose half their content in time 70.
+3. One signed link changes the size of the supporting level (case 6). A belief with a negative effect on its carriers still persists in the toy, at a lower level.
+
+Limit seen in the results: in case 4b the pattern returns from records at 0.6% of their first level. A continuous quantity never reaches zero, so the toy cannot show a store that is lost for good by decay. A real model needs a threshold, such as the "Minimum viable mimetic network" of `02_5_entity_interaction.md`.
+
+Other limits: one religion, no second entity, no geography, no layers, and rules chosen by me.
+
+## Relationships as tensor couplers: four toy checks (2026-12-23)
+
+Owner's words, verbatim: "Relationships are tensor couplers. etc. but yes if you want to do toys and can figure out any proper things to consider, then that would b esplendid."
+
+My reading: a relationship between two entities is a coupling tensor, as in `docs/theory/01_generalized_mechanics.md` section 5b (`F^i = T^i_j F^j`), and a typed link with a sign is too weak. I am free to run toys and to name what they show that needs thought.
+
+### The form
+
+Each entity has a state with `d` components. The relationship from entity `b` to entity `a` is a `d` by `d` block `K_ab`: entry `(i, j)` says how component `j` of `b` moves component `i` of `a`. All blocks together make one large matrix. This is the owner's earlier picture: "a very huge matrix where submatrices could be grouped and aggregated".
+
+Three consequences for the earlier parts of this note:
+
+- The layer form `A[i, j, layer]` is the special case where every block is diagonal: each component of `b` moves only the same component of `a`. Off-diagonal entries are links across layers, for example money in one entity moving belief in the other. Section 5b says of these: "The off-diagonal terms are where the real explanatory work happens."
+- The fields of a support link that I listed above (what is supplied, sign, direction) are not separate fields. They are readings of the block: which entries are not zero, their signs, and how `K_ab` compares with `K_ba`.
+- Section 5b says the component labels "are a coordinate choice". So a property of a relationship is real only if it stays the same when the axes change. Check 1 tests which properties do.
+
+Definition used below (mine): for a pair, the reciprocal part is `(K_ab + K_ba^T) / 2` and the antagonistic part is `(K_ab - K_ba^T) / 2`. The reciprocal part is what the two entities do to each other alike. The antagonistic part is where one gains and the other loses.
+
+### Check 1: which properties of a relationship survive a change of axes
+
+Setup: two entities, three components, random blocks. 500 random rotations of the axes, the same rotation for both entities.
+
+| Property | Result under rotation |
+|---|---|
+| Sign of a single entry of `K_ab` | 48% of entries change sign |
+| Size of the reciprocal part | No change (below 1e-15) |
+| Size of the antagonistic part | No change (below 1e-15) |
+| Eigenvalues of the reciprocal part (positive: mutual; negative: competitive) | No change (below 1e-15) |
+| Eigenvalues of the whole system | No change (below 1e-14) |
+
+Under a stretch of the axes (a change of units, not a rotation): the system eigenvalues do not change, and the sizes of the two parts change from 0.53 to 1.26.
+
+What needs thought: "this link is positive" is a statement about one entry in one choice of axes, and half of such statements reverse under another choice. The split into reciprocal and antagonistic holds under rotation. It does not hold under a change of units, so it needs a measure of size on the state space. The theory has a candidate: the mass tensor `M_ij` (`p_i = M_ij Ẋ^j`). I have not worked this out.
+
+### Check 2: what each pure type does to the dynamics
+
+Setup: two entities, each decays at rate 1 alone, coupling strength 0.6 in every component.
+
+| Type (effect on a, effect on b) | Slowest decay rate | Oscillation | Slowest mode |
+|---|---|---|---|
+| Mutual (+, +) | 0.40 | none | a and b move together |
+| Competitive (-, -) | 0.40 | none | a and b move apart |
+| Antagonistic (+, -) | 1.00 | 0.60 | out of phase |
+| One-way (+, 0) | 1.00 | none | one entity only |
+
+What needs thought: mutual and competitive coupling give the same persistence. Both make a slow mode that lasts 2.5 times longer than either entity alone. They differ in what persists: a shared level, or a difference between the two. Rivalry is a persistent structure in the same sense as alliance. The antagonistic type adds no persistence and gives cycles. This is a standard property of linear systems, and I have not checked a source for it in this session.
+
+### Check 3: links across components give the cascade of section 5b
+
+Setup: entity `a` is pushed in one component. Coupling between `a` and `b` is diagonal (layers only). The off-diagonal coupling inside `a` varies.
+
+| Off-diagonal coupling inside a | Share of a's response outside the pushed component | Share of total response in b's other components |
+|---|---|---|
+| 0.0 | 0% | 0% |
+| 0.2 | 36% | 8% |
+| 0.4 | 61% | 14% |
+
+What it shows: a model with layers and no links across layers cannot carry a shock from one domain to another. The prediction of section 5b (compartmentalized against integrated entities) needs the off-diagonal entries. The response reaches components of `b` that no link between `a` and `b` touches directly.
+
+### Check 4: aggregation of couplers that disagree
+
+Setup: 100 member-to-member couplers between two groups. A share of them has the opposite sign. Ratio: size of the mean coupler divided by the mean size of the couplers.
+
+| Share of member links with opposite sign | Ratio |
+|---|---|
+| 0% | 0.96 |
+| 25% | 0.52 |
+| 50% | 0.10 |
+
+What needs thought: two groups can have a group-level relationship near zero while every member-level relationship is strong. The mean alone hides this. This ratio is a candidate measure for the owner's "fractionization", and it belongs next to "mean plus spread" in part 4 of the form.
+
+### Proper things to consider, in order of weight (my view)
+
+1. **Valence must be defined without reference to axes.** The theory's `κ_sys` does this for part and whole, because it is a derivative of persistence. The interaction table of `02_5_entity_interaction.md` (mutualistic, parasitic and so on) is stated per entity and has no formula. The reciprocal and antagonistic split is one candidate formula, with the limit found in check 1.
+2. **The model needs links across layers.** Check 3. The default layer list (extraction, delivery, money, information and belief, authority, kinship) should be read as axes of one coupler, not as separate networks.
+3. **Aggregates need a coherence number as well as a mean.** Check 4.
+4. **Persistence does not tell alliance from rivalry.** Check 2. The mode shape does.
+
+Limits: all four checks use linear rules, random or uniform blocks, and two to three components. None uses data. The definitions of the reciprocal and antagonistic parts and of the coherence ratio are mine and are in no source I have read.
+
+## How to evaluate this properly and simply: persistence, the Lindy effect and historical tests (2026-12-23)
+
+Owner's words, verbatim: "please evaluate hwo to do this properly and simply. knowing that these are starting to ge tinteresting. lindy effect is interesting etc. wondering how we can post-evaluate any of htis and apply it to complex systems in different manners. historieans and tpeople like Ray dalio have very good book on all fo this too with the things that cause civs to fail"
+
+My reading: find the simplest correct way to test the ideas above against the record of real systems, with the Lindy effect and the writers on the failure of civilizations as inputs. This section is an evaluation and a plan. I ran one small toy and no test on real data.
+
+Basis: for each published source I read a search summary on 2026-12-23 and no full text. I have not read Dalio's book or Tainter's book.
+
+### The simple core: measure persistence
+
+The theory's central claims are about persistence: an entity exists while a loop is intact and repair keeps up with decay (`docs/theory/02_5_entity_interaction.md:66-72`). Persistence is also the best recorded property of historical entities, because start and end dates exist for states, firms, languages and texts. So the simplest correct test object is the lifetime, and the standard method is survival analysis: how the risk of ending changes with age and with the state of the entity.
+
+### The Lindy effect, stated exactly
+
+- Definition: the expected remaining life grows in proportion to the age already reached. This is equal to lifetimes with a power-law (Pareto) distribution, where the risk of ending falls as 1 / age (Eliazar, "Lindy's Law", Physica A 486, 2017; summary read).
+- Its opposite case is constant risk: the expected remaining life is the same at every age.
+- A caution in the literature: a Lindy pattern can appear in a population even when each member has a constant risk (arXiv:2308.09045; summary read).
+
+What published counts say (summaries read):
+
+| Entity | Finding | Source |
+|---|---|---|
+| Empires | Lifetimes fit constant risk, mean about 220 years, 41 empires | Arbesman, "The Life-Spans of Empires", 2011 |
+| Empires, larger set | Constant risk, time scale about 300 years | Ciliberti, Cliodynamics, 2025 |
+| Public companies | "approximately constant hazard rate", half-life about 10 years, over 25,000 firms, 1950 to 2009 | Daepp, Hamilton, West, Bettencourt, "The mortality of companies", J. R. Soc. Interface, 2015 |
+| Ideas, texts, technologies | The usual domain of the Lindy claim. I found no count in this session | not checked |
+
+So the record, as summarized, says that states and firms do not follow Lindy. An old empire is not safer than a young one.
+
+### Toy: three causes that look alike
+
+Expected remaining life at ages 0, 10, 30, 100 (arbitrary time units):
+
+| Population | Remaining life |
+|---|---|
+| A. Every entity has the same constant risk | 30, 30, 30, 30 |
+| B. Each entity has its own constant risk, and the risks differ | 31, 50, 74, 132 |
+| C. Each entity's own risk falls as it ages | 38, 79, 145, 302 |
+
+B and C both give a Lindy pattern. In B no entity becomes stronger: the fragile ones end first and the survivors are the ones that were robust from the start. In C each entity becomes stronger with age. Lifetimes alone cannot separate B from C. That needs the state of each entity over time.
+
+### A hypothesis that joins this to the ladder (mine, not tested)
+
+Risk shape depends on the substrate:
+
+- An entity that must keep a body alive (people, buildings, cash) pays a maintenance cost at every moment, so its risk does not fall with age. This matches the constant risk of states and firms. The theory has the mechanism: `P_min` grows with complexity, and an entity can become "maintenance-trapped" (`02_5_entity_interaction.md`, below the `P_min` table).
+- A pattern held in stores that many carriers copy (a text, a method, a belief) gains copies with age, and each copy lowers the risk of loss. This would give Lindy.
+- A religion or a nation has both: an institutional body with constant risk and a pattern with falling risk. The removal cases in the support toy above show the same split (the pattern returned from records after the people were gone).
+
+This is testable with lifetimes of two kinds of entity, and the toy above says what else the test needs: per-entity state, to separate cause B from cause C.
+
+### What the writers on failure name, in the terms of this note
+
+| Writer | Causes named | Term in this note or in the theory |
+|---|---|---|
+| Turchin | Population relative to productive capacity; elite overproduction; state fiscal health; social cohesion; political instability (repo: `docs/theory/02_meta_entities.md:217`) | Throughput against `P_min`; competitive coupling inside the authority layer; money layer; reciprocal coupling; slow decay rate |
+| Dalio | A power score that is "a roughly equal average of 18 measures", with eight main ones: education, competitiveness, innovation and technology, economic output, share of world trade, military strength, financial center strength, reserve currency status. Also internal conflict, external order and wealth gaps (summary read) | A state vector per country with about 18 components. He gives no coupling between components that I found |
+| Tainter | Complexity grows to solve problems, with "diminishing returns on complexity investments" (secondary summary) | The maintenance trap of `02_5_entity_interaction.md` |
+| Scheffer and others, 2021 | Before three transformations of Pueblo societies, recovery from disturbances became slower ("critical slowing down") | The slowest decay rate of check 2 above |
+
+Two readings follow. First, these writers supply state variables and causes, and the form above supplies the couplings between them, which is the part they leave in words. Second, Scheffer's measure is the bridge from the tensor toys to data: the coupling blocks cannot be observed, but the recovery time after a shock can, and it is the slowest eigenvalue.
+
+### How to test after the fact without fooling ourselves
+
+1. Write the measure and the pass rule before looking at outcomes.
+2. Treat each writer's scheme as fitted to the past. Dalio and Turchin chose their variables knowing how the cases ended. A fair test uses cases or periods they did not use.
+3. Compare against plain baselines: age alone, size alone, and "same as last period".
+4. Use numbers, not a language model, for any test on past events. A model may know the outcome from its training (`docs/research/knowledge-snapshots.md`: "Asking the model to pretend it lives in the past does not demonstrate that it has forgotten the future").
+5. State the sample size. 41 empires is small, and the end date of a state is a judgment.
+6. For the strongest evidence, make dated predictions about outcomes that have not happened, as that page recommends.
+
+### Three test designs, simplest first
+
+| Design | Question | Data needed | Cost | Reply word |
+|---|---|---|---|---|
+| 1. Risk shape by kind of entity | Do bodies show constant risk and patterns show Lindy? | Published lifetime lists: empires, firms, and one kind of pattern (for example how long books stay in print or how long words stay in use) | About half a day. The pattern data is not yet found | "lindy" |
+| 2. Recovery speed before failure | Does recovery from shocks slow before a known failure? | One long series per case, for example the country series already used in this note | About half a day per case | "recovery" |
+| 3. State now, survival later | Do the state variables at one date predict survival after it, better than age and size? | Seshat (414 polities, 51 variables, 100-year steps; access for download not confirmed) or Dalio's 18 scores (published as PDF) | Several days, and the data access is not confirmed | "state" |
+
+My recommendation: design 1 first. It tests the one new claim of this section, it needs only start and end dates, and its result is clear in both directions.
+
+Limits: the substrate hypothesis is mine. The table of writers rests on summaries. I did not confirm that any of the data sets can be downloaded.
+
+## Gaps and inconsistencies, and fixes to the level ladder (2026-12-23)
+
+Owner's words, verbatim: "yes please fix the thigns missing int he laddrs etc. we're also working on identfy gap/inconsistencies, etc."
+
+### First finding: my recent sections did not use the audits that already exist
+
+Before this section I had not read three documents in this repo that already judge parts of what I proposed. They are untracked files and I did not write them. I searched `docs` for single terms and did not search for earlier audits of the same ideas. That was my error.
+
+| Existing document | What it already says | Effect on my sections above |
+|---|---|---|
+| `docs/experiments/falsifiability_audit_2026-06-17.md` | The claim "auto-causal density predicts persistence beyond a size baseline" fails four ways: a pass relabels known results; no system has enough cases; the measures are not one quantity; and it is circular, because "the framework defines active persistence as ρ_ac > 0". It already cites the constant risk of companies (Daepp 2015) | My statement "the simplest correct test object is the lifetime" is too strong. Design 3 ("state now, survival later") is close to the claim this audit withdrew |
+| `docs/research/self_application_ladder.md` and the same audit | A different ladder already exists: levels of self-application, with a claim that mechanical structure falls and computational depth rises with level. The audit found it "not cleanly falsifiable as stated", and already false under scale as the coordinate ("galaxies and crystals are large and maximally mechanical") | My ladder has the same name and a different content. From here on I call mine the **support ladder**. It makes no claim about mechanical structure by level |
+| `docs/research/deep_analysis_universality_2026-07-05.md` and `docs/research/universality_gap_analysis_2026-06-10.md` | The program's target is now a "reach map" `β(domain)`. The gate is the Keystone pre-registration (K1). "The mass tensor M_ij has no operationalization at all in the research layer". M "is still defined three non-identical ways" (K4) | My plan to use the mass tensor as the measure of size for couplers rests on an object with no working definition. See fix 3 |
+
+Sorted, for the sections I wrote today:
+
+- **Worth keeping:** the survey of latent-space research; the six explanations of variety; the support chain for a religion and the company comparison (both only restate theory pages); the four tensor checks (they are properties of linear systems and claim nothing about the world); the rules for honest tests after the fact.
+- **My error:** proposing the persistence tests without the audit; the name "ladder"; the next step on the mass tensor as if `M_ij` were defined.
+- **Not sure:** the substrate hypothesis for the Lindy effect. It differs from the withdrawn claim, because it compares the shape of risk between two kinds of entity and uses no `ρ_ac`. But two of the audit's objections may apply: a pass could relabel a known result (the Lindy effect for ideas is an old claim), and the toy above shows that lifetimes alone cannot separate strengthening from selection. I now rate design 1 as a description of data, not a test of Epimechanics.
+
+Where this work sits against the existing plan: none of it is on the critical path named there (K1 to K3). It is representation work for the owner's forecasting goal. It could later supply a non-physical domain for a `β` column (K3). I have not checked that fit.
+
+### Inconsistencies found inside the theory pages
+
+| Item | Where | The conflict | Kind |
+|---|---|---|---|
+| 1. Sign of an interaction | `01_generalized_mechanics.md` section 5b against `02_5_entity_interaction.md:130-140` | Section 5b says the component labels "are a coordinate choice". The interaction table gives each type a sign per entity with no formula. Check 1 above shows single signs reverse under a change of axes | Gap: the table needs a definition that does not depend on axes |
+| 2. Mass and assembly index | `01_generalized_mechanics.md:308` and `:312` | Line 308 gives a lower bound, `M ≥ f(AI)`. Four lines later the text says "Epimechanics predicts M ∝ AI" | Inconsistency: a bound and a proportion are different claims |
+| 3. Unit of `P_min` | `02_5_entity_interaction.md:80-89` against `cross_level_tracing.md` | The `P_min` table uses energy for a cell, money for a firm and a head count for a language. `cross_level_tracing.md` warns that "Forced Joule-equivalence at higher levels ... obscures rather than clarifies" | Gap: no common unit, so a support link between levels has no stated size. Same family as the existing gap G2 |
+| 4. Persistence and its test | `02_5_entity_interaction.md:66-72` | An entity exists when `ρ_ac > 0` and repair is at least decay. The audit already notes this makes "ρ_ac predicts persistence" true by construction | Already recorded in the audit. Listed so that it stays visible here |
+| 5. Three substrates and the levels below them | `02_meta_entities.md` 2.1 to 2.3 | The three substrates are defined for meta-entities only. The genome and one organism's learned belief are stores of the same kind and have no place in the list | Gap, not a conflict |
+| 6. Status of the higher levels | `cross_level_tracing.md` status table against `applications/companies_as_entities.md:127` | The table says psychology to institutions is "Unsolved". The company page states a coherence condition `λ_min(Γ) > κ_c` as if it were established, with no derivation | Tension: the condition is a hypothesis and the page does not label it |
+
+I changed none of these pages. Each is the owner's text.
+
+### Fixes to the support ladder
+
+**Fix 1: it is a graph, not a line.** Entities are nodes. Two link types: "part of" (the grouping map `S`) and "supported by" (a coupler block). An entity can have several supporters in different layers.
+
+**Fix 2: a store can be lost for good.** I added a survival threshold of 0.05 to the two stores in the support toy.
+
+| Time with no people | Records left | After people return |
+|---|---|---|
+| 50 | 0.58 | Pattern and records rebuilt in full |
+| 200 | 0.13 | Rebuilt in full |
+| 300 | 0 (fell below the threshold) | Pattern 0, records 0. People live on without it |
+| 500 | 0 | Same |
+
+With a threshold the toy has a point of no return. Without one, the earlier run rebuilt the pattern from 0.6% of the records, which was an artifact.
+
+**Fix 3: the coupler split under a change of units.** With a measure of size `M` on the state space that changes together with the axes, the sizes of the reciprocal and antagonistic parts stay the same under 500 general changes of axes (largest change 2e-8). But the sizes depend on which `M` is used (1.19 and 0.80 with one `M`; 1.03 and 0.53 with the identity). So the split is well defined only after `M` is fixed. This is the existing gap K4 again, reached from a second direction: the sign of a relationship has no meaning until the mass tensor has a working definition.
+
+**Still missing from the support ladder:**
+
+- A size for a support link between levels (item 3 above).
+- A place for the genome and for individual belief in the list of substrates (item 5).
+- Any measure for the idea, record and people levels of a religion.
+- A check on real cases. None is planned, because of the audit above.
+
+## The "mass" and "energy" of a country, cohesion, and the collapse studies (2026-12-23)
+
+Owner's words, verbatim: "I want to ask what is the 'mass of the US' of the 'mass of China' how weould we do that?  what are thet htings that awe have to consider for it, or 'energy'. a society could hav elots of energy production but no societal cohesion and fall apart etc. There are also studies that say society will collapse in like 2045 and many say we're ont rack for that. would like to know abou tthose."
+
+Basis: the first sections of this note for the theory's definitions; search summaries read on 2026-12-23 for the published work; no full text read. I computed nothing for the US or China. The country file I used earlier is no longer in the temporary folder, and I did not download it again.
+
+### Short answer on mass
+
+No single number exists today. Three facts from the records:
+
+- The theory gives four routes to mass (structural, dynamic, energetic, constructive) and says their agreement is "the framework's *aspiration*, not a current result" (top of this note, "Mass").
+- Mass is a tensor: a country can be hard to move in one direction and easy in a second.
+- The existing gap analysis says the mass tensor "has no operationalization at all in the research layer" (K4, cited in the section above).
+
+So the correct question is "the mass of the US in which direction, by which route".
+
+### The four routes applied to a country (candidates, mine)
+
+| Route | What it measures | Candidate observable for a country | Problem |
+|---|---|---|---|
+| Structural | Amount of stable internal structure | Capital stock, built material in use, number of formal organizations, size of the body of law | Different units. No rule to add them |
+| Dynamic | Resistance: push of known size divided by the change it causes | Change in output, policy or borders after a shock of known size | One shock gives only the ratio of coupling to mass (see below) |
+| Energetic | Capacity released when the structure ends | None. The theory records none for an organization | Not usable |
+| Constructive | Steps needed to build it | "number of hierarchical levels × number of formalized processes × years of accumulated policy" (theory, quoted at the top of this note) | No published count |
+
+### What published indexes do, and what critics say (summaries read)
+
+- The Composite Index of National Capability combines "population, urban population, troop totals, military spending, iron and steel production, and energy consumption", each as a share of the world total.
+- Beckley argues that such gross measures overstate population. He "simply multiplies GDP by GDP per capita". His cases: Britain against China in the 19th century and Germany against Russia in 1914, where the gross index favors the loser.
+- Kadera and Sorokin (2004) show that a share-of-world index creates false changes when the set of countries changes.
+- A 2026 Carnegie Endowment paper says such single aggregates have "only mixed success when judged against the historical record" and recommends "disaggregating power into functional domains".
+- Dalio's score is an average of 18 measures (section above).
+
+These indexes measure size or power. None of them measures mass in the theory's sense, which is resistance to change. The Carnegie advice agrees with the tensor view: keep the directions apart.
+
+### Things to consider
+
+1. **Direction.** Report a small vector (for example economic, military, technical, demographic, cultural), not one number.
+2. **Gross against net.** Beckley's point: a large population is also a large cost. In the theory's terms, part of the throughput goes to `P_min`.
+3. **Mass, energy, power and cohesion are four different things.** Mass is resistance to change. Energy is capacity for change. Power is the rate. Cohesion is the coupling between the parts.
+4. **High mass is not an advantage in itself.** It also resists reform. The theory calls the extreme case "maintenance-trapped".
+5. **Boundary.** Firms abroad, allies, diaspora and a reserve currency extend a country past its border. The theory says the boundary is "substrate-specific".
+6. **Share or absolute.** A share of the world total changes when others change.
+7. **Coupling and mass are confounded.** The response to a shock is coupling times force divided by mass. One shock gives only the ratio. Two countries with the same response to an oil shock can differ in both. Separation needs a second kind of measurement, and I have not found one in the records.
+8. **Units.** No common unit exists outside physics (existing gap G2).
+
+### Energy without cohesion
+
+The owner's case is in the theory already, in two places:
+
+- Free energy: `F = E_total - T_org S_org`, "the part available for directed work" (top of this note, "Energy"). A society with high total energy and high internal disorder has low free energy. The proxies for the disorder term are "proposals, not established measurements".
+- Coherence of a meta-entity: the company page requires the coupling among substrates to stay above a threshold (`λ_min(Γ) > κ_c`). Throughput above `P_min` is necessary and not sufficient.
+
+The toys above show the same in small: check 4 (members with opposed links give a group coupling near zero) and the support toy (people continue after the shared pattern is lost).
+
+So for a country the minimum description has three parts: throughput against need, cohesion, and mass by direction. Energy production is only the first.
+
+### The collapse studies
+
+| Study | What it says (summary read) | What it does not say |
+|---|---|---|
+| Meadows and others, "The Limits to Growth", 1972 (World3 model) | In the standard run, growth in industrial output and food halts and then declines in the first half of the 21st century | It is a single world model: no countries, no politics, no cohesion |
+| Herrington, "Update to limits to growth", Journal of Industrial Ecology 25(3), 2021 | Observed data track two scenarios most closely. Both "indicate a halt in welfare, food, and industrial production over the next decade or so". One declines sharply and one moderately, and the data cannot yet separate them | No year is given in the summaries I read. The author warns the fit "could be nullified or even reversed with a few years' extra data points" |
+| Nebel and others, "Recalibration of limits to growth", Journal of Industrial Ecology 28(1), 2024 | With newer data the model shows "the same overshoot and collapse mode in the coming decade", with peaks higher and a few years later | The paper itself notes the "ongoing debate" and earlier criticism (Lomborg and Rubin) |
+
+On the date: I found no study that names 2045. The press reports of "collapse by 2040" refer to Herrington's paper. "Collapse" in these papers means a decline of world totals such as industrial output and food per person. It does not mean the end of states.
+
+Not checked in this session: Turchin's 2010 forecast of a peak of political instability in the United States near 2020, and the HANDY model of Motesharrei and others (2014).
+
+Relation to this note (my reading): World3 models the physical layers (resources, capital, food, pollution, population) and has no belief or cohesion. Turchin's variables have cohesion and elites and no resource limits. The owner's whole-system form asks for both in one model. That is the difference between this work and each of them.
+
+### A simple way to start (proposal, not started)
+
+For two countries, make one table with three blocks and no combined score: throughput against need per layer, a cohesion measure, and a dynamic response to one shared shock per direction. State for each cell the series and its limits. The earlier sections of this note already list the series for the first block. The cohesion block has no agreed measure, and that is the first thing to settle.
