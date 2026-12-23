@@ -1060,3 +1060,78 @@ With a threshold the toy has a point of no return. Without one, the earlier run 
 - A place for the genome and for individual belief in the list of substrates (item 5).
 - Any measure for the idea, record and people levels of a religion.
 - A check on real cases. None is planned, because of the audit above.
+
+## The "mass" and "energy" of a country, cohesion, and the collapse studies (2026-12-23)
+
+Owner's words, verbatim: "I want to ask what is the 'mass of the US' of the 'mass of China' how weould we do that?  what are thet htings that awe have to consider for it, or 'energy'. a society could hav elots of energy production but no societal cohesion and fall apart etc. There are also studies that say society will collapse in like 2045 and many say we're ont rack for that. would like to know abou tthose."
+
+Basis: the first sections of this note for the theory's definitions; search summaries read on 2026-12-23 for the published work; no full text read. I computed nothing for the US or China. The country file I used earlier is no longer in the temporary folder, and I did not download it again.
+
+### Short answer on mass
+
+No single number exists today. Three facts from the records:
+
+- The theory gives four routes to mass (structural, dynamic, energetic, constructive) and says their agreement is "the framework's *aspiration*, not a current result" (top of this note, "Mass").
+- Mass is a tensor: a country can be hard to move in one direction and easy in a second.
+- The existing gap analysis says the mass tensor "has no operationalization at all in the research layer" (K4, cited in the section above).
+
+So the correct question is "the mass of the US in which direction, by which route".
+
+### The four routes applied to a country (candidates, mine)
+
+| Route | What it measures | Candidate observable for a country | Problem |
+|---|---|---|---|
+| Structural | Amount of stable internal structure | Capital stock, built material in use, number of formal organizations, size of the body of law | Different units. No rule to add them |
+| Dynamic | Resistance: push of known size divided by the change it causes | Change in output, policy or borders after a shock of known size | One shock gives only the ratio of coupling to mass (see below) |
+| Energetic | Capacity released when the structure ends | None. The theory records none for an organization | Not usable |
+| Constructive | Steps needed to build it | "number of hierarchical levels × number of formalized processes × years of accumulated policy" (theory, quoted at the top of this note) | No published count |
+
+### What published indexes do, and what critics say (summaries read)
+
+- The Composite Index of National Capability combines "population, urban population, troop totals, military spending, iron and steel production, and energy consumption", each as a share of the world total.
+- Beckley argues that such gross measures overstate population. He "simply multiplies GDP by GDP per capita". His cases: Britain against China in the 19th century and Germany against Russia in 1914, where the gross index favors the loser.
+- Kadera and Sorokin (2004) show that a share-of-world index creates false changes when the set of countries changes.
+- A 2026 Carnegie Endowment paper says such single aggregates have "only mixed success when judged against the historical record" and recommends "disaggregating power into functional domains".
+- Dalio's score is an average of 18 measures (section above).
+
+These indexes measure size or power. None of them measures mass in the theory's sense, which is resistance to change. The Carnegie advice agrees with the tensor view: keep the directions apart.
+
+### Things to consider
+
+1. **Direction.** Report a small vector (for example economic, military, technical, demographic, cultural), not one number.
+2. **Gross against net.** Beckley's point: a large population is also a large cost. In the theory's terms, part of the throughput goes to `P_min`.
+3. **Mass, energy, power and cohesion are four different things.** Mass is resistance to change. Energy is capacity for change. Power is the rate. Cohesion is the coupling between the parts.
+4. **High mass is not an advantage in itself.** It also resists reform. The theory calls the extreme case "maintenance-trapped".
+5. **Boundary.** Firms abroad, allies, diaspora and a reserve currency extend a country past its border. The theory says the boundary is "substrate-specific".
+6. **Share or absolute.** A share of the world total changes when others change.
+7. **Coupling and mass are confounded.** The response to a shock is coupling times force divided by mass. One shock gives only the ratio. Two countries with the same response to an oil shock can differ in both. Separation needs a second kind of measurement, and I have not found one in the records.
+8. **Units.** No common unit exists outside physics (existing gap G2).
+
+### Energy without cohesion
+
+The owner's case is in the theory already, in two places:
+
+- Free energy: `F = E_total - T_org S_org`, "the part available for directed work" (top of this note, "Energy"). A society with high total energy and high internal disorder has low free energy. The proxies for the disorder term are "proposals, not established measurements".
+- Coherence of a meta-entity: the company page requires the coupling among substrates to stay above a threshold (`λ_min(Γ) > κ_c`). Throughput above `P_min` is necessary and not sufficient.
+
+The toys above show the same in small: check 4 (members with opposed links give a group coupling near zero) and the support toy (people continue after the shared pattern is lost).
+
+So for a country the minimum description has three parts: throughput against need, cohesion, and mass by direction. Energy production is only the first.
+
+### The collapse studies
+
+| Study | What it says (summary read) | What it does not say |
+|---|---|---|
+| Meadows and others, "The Limits to Growth", 1972 (World3 model) | In the standard run, growth in industrial output and food halts and then declines in the first half of the 21st century | It is a single world model: no countries, no politics, no cohesion |
+| Herrington, "Update to limits to growth", Journal of Industrial Ecology 25(3), 2021 | Observed data track two scenarios most closely. Both "indicate a halt in welfare, food, and industrial production over the next decade or so". One declines sharply and one moderately, and the data cannot yet separate them | No year is given in the summaries I read. The author warns the fit "could be nullified or even reversed with a few years' extra data points" |
+| Nebel and others, "Recalibration of limits to growth", Journal of Industrial Ecology 28(1), 2024 | With newer data the model shows "the same overshoot and collapse mode in the coming decade", with peaks higher and a few years later | The paper itself notes the "ongoing debate" and earlier criticism (Lomborg and Rubin) |
+
+On the date: I found no study that names 2045. The press reports of "collapse by 2040" refer to Herrington's paper. "Collapse" in these papers means a decline of world totals such as industrial output and food per person. It does not mean the end of states.
+
+Not checked in this session: Turchin's 2010 forecast of a peak of political instability in the United States near 2020, and the HANDY model of Motesharrei and others (2014).
+
+Relation to this note (my reading): World3 models the physical layers (resources, capital, food, pollution, population) and has no belief or cohesion. Turchin's variables have cohesion and elites and no resource limits. The owner's whole-system form asks for both in one model. That is the difference between this work and each of them.
+
+### A simple way to start (proposal, not started)
+
+For two countries, make one table with three blocks and no combined score: throughput against need per layer, a cohesion measure, and a dynamic response to one shared shock per direction. State for each cell the series and its limits. The earlier sections of this note already list the series for the first block. The cohesion block has no agreed measure, and that is the first thing to settle.
