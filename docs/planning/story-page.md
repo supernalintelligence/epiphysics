@@ -35,13 +35,13 @@ Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables grea
 
 | Existing | What it does | Decision |
 |---|---|---|
-| `src/components/home/RepresentationLattice.tsx` | Canvas of dots with stable identity that regroup by stage | Extend the pattern: same drawing rules, theme colors, pause, reduced motion. A new component, because its five shapes are fixed and hold no model |
+| `src/components/home/RepresentationLattice.tsx` | Canvas of dots with stable identity that regroup by stage | Extend the pattern: same drawing rules, pause, reduced motion. A new component, because its five shapes are fixed and hold no model |
 | `src/components/home/ResearchExperience.module.css` | Colors, type and buttons of the research pages | Reuse |
 | `/overview` | Five steps of the test method | Keep. It covers method, not how things assemble |
 | `/research-map` | Claims and evidence | Link to it |
 | `src/components/home/research-progress.json` | Published results | Linked from the sources list. The other results are listed in `evidence.ts` |
 | `src/components/story-graph` | Relations between articles | Not related |
-| `docs/theory/*` | Every claim in the story | Quote or restate, with the source linked in each chapter |
+| `docs/theory/*` | Every claim in the story | Quote or restate, with the source linked in the list at the end |
 | `docs/research/scratch-pad/organization_measurables.md` | Draft ladder and support chain | Not used on the page. It is marked as a draft for the owner |
 
 ## Scenes
@@ -57,7 +57,7 @@ Lines and links live in `src/components/story/script.ts`. Each scene is computed
 | Survive | Cell | Repair keeps pace with wear, then falls behind | `02_5_entity_interaction.md` 66-91 |
 | Survive | Heredity | One double strand becomes two, and gains add up | `01c_thermodynamic_emergence_of_life.md` 183-200 |
 | Survive | Body | Most dots in a figure are swapped | `persistence_reversal.md` 55-57 |
-| Survive | Company | Staff change, then the key people go | `persistence_reversal.md` 57, 102 |
+| Survive | Company | Staff change, then what the key people know goes with them | `persistence_reversal.md` 57, 102 |
 | Survive | Country | Imports replace production, then stop | `02_5_entity_interaction.md` 172-203 |
 | Grow | Religion | People, then a book, then spreading ideas | `02_meta_entities.md` 203-211 |
 | Grow | Levels | The same 216 dots as cells, people, firms, one economy | `02_5_entity_interaction.md` 246-290 |

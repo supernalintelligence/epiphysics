@@ -74,18 +74,31 @@ it('eases the scroll position without overshooting, and skips most of a long jum
   let at = 0; const path = [at];
   while (at !== 2 && path.length < 400) { at = glide(at, 2, 16.7); path.push(at); }
   expect(at).toBe(2); expect(path.length).toBeGreaterThan(20); expect(path).toEqual([...path].sort((a, b) => a - b));
-  expect(glide(0, 20, 16.7)).toBeCloseTo(19.2); expect(glide(20, 1, 16.7)).toBeCloseTo(1.8);
+  expect(glide(0, 20, 16.7)).toBeCloseTo(19.7); expect(glide(20, 1, 16.7)).toBeCloseTo(1.3);
 });
 
 it('fades every line and label by itself, with no jump when a scene changes twice in a row', () => {
   const held: Parameters<typeof fade<string>>[0] = new Map(), level = (k: string) => held.get(k)?.shown ?? 0;
   let before = [0, 0, 0];
-  ['a', 'a', 'b', 'c', 'c', 'a'].forEach((name, n) => { for (let i = 0; i < (n === 2 ? 3 : 40); i++) {
+  ['a', 'a', 'b', 'c', 'c', 'a'].forEach((name, n) => { for (let i = 0; i < (n === 2 ? 3 : 60); i++) {
     fade(held, [[name, name]], 1);
     const now = ['a', 'b', 'c'].map(level);
     now.forEach((v, k) => expect(Math.abs(v - before[k])).toBeLessThan(.07)); before = now;
   } });
   expect(before).toEqual([1, 0, 0]);
+});
+
+it('moves a line by small steps when its dots are sent elsewhere, and never shows two names at once', () => {
+  const lines: Parameters<typeof fade<string>>[0] = new Map(); let was = 0;
+  [1, .2, 0, .9].forEach(aim => { for (let i = 0; i < 40; i++) {
+    fade(lines, [['a', 'a']], 1, false, () => aim);
+    const now = lines.get('a')!.shown; expect(Math.abs(now - was)).toBeLessThan(.07); was = now;
+  } expect(was).toBeCloseTo(aim); });
+  const names: Parameters<typeof fade<string>>[0] = new Map();
+  ['heat', 'joined up'].forEach(name => { for (let i = 0; i < 60; i++) {
+    fade(names, [[name, name]], 1); expect([...names.values()].filter(n => n.shown > 0).length).toBeLessThan(2);
+  } });
+  expect(names.get('joined up')!.shown).toBe(1);
 });
 
 it('never sends a lit dot across the screen between neighboring frames', () => {

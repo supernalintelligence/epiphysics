@@ -31,7 +31,7 @@ export function locate(progress: number) {
 export function glide(at: number, target: number, ms: number) {
   const gap = target - at;
   if (Math.abs(gap) < .002) return target;
-  if (Math.abs(gap) > 3) return target - Math.sign(gap) * .8;
+  if (Math.abs(gap) > 3) return target - Math.sign(gap) * .3;
   return at + gap * (1 - Math.exp(-ms / 170));
 }
 
@@ -84,11 +84,15 @@ function brush(canvas: HTMLCanvasElement) {
 }
 
 type Fading<T> = Map<string | number, { item: T; shown: number }>;
-/** Fades in what is wanted now and fades out the rest, each item on its own, so nothing appears or vanishes in one frame. */
-export function fade<T>(held: Fading<T>, wanted: [string | number, T][], step: number, jump = false) {
+/** Moves each item toward the strength it should have now, a little per frame, so nothing appears, vanishes or flickers. New words wait until old ones are gone. */
+export function fade<T>(held: Fading<T>, wanted: [string | number, T][], step: number, jump = false, strength: (item: T, leaving: boolean) => number = (_, leaving) => leaving ? 0 : 1) {
   const now = new Map(wanted);
-  now.forEach((item, key) => { const h = held.get(key); held.set(key, { item, shown: jump ? 1 : Math.min(1, (h?.shown ?? 0) + step * .035) }); });
   held.forEach((h, key) => { if (!now.has(key)) { h.shown -= jump ? 1 : step * .06; if (h.shown <= 0) held.delete(key); } });
+  const leaving = [...held.keys()].some(key => !now.has(key));
+  now.forEach((item, key) => {
+    const shown = held.get(key)?.shown ?? 0, gap = strength(item, leaving) - shown;
+    held.set(key, { item, shown: shown + (jump ? gap : Math.max(-.06 * step, Math.min(.035 * step, gap))) });
+  });
 }
 
 /** Draws the scene at the current story position. `progress` counts screens scrolled. */
@@ -107,7 +111,7 @@ export default function Stage({ progress, paused, className }: { progress: React
     const rng = random(77), column = () => new Float32Array(COUNT), row = () => new Float32Array(DOTS);
     const px = column(), py = column(), vx = column(), vy = column(), angle = column(), reach = column(), speed = column(), pull = column(), depth = column();
     for (let i = 0; i < COUNT; i++) {
-      px[i] = (rng() * 2 - 1) * 3; py[i] = (rng() * 2 - 1) * 2; angle[i] = rng() * Math.PI * 2; reach[i] = i % SWARM ? Math.sqrt(rng()) : 0;
+      angle[i] = rng() * Math.PI * 2; reach[i] = i % SWARM ? Math.sqrt(rng()) : 0;
       speed[i] = (rng() - .5) * .9; pull[i] = .1 + rng() * .09; depth[i] = rng();
     }
     // Everything a dot has eases toward the scene, so nothing switches between frames.
@@ -133,14 +137,13 @@ export default function Stage({ progress, paused, className }: { progress: React
         shown = scene; [...takes.keys()].forEach(k => { if (Math.abs(k - scene) > 1) takes.delete(k); });
         window.clearTimeout(ahead); ahead = window.setTimeout(prepare, 120);
       }
-      fade(lines, f.edges.map(e => [e.a * DOTS + e.b, e]), step, jump);
       fade(labels, f.labels.map(l => [l.text, l]), step, jump);
       fade(curves, values.length ? [[script[scene].curve!, { values, now }]] : [], step, jump);
 
       const [from, to] = (scene >= 0 && script[scene].zoom) || [.97, 1], aim = from + (to - from) * t;
       zoom = jump ? aim : zoom + (aim - zoom) * Math.min(1, .05 * step);
       const low = !tall && height < 500, unit = Math.min(width / (tall ? 2.35 : 3.6), height * (tall ? .5 : .6) / 2.05) * zoom, cx = width / 2, cy = height * (low ? .5 : .425);
-      mouse.sx += (mouse.x - mouse.sx) * .05; mouse.sy += (mouse.y - mouse.sy) * .05;
+      const drift = 1 - .95 ** step; mouse.sx += (mouse.x - mouse.sx) * drift; mouse.sy += (mouse.y - mouse.sy) * drift;
       const X = (x: number, z = .5) => cx + x * unit + mouse.sx * z * 26, Y = (y: number, z = .5) => cy - y * unit + mouse.sy * z * 26;
       const grain = Math.max(.7, Math.min(1.25, unit / 260));
 
@@ -166,10 +169,10 @@ export default function Stage({ progress, paused, className }: { progress: React
         }
       }
       // A line shows only as far as both its dots have arrived.
+      fade(lines, f.edges.map(e => [e.a * DOTS + e.b, e]), step, jump, e => e.alpha * Math.min(home[e.a], home[e.b]));
       const ends = new Float32Array(lines.size * 14); let at = 0;
       lines.forEach(({ item: e, shown }) => {
-        const strength = e.alpha * shown * Math.min(home[e.a], home[e.b]);
-        for (const end of [e.a, e.b]) { const n = end * SWARM; ends.set([X(px[n]), Y(py[n]), 1, BASE[0] / 255, BASE[1] / 255, BASE[2] / 255, strength], at); at += 7; }
+        for (const end of [e.a, e.b]) { const n = end * SWARM; ends.set([X(px[n]), Y(py[n]), 1, BASE[0] / 255, BASE[1] / 255, BASE[2] / 255, shown], at); at += 7; }
       });
       pen?.draw(points, ends);
 

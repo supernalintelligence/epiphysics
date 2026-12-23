@@ -22,7 +22,7 @@ export default function Story() {
       setShown(`${scene} ${scene < 0 ? 0 : Math.floor(t * script[scene].lines.length)}`);
     };
     const follow = (time: number) => {
-      progress.current = glide(progress.current, target, Math.min(50, time - last)); last = time; show();
+      progress.current = glide(progress.current, target, Math.max(0, Math.min(50, time - last))); last = time; show();
       frame = progress.current === target ? 0 : requestAnimationFrame(follow);
     };
     const read = () => {
