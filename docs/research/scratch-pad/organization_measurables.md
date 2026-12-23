@@ -588,3 +588,74 @@ All eight ask the same three questions about a system with much detail:
 | 3 and 6. Emergent state and physical variables | Part 1, node state vectors | Evidence that a predictor recovers state variables it was not given. All of that evidence is on games, maps and small physical systems. |
 
 Limits: no source above treats countries, companies or belief groups. The step from "a model of board games holds the board" to "a model of society holds its groups" is not shown in any paper I found. The mapping table is my synthesis.
+
+## Emergent substrates: how composition in levels supports new kinds of entity (2026-12-23)
+
+Owner's words, verbatim: "looks gneearlly good. we need ot looka tt it for emergent substrata. how hierarchcihal composition enables greater variety of things (like life, society which enables 'ideas' an dother entities to exist in supporte frameworks) trying to ground from pphysics all the way up. this all needs to explored/examined on what we might do"
+
+My reading: extend the survey above from "which coarse variables exist" to "how does each level become the support for the next level, from physics to ideas", and list what we can do with that.
+
+Basis: repo pages are cited by path. For the papers marked "checked" I confirmed title, authors and venue by search on 2026-12-23 and read an abstract or a secondary summary. I read no full text. "Not checked" means from memory only.
+
+### What the repo already says
+
+- The ladder exists as a research program with its status stated: `docs/theory/cross_level_tracing.md` ("a conjecture with one confirmed case, a partial proof, and zero demonstrations at higher levels"). Its status table: physics to chemistry established; chemistry to biology partial; biology to psychology correlates only; psychology to institutions unsolved.
+- What survives a change of level: the shape of the potential, the coupling structure and the thermodynamic identities. What does not survive: the variational principle, Noether conservation and time reversal (same page, "What the Lagrangian is and is not across scales").
+- Chemistry to life: `docs/theory/01c_thermodynamic_emergence_of_life.md` (autocatalytic closure as a phase transition; heredity as "encoding coupling structure in a transmissible substrate").
+- Society and ideas: `docs/theory/02_meta_entities.md`, sections 2.1 to 2.4. A meta-entity lives on three substrates (physical, informational, mimetic). "information and mimetic patterns require physical instantiation to exist and act", but the physical substrate "is not determinative".
+- The same function on different parts ("multiple realizability"): `cross_level_tracing.md`.
+- Survival threshold `P_min` per entity type: `docs/theory/02_5_entity_interaction.md:74-89`.
+
+The repo has no single table that lists, for each level, what it adds and what the next level needs from it.
+
+### Six published explanations of why composition gives more variety
+
+| Explanation | Claim in one sentence | Sources |
+|---|---|---|
+| A. Stable parts | Large structures are reachable only through stable intermediate parts, so complex systems are built in levels. | Simon 1962 (repo: `cross_level_tracing.md`, `02_meta_entities.md` 1.2) |
+| B. Growth of combinations | Each new stable part can combine with all earlier parts, so the number of possible things grows faster than the number of parts. | Kauffman and Roli 2024, adjacent possible (repo: `01c`, line 145). Assembly theory, Cronin and Walker 2023, with the criticism recorded in the repo (`01_generalized_mechanics.md:319`) |
+| C. New rules at each level | A large assembly has properties and laws that its parts alone do not show. | Anderson, "More is different", Science 1972 (not checked) |
+| D. A new store of information at each transition | Each major transition in evolution adds a new way to store and copy information and a new unit that reproduces. | Szathmáry, "Toward major evolutionary transitions theory 2.0", PNAS 112, 10104 (2015) (abstract checked). West et al., same issue (title checked) |
+| E. Symbols as constraints | A symbol is a slow, stable record that controls fast dynamics, and a system that reads and rebuilds its own records can evolve without limit. | Pattee, "The physics of symbols: bridging the epistemic cut", 2001 (secondary summaries only) |
+| F. Closure of a level | A level is real in a strict sense when its own past predicts its own future with no need for the detail below, and members that act on aggregate quantities give the level causal effect. | Rosas et al., "Software in the natural world", arXiv:2402.09090 (summary checked). Flack, "Coarse-graining as a downward causation mechanism", Phil. Trans. R. Soc. A, 2017 (summary checked). Krakauer et al., "The information theory of individuality", Theory in Biosciences 139, 2020 (summary checked). Hoel 2013 (repo) |
+
+Explanation F states in formal terms the owner's point about gods: Flack's mechanism is that members adjust behavior to their estimate of an aggregate quantity. In the theory's terms that estimate is the belief field `V̂` (`docs/theory/belief_field.md`).
+
+### Candidate ladder (my synthesis, not tested)
+
+Each row gives what the level adds, taken from the repo page named. The column "new store" applies explanation D.
+
+| Step | New stable unit | New store of information and how it is copied | New kinds of entity that become possible | Repo page and status |
+|---|---|---|---|---|
+| Physics to chemistry | Atoms and bonds | Molecular structure. It is not copied | Molecules, materials | `cross_level_tracing.md`: established |
+| Chemistry to life | Autocatalytic set inside a boundary | Genome, copied by reproduction | Cells, organisms, lineages | `01c`: partial |
+| Life to minds | Nervous system | Learned belief field of one organism. It ends with the organism | Individual agents that predict | `belief_field.md`; `cross_level_tracing.md`: correlates only |
+| Minds to society | Group with shared signals | Mimetic substrate, copied by imitation and teaching | Customs, languages, roles | `02_meta_entities.md` 2.3: unsolved |
+| Society to institutions | Group with records | Informational substrate (texts, law, accounts), copied by writing | States, companies, markets, religions with a canon, science | `02_meta_entities.md` 2.2 and section 3: unsolved |
+| Institutions to machine models | Trained model | Model weights, copied exactly | Not settled | `02_meta_entities.md` 5.2 asks the question |
+
+Three regularities in this table (my reading):
+
+1. Each step adds a store of information that lasts longer than its carriers, and from life upward a way to copy it. Ideas need the two stores in rows 4 and 5.
+2. Support runs downward. An idea needs minds, minds need bodies, bodies need energy and matter. This is the "supported framework" in the owner's words, and `P_min` is the quantity that states it.
+3. Control runs upward and downward. The lower level does not fix which higher entity it carries (`02_meta_entities.md` 2.1), and the higher entity changes how the lower units act (explanation F).
+
+### Relation to the five-part form (my reading)
+
+The form has one grouping step (`S[i, group]`). A ladder needs grouping maps in a sequence, `S1`, `S2`, and so on, where the groups of one map are the nodes of the next. Two things are then missing from the form:
+
+- a support link: an entity at level `n` stays alive only while its units at level `n-1` keep their throughput above `P_min`;
+- a closure check per level (explanation F), to decide if a group is an entity or only a label.
+
+### What we might do (options, none started)
+
+| Option | What it is | Cost | Reply word |
+|---|---|---|---|
+| 1. Support map for one entity | Take one meta-entity that the theory already treats (a religion, `02_meta_entities.md` 3.1) and write its full support chain: each lower level it needs, the store at each level, and the removal test at each level | About 1 hour, paper only | "support" |
+| 2. Stacked grouping in the form | Add levels and the support link to the five-part form, with a toy check of two stacked maps | About 1 hour | "stack" |
+| 3. Closure check on a toy | Build a small simulated system with two levels and measure if the upper level predicts itself (Rosas's test), to learn what the check needs as data | About 2 hours | "closure" |
+| 4. Read the six sources in full | Full-text read of Rosas, Flack, Krakauer, Szathmáry, Pattee and Anderson, with a summary of each as for the network dynamics paper | About 2 hours | "read" |
+
+My recommendation: option 1 first, because it uses pages the theory already has and shows at once where the ladder has no content.
+
+Limits: the ladder table and the three regularities are my synthesis. No source I found derives one level from the level below, except physics to chemistry. Explanations C and E rest on memory or on secondary summaries.
