@@ -1001,3 +1001,62 @@ Two readings follow. First, these writers supply state variables and causes, and
 My recommendation: design 1 first. It tests the one new claim of this section, it needs only start and end dates, and its result is clear in both directions.
 
 Limits: the substrate hypothesis is mine. The table of writers rests on summaries. I did not confirm that any of the data sets can be downloaded.
+
+## Gaps and inconsistencies, and fixes to the level ladder (2026-12-23)
+
+Owner's words, verbatim: "yes please fix the thigns missing int he laddrs etc. we're also working on identfy gap/inconsistencies, etc."
+
+### First finding: my recent sections did not use the audits that already exist
+
+Before this section I had not read three documents in this repo that already judge parts of what I proposed. They are untracked files and I did not write them. I searched `docs` for single terms and did not search for earlier audits of the same ideas. That was my error.
+
+| Existing document | What it already says | Effect on my sections above |
+|---|---|---|
+| `docs/experiments/falsifiability_audit_2026-06-17.md` | The claim "auto-causal density predicts persistence beyond a size baseline" fails four ways: a pass relabels known results; no system has enough cases; the measures are not one quantity; and it is circular, because "the framework defines active persistence as ρ_ac > 0". It already cites the constant risk of companies (Daepp 2015) | My statement "the simplest correct test object is the lifetime" is too strong. Design 3 ("state now, survival later") is close to the claim this audit withdrew |
+| `docs/research/self_application_ladder.md` and the same audit | A different ladder already exists: levels of self-application, with a claim that mechanical structure falls and computational depth rises with level. The audit found it "not cleanly falsifiable as stated", and already false under scale as the coordinate ("galaxies and crystals are large and maximally mechanical") | My ladder has the same name and a different content. From here on I call mine the **support ladder**. It makes no claim about mechanical structure by level |
+| `docs/research/deep_analysis_universality_2026-07-05.md` and `docs/research/universality_gap_analysis_2026-06-10.md` | The program's target is now a "reach map" `β(domain)`. The gate is the Keystone pre-registration (K1). "The mass tensor M_ij has no operationalization at all in the research layer". M "is still defined three non-identical ways" (K4) | My plan to use the mass tensor as the measure of size for couplers rests on an object with no working definition. See fix 3 |
+
+Sorted, for the sections I wrote today:
+
+- **Worth keeping:** the survey of latent-space research; the six explanations of variety; the support chain for a religion and the company comparison (both only restate theory pages); the four tensor checks (they are properties of linear systems and claim nothing about the world); the rules for honest tests after the fact.
+- **My error:** proposing the persistence tests without the audit; the name "ladder"; the next step on the mass tensor as if `M_ij` were defined.
+- **Not sure:** the substrate hypothesis for the Lindy effect. It differs from the withdrawn claim, because it compares the shape of risk between two kinds of entity and uses no `ρ_ac`. But two of the audit's objections may apply: a pass could relabel a known result (the Lindy effect for ideas is an old claim), and the toy above shows that lifetimes alone cannot separate strengthening from selection. I now rate design 1 as a description of data, not a test of Epimechanics.
+
+Where this work sits against the existing plan: none of it is on the critical path named there (K1 to K3). It is representation work for the owner's forecasting goal. It could later supply a non-physical domain for a `β` column (K3). I have not checked that fit.
+
+### Inconsistencies found inside the theory pages
+
+| Item | Where | The conflict | Kind |
+|---|---|---|---|
+| 1. Sign of an interaction | `01_generalized_mechanics.md` section 5b against `02_5_entity_interaction.md:130-140` | Section 5b says the component labels "are a coordinate choice". The interaction table gives each type a sign per entity with no formula. Check 1 above shows single signs reverse under a change of axes | Gap: the table needs a definition that does not depend on axes |
+| 2. Mass and assembly index | `01_generalized_mechanics.md:308` and `:312` | Line 308 gives a lower bound, `M ≥ f(AI)`. Four lines later the text says "Epimechanics predicts M ∝ AI" | Inconsistency: a bound and a proportion are different claims |
+| 3. Unit of `P_min` | `02_5_entity_interaction.md:80-89` against `cross_level_tracing.md` | The `P_min` table uses energy for a cell, money for a firm and a head count for a language. `cross_level_tracing.md` warns that "Forced Joule-equivalence at higher levels ... obscures rather than clarifies" | Gap: no common unit, so a support link between levels has no stated size. Same family as the existing gap G2 |
+| 4. Persistence and its test | `02_5_entity_interaction.md:66-72` | An entity exists when `ρ_ac > 0` and repair is at least decay. The audit already notes this makes "ρ_ac predicts persistence" true by construction | Already recorded in the audit. Listed so that it stays visible here |
+| 5. Three substrates and the levels below them | `02_meta_entities.md` 2.1 to 2.3 | The three substrates are defined for meta-entities only. The genome and one organism's learned belief are stores of the same kind and have no place in the list | Gap, not a conflict |
+| 6. Status of the higher levels | `cross_level_tracing.md` status table against `applications/companies_as_entities.md:127` | The table says psychology to institutions is "Unsolved". The company page states a coherence condition `λ_min(Γ) > κ_c` as if it were established, with no derivation | Tension: the condition is a hypothesis and the page does not label it |
+
+I changed none of these pages. Each is the owner's text.
+
+### Fixes to the support ladder
+
+**Fix 1: it is a graph, not a line.** Entities are nodes. Two link types: "part of" (the grouping map `S`) and "supported by" (a coupler block). An entity can have several supporters in different layers.
+
+**Fix 2: a store can be lost for good.** I added a survival threshold of 0.05 to the two stores in the support toy.
+
+| Time with no people | Records left | After people return |
+|---|---|---|
+| 50 | 0.58 | Pattern and records rebuilt in full |
+| 200 | 0.13 | Rebuilt in full |
+| 300 | 0 (fell below the threshold) | Pattern 0, records 0. People live on without it |
+| 500 | 0 | Same |
+
+With a threshold the toy has a point of no return. Without one, the earlier run rebuilt the pattern from 0.6% of the records, which was an artifact.
+
+**Fix 3: the coupler split under a change of units.** With a measure of size `M` on the state space that changes together with the axes, the sizes of the reciprocal and antagonistic parts stay the same under 500 general changes of axes (largest change 2e-8). But the sizes depend on which `M` is used (1.19 and 0.80 with one `M`; 1.03 and 0.53 with the identity). So the split is well defined only after `M` is fixed. This is the existing gap K4 again, reached from a second direction: the sign of a relationship has no meaning until the mass tensor has a working definition.
+
+**Still missing from the support ladder:**
+
+- A size for a support link between levels (item 3 above).
+- A place for the genome and for individual belief in the list of substrates (item 5).
+- Any measure for the idea, record and people levels of a religion.
+- A check on real cases. None is planned, because of the audit above.
