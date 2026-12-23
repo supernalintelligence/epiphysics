@@ -151,6 +151,8 @@ export const otherResults = [
   { title: 'Separate questions recovered the missing evidence, at a larger reading budget', href: '/experiments/results/2026-11-26-retrieval-probe' },
   { title: 'A delivery protocol ready to test', href: '/experiments/results/2026-11-26-dated-delivery-preparation' },
   { title: 'One real delivery, checked against its source', href: '/experiments/results/2026-11-26-first-dated-delivery' },
+  { title: 'TP Bridge Report: Instrumentation, Results, and Readiness', href: '/experiments/tp_bridge_report' },
+  { title: 'Public Validation Report: TP Bridge Experimental Progress', href: '/experiments/tp_bridge_public_validation_report' },
 ];
 
 export const tests = [

@@ -49,7 +49,7 @@ Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables grea
 | Grow | Levels | Groups become the dots of the next level | `02_5_entity_interaction.md` 5 (lines 246-290); `02_meta_entities.md` 1.2 (lines 78-84) |
 | Grow | People, records, ideas | Switch each layer of a religion off | `02_meta_entities.md` 2, 3.1 (lines 108-144, 201-219) |
 | Test | Status | Which level transitions are established | `cross_level_tracing.md` (lines 90-97) |
-| Test | What would count against it | Tests named by the pages, and published results | `cross_level_tracing.md` (lines 100-106); `01c_thermodynamic_emergence_of_life.md` 7 (line 308); `persistence_reversal.md`; `research-progress.json`; `docs/experiments/results/` |
+| Test | What would count against it | Tests named by the pages, and published results | `cross_level_tracing.md` (lines 100-106); `01c_thermodynamic_emergence_of_life.md` 7 (line 308); `persistence_reversal.md` (line 104); `research-progress.json`; `docs/experiments/results/` |
 
 ## Rules for the page
 

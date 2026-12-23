@@ -9,7 +9,7 @@ const doc = (href: string) => fs.readFileSync(path.join(process.cwd(), 'docs', `
 beforeAll(() => {
   const observer = class { observe() {} disconnect() {} unobserve() {} };
   Object.assign(window, { IntersectionObserver: observer, ResizeObserver: observer });
-  // Reduced motion settles each change at once, so the page's own drawing code runs without waiting for frames.
+  // Reduced motion settles each change at once, so the models step without waiting for frames. Drawing itself is not covered.
   window.matchMedia = jest.fn().mockReturnValue({ matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn() });
   jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as CanvasRenderingContext2D);
 });

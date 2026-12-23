@@ -236,7 +236,7 @@ export const SURVIVAL = .6;
 export function supplyModel(): Model {
   const mine = disc(44, .5, -.72), theirs = disc(44, .5, .72), minePairs = near(mine, .17), theirPairs = near(theirs, .17);
   let own = 1, share = 0, cut = 0, flow = 0; const total = trace(), inner = trace();
-  const available = () => own + (cut ? 0 : share);
+  const available = () => Math.round((own + (cut ? 0 : share)) * 100) / 100; // Whole percent, as the readout shows it.
   return {
     step(c) {
       share = c.imports ?? .7; cut = c.cut ?? 0;

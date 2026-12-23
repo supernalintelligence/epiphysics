@@ -22,12 +22,14 @@ export default function StoryStage({ id, controls, run, acted, paused }: { id: M
   useEffect(() => { live.current = { controls, paused }; });
   useEffect(() => { model.current = models[id](); model.current.step(live.current.controls); setShown(view(model.current)); }, [id, run]);
   useEffect(() => { wake.current(true); }, [id, run, controls, paused]);
-  // Scrolling stays silent. A control the reader used is announced once, after the model has responded.
+  // Scrolling stays silent. A control is announced soon after use, and again if the outcome has changed by 6 seconds.
+  const heard = useRef(0);
   useEffect(() => {
-    if (!acted) return;
-    const timer = setTimeout(() => setSpoken(model.current?.readout() ?? ''), 1500);
-    return () => clearTimeout(timer);
-  }, [acted]);
+    if (acted === heard.current) return;
+    heard.current = acted;
+    const timers = [1500, 6000].map(ms => setTimeout(() => setSpoken(model.current?.readout() ?? ''), ms));
+    return () => timers.forEach(t => clearTimeout(t));
+  }, [acted, id]);
 
   useEffect(() => {
     const el = canvas.current, ctx = el?.getContext('2d');
