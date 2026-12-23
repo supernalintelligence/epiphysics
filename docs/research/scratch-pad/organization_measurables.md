@@ -538,3 +538,53 @@ Evidence in the paper: simulations of four models (chemical reactions, populatio
 Limits the authors state: "further work is needed to generalize our approach to non-stationary phenomena and to dynamical processes that cannot be cast in the form of equation (1)". They name threshold models as not covered.
 
 For this project (my reading): the paper offers a way to classify one interaction layer by measurement when its rule is unknown. It has one layer, one number per node, pairwise links only and no survival condition, and it assumes a steady state, which a country does not have. Nothing here has been applied.
+
+## Research on high-level concepts found in learned latent spaces (2026-12-23)
+
+Owner's words, verbatim: "what is the research abou tth ehigh level concepts that get determined/found in latent space research. can you find/addtress/consoidate all of these because they are related"
+
+My reading: gather the research on high-level concepts that appear inside learned models, state what the lines have in common, and tie them to the five-part form above.
+
+Basis: for each paper marked "checked" I confirmed the title, authors and venue by search on 2026-12-23 and read the abstract or a search excerpt. I did not read the full text of any of them in this session. The one-line descriptions come from those abstracts and from my prior knowledge. Entries marked "repo" are already cited on a page in this repo. Entries marked "not checked" come from memory only.
+
+### The eight lines of research
+
+| Line | Claim in one sentence | Sources |
+|---|---|---|
+| 1. Concepts as directions | A concept is a direction in the activation space of a model, and adding that direction changes the output in the matching way. | Kim et al., TCAV, ICML 2018 (checked). Park, Choe, Veitch, "The Linear Representation Hypothesis and the Geometry of Large Language Models", arXiv:2311.03658 (checked). Park et al., "The Geometry of Categorical and Hierarchical Concepts in Large Language Models", arXiv:2406.01506 (checked) |
+| 2. Superposition and sparse dictionaries | A model holds more concepts than it has dimensions by overlapping them, and a sparse dictionary can separate them again. | Elhage et al., "Toy Models of Superposition", 2022. Bricken et al., "Towards Monosemanticity", 2023. Templeton et al., "Scaling Monosemanticity", 2024 (titles checked) |
+| 3. World state that appears without labels | A model trained only to predict the next item holds the state of the world that produced the items. | Li et al., "Emergent World Representations", arXiv:2210.13382 (checked). Gurnee and Tegmark, "Language Models Represent Space and Time", arXiv:2310.02207 (checked). McGrath et al., "Acquisition of chess knowledge in AlphaZero", PNAS 2022 (checked) |
+| 4. Agreement between different models | Different models, trained on different data types, measure distance between items in ways that become more alike as the models grow. | Huh, Cheung, Wang, Isola, "The Platonic Representation Hypothesis", ICML 2024, arXiv:2405.07987 (abstract read) |
+| 5. Prediction in latent space | A model that predicts its own representation of the future, and does not predict raw data, is pushed to keep the predictable structure and drop the rest. | LeCun, "A Path Towards Autonomous Machine Intelligence", 2022 (checked). Assran et al., V-JEPA 2, arXiv:2506.09985 (title checked) |
+| 6. Discovery of physical variables | A network with a narrow middle layer, trained on measurements, recovers variables that physicists already use, and can count how many variables a system has. | Iten et al., "Discovering physical concepts with neural networks", Phys. Rev. Lett. 124, 010508 (2020) (checked). Chen et al., "Automated discovery of fundamental variables hidden in experimental data", Nat. Comput. Sci. 2, 433 (2022) (checked). SINDy, Lagrangian and Hamiltonian networks (repo: `causal_representation_learning_connection.md`) |
+| 7. Limits on uniqueness | Without added assumptions or interventions, data alone does not fix one set of variables. | Locatello et al. 2019 and Ahuja et al. 2023 (repo: `docs/research/meta-representational-systems.md:96`). Schölkopf et al., "Toward Causal Representation Learning", 2021 (repo) |
+| 8. Coarse variables that keep causal power | A high-level variable is valid when interventions on it agree with interventions on the detail below it, and it can carry more causal information than the detail. | Rubenstein et al. 2017 (repo: `meta-representational-systems.md`). Geiger et al., "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability" (title checked). Hoel et al. 2013 and Wilson 1971 (repo: `docs/theory/00_prelude.md:264`). Zhang et al., "Neural Information Squeezer for Causal Emergence", Entropy 25(1), 26 (checked) |
+
+Not checked: Wentworth's "natural abstraction hypothesis" (web essays, not a journal paper) states line 4 as a claim about the world and not about models.
+
+### What the lines have in common
+
+All eight ask the same three questions about a system with much detail:
+
+1. Which coarse variables exist? Lines 1, 2, 3 and 6 find them in a trained model.
+2. Are they unique? Line 4 gives evidence that they converge. Line 7 proves that they are not unique without assumptions. The two do not conflict: line 4 measures distances between items, and line 7 concerns the choice of axes.
+3. Do they keep predictive and causal power? Lines 5 and 8 give the tests.
+
+### Where the repo already has this
+
+- Lines 6, 7 and 8 are covered: `docs/research/meta-representational-systems.md` ("Learning better representations"), `docs/research/scratch-pad/causal_representation_learning_connection.md`, `docs/research/representation_derivation_problem.md`, `docs/research/scratch-pad/brainstorms/HANDOFF_epimechanics_ml_bridge.md` (sections 3.5 and 6), and the criterion `EI(macro) > EI(micro)` in `docs/research/predictive_representation_dynamics.md`.
+- Line 4 has one table row (`docs/research/scratch-pad/VALIDATION_WORKFLOW_DESIGN.md:61`).
+- Lines 1, 2, 3 and 5 are on no page. A search of `docs` on 2026-12-23 found no hit for "sparse autoencoder", "monosemantic", "linear representation", "Othello" or "concept activation", and "JEPA" only in this note.
+
+### Relation to the five-part form (my reading, not tested)
+
+| Research line | Part of the form | Relation |
+|---|---|---|
+| 1. Concepts as directions | Part 4, grouping maps | One column of `S[i, group]` is a direction in the space of node states. "Christians" as a group is a concept direction in this sense. |
+| 2. Superposition | Part 4, fractional and overlapping membership | More groups than dimensions, with overlap, is the same structure as overlapping rows of `S`. |
+| 4 and 7. Agreement and its limits | "No perfect ontology" | Line 7 supports the statement: many grouping maps fit the same data. Line 4 suggests that the relations between items can still agree across maps. |
+| 5. Prediction in latent space | Parts 4 and 5 together | A method to learn the grouping map and the update rule at the same time, from data. |
+| 8. Causal abstraction | Check on `S^T A S` | The numeric check above (aggregate dynamics against detailed dynamics) is a small instance of this test. |
+| 3 and 6. Emergent state and physical variables | Part 1, node state vectors | Evidence that a predictor recovers state variables it was not given. All of that evidence is on games, maps and small physical systems. |
+
+Limits: no source above treats countries, companies or belief groups. The step from "a model of board games holds the board" to "a model of society holds its groups" is not shown in any paper I found. The mapping table is my synthesis.
