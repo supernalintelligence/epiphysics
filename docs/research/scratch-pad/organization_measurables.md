@@ -1135,3 +1135,65 @@ Relation to this note (my reading): World3 models the physical layers (resources
 ### A simple way to start (proposal, not started)
 
 For two countries, make one table with three blocks and no combined score: throughput against need per layer, a cohesion measure, and a dynamic response to one shared shock per direction. State for each cell the series and its limits. The earlier sections of this note already list the series for the first block. The cohesion block has no agreed measure, and that is the first thing to settle.
+
+## Two-country table: United States and China, three blocks, no combined score (2026-12-23)
+
+Why this section exists: the owner asked how to state the "mass" of the US or of China, and then wrote "resume". I had recommended a table with three separate blocks. This is that table, as a first draft. It is descriptive. It contains no forecast and no test.
+
+Data read directly on 2026-12-23: World Bank open data (five series, 2007 to 2024) and Correlates of War, National Material Capabilities, version 6.0 (last year 2016). Survey figures come from search summaries and are marked.
+
+### Block 1: size, by four published measures
+
+| Measure | United States | China | China / US |
+|---|---|---|---|
+| Output at market exchange rates, 2024 | 29.30 trillion USD | 18.73 trillion USD | 0.64 |
+| Output at purchasing power parity, 2024 | 29.30 trillion | 38.24 trillion | 1.31 |
+| Population, 2024 | 340 million | 1,409 million | 4.14 |
+| Output per person, 2024 | 86,170 USD | 13,293 USD | 0.15 |
+| Beckley's measure: output times output per person, 2024 | | | 0.10 |
+| Composite Index of National Capability, 2016 (share of world) | 0.133 | 0.231 | 1.73 |
+
+Parts of the composite index in 2016: military spending 604 against 145 billion USD; military personnel 1.38 against 2.33 million; iron and steel 78 against 808 million tonnes; primary energy 3.29 against 5.68 million (thousand tonnes of coal equivalent).
+
+Finding: the ratio of China to the US runs from 0.10 to 1.73 across published measures of size. The measures disagree on which country is larger. So "the mass of China" cannot be read from any one of them, and the choice of measure decides the answer. This is the direction problem of the section above, in numbers.
+
+Quirk in the file: the urban population of the US changes from 75 million (2000) to 198 million (2016). That is a change of definition in the data set, and I did not use the column.
+
+### Block 2: response to two shared shocks
+
+Real output growth, percent per year (World Bank):
+
+| | 2007 | 2008 | 2009 | 2010 | 2018 | 2019 | 2020 | 2021 |
+|---|---|---|---|---|---|---|---|---|
+| United States | 2.0 | 0.1 | -2.6 | 2.7 | 3.0 | 2.6 | -2.1 | 6.2 |
+| China | 14.2 | 9.7 | 9.4 | 10.6 | 6.8 | 6.1 | 2.3 | 8.6 |
+
+Change in growth against the mean of the two years before:
+
+| Shock year | United States | China |
+|---|---|---|
+| 2009 | -3.6 points | -2.5 points |
+| 2020 | -4.9 points | -4.1 points |
+
+What this shows and does not show: the two countries moved by similar amounts in both years. That is not a measure of mass. The push was not the same on each (the 2008 crisis began in the US; the 2020 measures differed), each state answered with its own policy, and the response is coupling times force divided by mass, so one number cannot separate them. For 2009 the US "before" years already include the start of the crisis. I record the numbers only to show what a dynamic measure would need: a push of known and equal size.
+
+### Block 3: cohesion
+
+I found no measure that is comparable between the two countries.
+
+- World Values Survey, wave 7: about 64 to 65% in China (2018) chose "most people can be trusted" (search summary). I did not find the US figure from the same survey.
+- A Pew survey of February 2025 gives 55% for the US. It is a different survey and cannot be set beside the first.
+- Not found in this session: the polarization scores of the V-Dem project and the cohesion indicators of the Fragile States Index.
+- A survey answer is a stated belief. Whether stated trust means the same in both countries is a known question that I have not checked.
+
+So the cohesion block is empty. This is the main gap for any statement about "energy with or without cohesion".
+
+### What the table says about method
+
+1. Size has no agreed measure, and the published ones differ by a factor of 17 in the ratio.
+2. A dynamic measure of mass needs a controlled push, and history gives none.
+3. Cohesion has no comparable series in what I found.
+
+Each of the three blocks therefore ends in a definition problem and not in a number. That matches the existing gap analysis (no working definition of the mass tensor, no common unit).
+
+Limits: two shocks, one output series, one year for the composite index, and summaries only for the surveys.
