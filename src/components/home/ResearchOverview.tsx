@@ -44,14 +44,14 @@ export default function ResearchOverview() {
       <ol className={s.glance} aria-label="How to use this page">
         <li>Read what happens at each step, from Monday to the next week.</li>
         <li>Press Next step to move on, or pick any step by name.</li>
-        <li>Watch the dots. They stand for the same facts all the way through. Only the grouping changes.</li>
+        <li>Compare the two sides of the picture. A is on the left, and B is on the right.</li>
       </ol>
     </section>
     <section className={s.presentation}>
       <div className={s.steps} role="group" aria-label="Steps in the example">{researchStages.map((item, i) => <button className={s.step} key={item.id} aria-pressed={stage === i} onClick={() => select(i)}>{i + 1}. {item.label}</button>)}</div>
       <div className={s.presentationGrid}>
-        <div aria-live="polite"><p className={s.eyebrow}>Step {stage + 1} of {researchStages.length}</p><h2>{researchStages[stage].title}</h2><p className={s.lead}>{researchStages[stage].example}</p><h3>Why this step matters</h3><p className={s.intro}>{researchStages[stage].description}</p><p className={s.intro}>{notes[stage]}</p></div>
-        <div className={s.visual}><div className={s.canvas}><RepresentationLattice stage={stage} /></div><p className={s.caption}>{researchStages[stage].dots} The picture is an illustration, not measured data.</p></div>
+        <div aria-live="polite"><p className={s.eyebrow}>Step {stage + 1} of {researchStages.length}</p><h2>{researchStages[stage].title}</h2><p className={s.lead}>{researchStages[stage].example}</p><h3>In a real test</h3><p className={s.intro}>{researchStages[stage].description}</p><p className={s.intro}>{notes[stage]}</p></div>
+        <div className={s.visual}><div className={s.canvas}><RepresentationLattice stage={stage} /></div>{researchStages[stage].reads && <dl className={s.reads}>{(['a', 'b'] as const).map(side => <div key={side}><dt>{side.toUpperCase()}</dt><dd>{researchStages[stage].reads?.[side]}</dd></div>)}</dl>}<p className={s.caption}>{researchStages[stage].dots} The picture is an illustration, not measured data.</p></div>
       </div>
       <div className={s.actions}><button className={s.secondary} disabled={stage === 0} onClick={() => select(stage - 1)}>Previous</button>{stage < 4 ? <button className={s.primary} onClick={() => select(stage + 1)}>Next step</button> : <Link className={s.primary} href="/observatory">See a worked forecast record</Link>}<button className={s.secondary} onClick={share}>Copy step link</button><span className={s.fine} role="status">{message}</span></div>
     </section>

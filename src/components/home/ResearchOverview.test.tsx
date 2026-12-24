@@ -21,8 +21,10 @@ it('steps through the example with the buttons and the step names, and moves the
     expect(screen.getByText(new RegExp(researchStages[i].dots))).toHaveTextContent('illustration, not measured data');
     expect(screen.getByTestId('lattice')).toHaveAttribute('data-stage', String(i));
   };
-  at(0); expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
+  at(0); expect(screen.queryByText('70% chance it ships')).not.toBeInTheDocument(); expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
   fireEvent.click(screen.getByRole('button', { name: 'Next step' })); at(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Next step' })); at(2);
+  expect(screen.getByText('70% chance it ships')).toBeInTheDocument(); expect(screen.getByText('40% chance it ships')).toBeInTheDocument();
   fireEvent.click(within(screen.getByRole('group', { name: 'Steps in the example' })).getByRole('button', { name: '5. Revise' })); at(4);
   expect(screen.queryByRole('button', { name: 'Next step' })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Previous' })); at(3);

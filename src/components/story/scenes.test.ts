@@ -37,6 +37,21 @@ describe('each scene computes the outcome its line describes', () => {
     expect(lit(5, 0, 88)).toBeLessThan(20); expect(lit(78, 0, 88)).toBe(88);
     [[88, 130], [136, 178], [178, 213]].forEach(([a, b]) => expect(lit(frames.length - 1, a, b)).toBeGreaterThan(lit(84, a, b) * 3));
   });
+  it('molecules: a label that changes sides gets a new id, so it fades and never jumps', () => {
+    [scenes.polymerase, scenes.ribosome].forEach(make => {
+      const { frames } = record(make, 160, false);
+      frames.slice(1).forEach((f, n) => f.labels.forEach(l => {
+        const before = frames[n].labels.find(o => (o.id ?? o.text) === (l.id ?? l.text));
+        if (before) expect(Math.abs(before.x - l.x)).toBeLessThan(.1);
+      }));
+    });
+  });
+  it('ribosome: in the cell, new RNA leaves the DNA and new proteins leave a ribosome', () => {
+    const { frames } = record(scenes.ribosome, 160, false), middle = (n: number, a: number, size: number) => { const d = frames[n].dots.slice(a, a + size); return { x: d.reduce((s, p) => s + p.x, 0) / size, y: d.reduce((s, p) => s + p.y, 0) / size }; };
+    const rna = middle(84, 88 + 12, 6), protein = middle(84, 178 + 10, 5), ribosome = middle(84, 136, 6);
+    expect(Math.hypot(rna.x, rna.y)).toBeLessThan(.05);
+    expect(Math.hypot(protein.x - ribosome.x, protein.y - ribosome.y)).toBeLessThan(.08);
+  });
   it('cell: holds while repair keeps up and is gone after it falls behind', () => {
     [1, 2, 3, 4, 11].forEach(seed => {
       expect(play(scenes.cell(seed), ticksOf('cell'), .48).value!()).toBeGreaterThan(.6);

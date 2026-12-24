@@ -65,7 +65,7 @@ it('lists the source and status of every scene, the caveats, the open tests and 
 
 it('cites lines that say what each scene shows', () => {
   const says: Record<string, RegExp> = {
-    atom: /Ionize an atom; the proton is fine/, molecule: /Break a bond; the atoms survive/, flame: /heat/, polymerase: /DNA copying, protein synthesis/, ribosome: /replication produces new copies of the metabolic machinery/, cell: /entity dissolves/,
+    atom: /Ionize an atom; the proton is fine/, molecule: /Break a bond; the atoms survive/, flame: /heat/, polymerase: /Cell \(DNA \$\\to\$ protein \$\\to\$ maintenance\)/, ribosome: /protein synthesis[^]*replication produces new copies of the metabolic machinery/, cell: /entity dissolves/,
     heredity: /heredit|template|cop(y|ies)/i, body: /Most cells are replaced/, company: /persists[^]*no knowledge management will fail when key people leave/, country: /imports it cheaper[^]*not an argument against trade/,
     religion: /practitioners[^]*textual canons[^]*narratives, rituals/, levels: /levels nest/, energy: /Galaxies \(Milky Way\)[^]*Modern human society[^]*crude metric/, known: /Correlates exist[^]*Unsolved/,
   };

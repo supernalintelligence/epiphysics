@@ -51,7 +51,7 @@ Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables grea
 
 | Existing | What it does | Decision |
 |---|---|---|
-| `src/components/home/RepresentationLattice.tsx` | Canvas of dots with stable identity that regroup by stage | Extend the pattern: same drawing rules, pause, reduced motion. A new component, because its five shapes are fixed and hold no model |
+| `src/components/home/RepresentationLattice.tsx` | Canvas of dots with stable identity that regroup by stage | Extend the pattern: same drawing rules, reduced motion. A new component, because its five shapes are fixed and hold no model |
 | `src/components/home/ResearchExperience.module.css` | Colors, type and buttons of the research pages | Reuse |
 | `/overview` | Five steps of the test method | Extended 2026-12-24: holds the example that was on the home page, with a guide |
 | `/research-map` | Claims and evidence | Link to it |
@@ -69,7 +69,7 @@ Lines and links live in `src/components/story/script.ts`. Each scene is computed
 | Assemble | Atom | Electrons are stripped, the protons stay | `persistence_reversal.md` 49 |
 | Assemble | Molecule | Bonds break, the atoms drift off whole | `persistence_reversal.md` 50 |
 | Assemble | Flame | A candle burns down and goes out | `01_5_causors.md` 117-133 |
-| Assemble | RNA polymerase | It opens the DNA, moves along it and links loose units into RNA | Owner's request, 2026-12-24. `01_5_causors.md` 285 names DNA copying and protein synthesis |
+| Assemble | RNA polymerase | It opens the DNA, moves along it and links loose units into RNA | Owner's request, 2026-12-24. `persistence_reversal.md` 83 has the general path, DNA to protein to maintenance |
 | Assemble | Ribosome | It builds a protein from the RNA, then a cell fills with more RNA, ribosomes and proteins | `01_5_causors.md` 285 |
 | Survive | Cell | Repair keeps pace with wear, then falls behind | `02_5_entity_interaction.md` 66-91 |
 | Survive | Heredity | One double strand becomes two, and gains add up | `01c_thermodynamic_emergence_of_life.md` 183-200 |
@@ -83,7 +83,8 @@ Lines and links live in `src/components/story/script.ts`. Each scene is computed
 
 ## Rules for the page
 
-- Each model computes its result in the browser. The page calls them illustrations. The atom, molecule, religion and level scenes are drawings with no outcome to compute.
+- Each model computes its result in the browser. The page calls them illustrations. The atom, molecule, RNA polymerase, ribosome, religion and level scenes are drawings with no outcome to compute.
+- The RNA polymerase and ribosome scenes aren't to scale: a real protein needs three units of RNA for each of its own. No page in `docs/` names either molecule. RNA polymerase is the owner's request, and both are standard biology.
 - Only the energy rate density chart shows measured values. It carries the caveat from its source.
 - Status, sources, caveats and open tests sit in one closed list at the end of the story.
 - All text is in the HTML without scripts. Reduced motion removes drift and easing.

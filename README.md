@@ -6,7 +6,7 @@ Epimechanics proposes a mathematical language for how representations change. Ep
 
 ## Start here
 
-- [Five-step introduction](https://epiphysics.xyz/overview): observe, represent, predict, evaluate, revise.
+- [Five-step example](https://epiphysics.xyz/overview): observe, represent, predict, evaluate, revise.
 - [Synthetic worked example](https://epiphysics.xyz/observatory): inspect a forecast and its event trail. Publication follows the site's deployment.
 - [Build plan and component roadmap](docs/planning/2026-11-24-recursive-observatory.md).
 - [Recursive systems research program](docs/research/recursive-research-program.md).

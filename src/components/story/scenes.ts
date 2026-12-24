@@ -12,7 +12,8 @@ export const SURVIVAL = .6;
 export type Tone = 'field' | 'base' | 'mark' | 'body';
 export type Dot = { x: number; y: number; r: number; tone: Tone; alpha: number; soft?: number };
 export type Edge = { a: number; b: number; alpha: number };
-export type Label = { x: number; y: number; text: string; strong?: boolean };
+/** A label is known by its `id`, or else its text. One that moves to another place gets a new id, so it fades there and never jumps. */
+export type Label = { x: number; y: number; text: string; strong?: boolean; id?: string };
 /** `soft` is how far particles spread around their dot, so solid shapes blend and separate things stay apart. A dot's own value wins. */
 export type Frame = { dots: Dot[]; edges: Edge[]; labels: Label[]; soft?: number };
 type Point = { x: number; y: number };
@@ -163,19 +164,19 @@ export function polymerase(): Simulation {
         if (i && made > i) edges.push({ a: RNA + i - 1, b: RNA + i, alpha: .8 });
       }
       jaws.forEach((p, i) => { dots[BUILDER + i] = { x: at + p.x, y: level + p.y, r: 3, tone: 'body', alpha: .8, soft: .06 }; });
-      const labels: Label[] = [{ x: at, y: level + .63, text: 'RNA polymerase' }, { x: (at > 0 ? -1.4 : 1.4) * narrow, y: level + .32, text: 'DNA' }];
+      const labels: Label[] = [{ x: at, y: level + .63, text: 'RNA polymerase' }, { x: (at > 0 ? -1.4 : 1.4) * narrow, y: level + .32, text: 'DNA', id: at > 0 ? 'DNA left' : 'DNA right' }];
       if (along > .3) labels.push({ x: at - .55 * narrow, y: level - .98, text: 'RNA' });
       return { dots, edges, labels, soft: .02 };
     },
   };
 }
 
-/** A ribosome reads the RNA and builds a protein. Then, inside a cell, each kind of molecule helps make more of the others. */
+/** A ribosome reads the RNA and builds a protein. Then, inside a cell, RNA leaves the DNA and ribosomes release proteins. */
 export function ribosome(): Simulation {
   const large = fill(52, (x, y) => Math.hypot(x / .46, y / .36) < 1, [-.46, .46, -.12, .36], 17), small = fill(28, (x, y) => Math.hypot(x / .4, y / .17) < 1, [-.4, .4, -.17, .17], 19);
   const loose = fill(88, (x, y) => Math.abs(y + .3) > .4, [-1.6, 1.6, -.95, .95], 31), SETS = 7; let t = 0;
   const spots = fill(SETS * 3, (x, y) => Math.hypot(x, y / .92) < .8 && (Math.abs(x) > .46 || Math.abs(y) > .22), [-.8, .8, -.75, .75], 37);
-  const born = (k: number) => k < 2 ? 1 : ease((t - .56 - (k - 2) * .07) / .08);
+  const born = (k: number, kind = 0) => k < 2 ? 1 : ease((t - .56 - (k - 2) * .07 - kind * .02) / .08);
   return {
     step(now) { t = now; },
     frame(tall) {
@@ -193,15 +194,15 @@ export function ribosome(): Simulation {
           dots[i] = { x: at + out * (.27 * Math.sin(i * .61) + .1 * Math.sin(i * .23)), y: level + .12 + up * (1 - out) + out * (.98 + .24 * Math.cos(i * .47)), r: 3.2, tone: 'base', alpha: 1 };
           if (i && back > 0) edges.push({ a: i - 1, b: i, alpha: .6 });
         }
-        labels.push({ x: at + .72 * (at > 0 ? -1 : 1), y: level + .3, text: 'Ribosome' }, { x: (at > 0 ? -1.35 : 1.35) * narrow, y: level - .18, text: 'RNA' });
+        labels.push({ x: at + .72 * (at > 0 ? -1 : 1), y: level + .3, text: 'Ribosome', id: at > 0 ? 'Ribosome left' : 'Ribosome right' }, { x: (at > 0 ? -1.35 : 1.35) * narrow, y: level - .18, text: 'RNA', id: at > 0 ? 'RNA left' : 'RNA right' });
         if (along > .35) labels.push({ x: at, y: level + 1.5, text: 'Protein' });
         return { dots, edges, labels, soft: .02 };
       }
       for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2; dots[i] = { x: Math.cos(a) * .97, y: Math.sin(a) * .9, r: 3, tone: 'base', alpha: .9 }; edges.push({ a: i, b: (i + 1) % 60, alpha: .5 }); }
       for (let i = 0; i < 28; i++) { const strand = i % 2 ? 1 : -1, k = Math.floor(i / 2) / 13, a = k * Math.PI * 3 + (strand > 0 ? Math.PI : 0) + t * 5; dots[60 + i] = { x: (k - .5) * .56, y: Math.cos(a) * .08, r: 2.8, tone: 'base', alpha: 1 }; if (i > 1) edges.push({ a: 58 + i, b: 60 + i, alpha: .5 }); }
       const place = (first: number, size: number, k: number, kind: number, tone: Tone, shape: (i: number) => Point) => {
-        // A new one starts beside an earlier one.
-        const b = born(k), to = spots[k * 3 + kind], from = spots[k % 2 * 3 + kind];
+        // RNA (0) starts at the DNA, a protein (2) at a ribosome, and a ribosome (1) at a protein that goes into it.
+        const b = born(k, kind), to = spots[k * 3 + kind], from = kind ? spots[k % 2 * 3 + 3 - kind] : { x: 0, y: 0 };
         for (let i = 0; i < size; i++) { const p = shape(i); dots[first + k * size + i] = { x: from.x + (to.x - from.x) * b + p.x, y: from.y + (to.y - from.y) * b + p.y, r: 3, tone, alpha: b }; }
       };
       for (let k = 0; k < SETS; k++) {
@@ -210,6 +211,8 @@ export function ribosome(): Simulation {
         place(BUILDER, 6, k, 1, 'body', i => ({ x: Math.cos(i * 2.4) * .05 * Math.sqrt(i / 2), y: Math.sin(i * 2.4) * .05 * Math.sqrt(i / 2) }));
         place(BUILDER + 42, 5, k, 2, 'base', i => ({ x: .045 * Math.sin(i * 2.2), y: .045 * Math.cos(i * 1.7) }));
       }
+      ['RNA', 'Ribosome', 'Protein'].forEach((text, kind) => labels.push({ x: spots[kind].x, y: spots[kind].y + (kind === 2 ? .1 : -.13), text, id: `${text} in a cell` }));
+      labels.push({ x: 0, y: -.19, text: 'DNA', id: 'DNA in a cell' });
       return { dots, edges, labels, soft: .022 };
     },
   };

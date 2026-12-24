@@ -2,25 +2,30 @@
 
 import { useEffect, useRef } from 'react';
 
-type Point = [number, number, number];
-const COUNT = 84;
+/** Where a dot sits: `side` is -1 for A, 1 for B and 0 for unsorted. x and y are offsets from the middle of that side. */
+type Place = { side: number; x: number; y: number };
+const COUNT = 84, HALF = COUNT / 2, RINGS = [1, 5, 12, 24];
 const noise = (i: number, j: number) => {
   const n = Math.sin(i * 17.13 + j * 41.79) * 43758.5453;
   return n - Math.floor(n) - .5;
 };
-const corners: Point[] = [[-.72, -.42, -.4], [.72, -.42, -.4], [0, .72, -.4], [0, 0, .8]];
-const shapes: Point[][] = Array.from({ length: 5 }, (_, stage) => Array.from({ length: COUNT }, (_, i): Point => {
-  const a = i / COUNT * Math.PI * 2;
-  const c = corners[Math.floor(i / 21)];
-  if (stage === 0) return [noise(i, 1) * 1.8, noise(i, 2) * 1.5, noise(i, 3) * 1.6];
-  if (stage === 1) return [c[0] + noise(i, 1) * .48, c[1] + noise(i, 2) * .48, c[2] + noise(i, 3) * .48];
-  if (stage === 2) return [(i % 21) / 14 - .72, Math.sin(i / 5) * .27 + (Math.floor(i / 21) - 1.5) * .32, noise(i, 1) * .7];
-  if (stage === 3) return [Math.cos(a) * .78, Math.sin(a) * .78, noise(i, 3) * .25];
-  const d = corners[i % 4];
-  return [d[0] * .75 + noise(i, 1) * .6, d[1] * .75 + noise(i, 2) * .6, d[2] * .75 + noise(i, 3) * .6];
+const scattered: Place[] = Array.from({ length: COUNT }, (_, i) => ({ side: noise(i, 4) * 2, x: noise(i, 1) * .6, y: noise(i, 2) * 2 }));
+/** A: rows that are easy to count. */
+const count: Place[] = Array.from({ length: HALF }, (_, i) => ({ side: -1, x: (i % 7 - 3) * .27, y: (2.5 - Math.floor(i / 7)) * .27 }));
+/** B: each dot waits on one dot closer to the middle. `links` holds that pair. */
+const links: [number, number][] = [];
+const web = (changed: boolean): Place[] => RINGS.flatMap((size, ring) => Array.from({ length: size }, (_, i) => {
+  const a = (i + .5) / size * Math.PI * 2, d = ring / 3 * (changed && ring && a < 1.3 ? 1.1 : .86);
+  return { side: 1, x: Math.cos(a) * d, y: Math.sin(a) * d };
 }));
+RINGS.forEach((size, ring) => {
+  const start = HALF + RINGS.slice(0, ring).reduce((s, n) => s + n, 0), inner = RINGS[ring - 1];
+  if (ring) for (let i = 0; i < size; i++) links.push([start + i, start - inner + Math.floor((i + .5) / size * inner)]);
+});
+const pair = [...count, ...web(false)], revised = [...count, ...web(true)];
+const shapes = [scattered, pair, pair, pair, revised];
 
-/** Original procedural geometry: stable point identities, changing proposed groupings. */
+/** One made-up team, described two ways: A counts, B links. The dots move only when the step changes. */
 export default function RepresentationLattice({ stage }: { stage: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef(stage);
@@ -32,10 +37,10 @@ export default function RepresentationLattice({ stage }: { stage: number }) {
     const ctx = el?.getContext('2d');
     if (!el || !ctx) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = true, frame = 0, last = 0, rotation = .2, width = 400, height = 400;
-    const positions = shapes[stageRef.current].map(p => [...p] as Point);
-    // Theme colours come from CSS variables; read them once and on theme change, not every frame.
-    const readColours = () => {
+    let frame = 0, last = 0, width = 400, height = 400;
+    const places = shapes[stageRef.current].map(p => ({ ...p })), shown = { linked: stageRef.current ? 1 : 0, a: 1 };
+    // Theme colors come from CSS variables; read them once and on theme change, not every frame.
+    const readColors = () => {
       const css = getComputedStyle(el);
       return {
         line: css.getPropertyValue('--lattice').trim() || '19,110,102',
@@ -43,40 +48,29 @@ export default function RepresentationLattice({ stage }: { stage: number }) {
         mark: css.getPropertyValue('--lattice-mark').trim() || '#cc654d',
       };
     };
-    let colours = readColours();
-    const schedule = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw); };
+    let colors = readColors();
+    const schedule = () => { if (!frame && !document.hidden) frame = requestAnimationFrame(draw); };
     const draw = (time: number) => {
       frame = 0;
-      if (!visible || document.hidden) return;
-      if (time - last < 32) { schedule(); return; }
-      const dt = Math.min((time - last) / 1000, .05); last = time;
-      const moving = !reduced.matches;
-      if (moving) rotation += dt * .12;
-      const target = shapes[stageRef.current];
-      for (let i = 0; i < COUNT; i++) for (let axis = 0; axis < 3; axis++) {
-        const delta = target[i][axis] - positions[i][axis];
-        positions[i][axis] += delta * (reduced.matches ? 1 : .08);
-      }
-      const scale = Math.min(width, height) * .35;
-      const points = positions.map(([x, y, z]) => {
-        const rx = x * Math.cos(rotation) + z * Math.sin(rotation);
-        const rz = z * Math.cos(rotation) - x * Math.sin(rotation);
-        return [width / 2 + rx * scale, height / 2 - y * scale, rz] as Point;
-      });
-      const { line, dot, mark } = colours;
+      const now = stageRef.current, target = shapes[now], step = reduced.matches ? 1 : 1 - Math.exp(-Math.min(time - last, 50) / 180); last = time;
+      let far = 0;
+      const toward = (from: number, to: number) => { const left = (to - from) * (1 - step); far = Math.max(far, Math.abs(left)); return to - left; };
+      places.forEach((p, i) => { p.side = toward(p.side, target[i].side); p.x = toward(p.x, target[i].x); p.y = toward(p.y, target[i].y); });
+      shown.linked = toward(shown.linked, now ? 1 : 0); shown.a = toward(shown.a, now === 3 ? .25 : 1);
+      const scale = Math.min(width / 5, height * .36);
+      const at = places.map(p => [width / 2 + p.side * width / 4 + p.x * scale, height / 2 - p.y * scale]);
       ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < COUNT; i++) for (let j = i + 1; j < COUNT; j++) {
-        const distance = Math.hypot(...positions[i].map((v, k) => v - positions[j][k]));
-        if (distance > .47) continue;
-        ctx.strokeStyle = `rgba(${line},${(.47 - distance) * .75})`;
-        ctx.lineWidth = .7;
-        ctx.beginPath(); ctx.moveTo(points[i][0], points[i][1]); ctx.lineTo(points[j][0], points[j][1]); ctx.stroke();
-      }
-      points.forEach(([x, y, z], i) => {
-        ctx.fillStyle = i % 7 === 0 ? mark : dot;
-        ctx.beginPath(); ctx.arc(x, y, 2.2 + (z + 1) * .7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = `rgba(${colors.line},${.6 * shown.linked})`;
+      ctx.lineWidth = 1;
+      links.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(at[a][0], at[a][1]); ctx.lineTo(at[b][0], at[b][1]); ctx.stroke(); });
+      at.forEach(([x, y], i) => {
+        const changed = now === 4 && Math.hypot(revised[i].x - pair[i].x, revised[i].y - pair[i].y) > .01;
+        ctx.globalAlpha = i < HALF ? shown.a : 1;
+        ctx.fillStyle = changed ? colors.mark : colors.dot;
+        ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
       });
-      if (moving) schedule();
+      ctx.globalAlpha = 1;
+      if (far > .002) schedule();
     };
     const resize = new ResizeObserver(() => {
       width = el.clientWidth; height = el.clientHeight;
@@ -84,17 +78,15 @@ export default function RepresentationLattice({ stage }: { stage: number }) {
       el.width = width * dpr; el.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); schedule();
     });
-    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); });
-    // Redraw when the site theme class changes, so a still canvas recolours.
-    const theme = new MutationObserver(() => { colours = readColours(); schedule(); });
+    // Redraw when the site theme class changes.
+    const theme = new MutationObserver(() => { colors = readColors(); schedule(); });
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    resize.observe(el); visibility.observe(el);
+    resize.observe(el);
     document.addEventListener('visibilitychange', schedule);
-    reduced.addEventListener('change', schedule);
     wake.current = schedule; schedule();
     return () => {
-      cancelAnimationFrame(frame); resize.disconnect(); visibility.disconnect(); theme.disconnect();
-      document.removeEventListener('visibilitychange', schedule); reduced.removeEventListener('change', schedule);
+      cancelAnimationFrame(frame); resize.disconnect(); theme.disconnect();
+      document.removeEventListener('visibilitychange', schedule);
       wake.current = () => {};
     };
   }, []);

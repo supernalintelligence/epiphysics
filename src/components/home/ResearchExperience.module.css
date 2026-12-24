@@ -27,6 +27,9 @@
 .secondary:disabled:hover { color: var(--muted); border-bottom-color: transparent; }
 .visual { position: relative; background: var(--surface); overflow: hidden; }
 .canvas { height: 240px; }
+.reads { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0 8px 16px; text-align: center; }
+.reads dt { font-weight: 600; color: var(--ink); }
+.reads dd { margin: 0; padding: 0 8px; font-size: .9375rem; }
 .caption { font-size: .8125rem; color: var(--muted); padding: 12px 24px 16px; border-top: 1px solid var(--rule); margin: 0; line-height: 1.5; }
 .status { display: flex; gap: 16px 38px; flex-wrap: wrap; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: .875rem; color: var(--muted); }
 .status strong { color: var(--ink); font-weight: 500; }

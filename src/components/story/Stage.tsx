@@ -134,7 +134,7 @@ export default function Stage({ progress, className }: { progress: React.Mutable
         shown = scene; [...takes.keys()].forEach(k => { if (Math.abs(k - scene) > 1) takes.delete(k); });
         window.clearTimeout(ahead); ahead = window.setTimeout(prepare, 120);
       }
-      fade(labels, f.labels.map(l => [l.text, l]), step, jump);
+      fade(labels, f.labels.map(l => [l.id ?? l.text, l]), step, jump);
       fade(curves, values.length ? [[script[scene].curve!, { values, now }]] : [], step, jump);
 
       const [from, to] = (scene >= 0 && script[scene].zoom) || [.97, 1], aim = from + (to - from) * t;
