@@ -44,7 +44,7 @@ export default function ResearchOverview() {
       <ol className={s.glance} aria-label="How to use this page">
         <li>Read what happens at each step, from Monday to the next week.</li>
         <li>Press Next step to move on, or pick any step by name.</li>
-        <li>Compare the two sides of the picture. A is on the left, and B is on the right.</li>
+        <li>From step 2, compare the two sides of the picture. A is on the left, and B is on the right.</li>
       </ol>
     </section>
     <section className={s.presentation}>

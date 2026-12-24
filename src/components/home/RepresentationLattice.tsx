@@ -9,7 +9,7 @@ const noise = (i: number, j: number) => {
   const n = Math.sin(i * 17.13 + j * 41.79) * 43758.5453;
   return n - Math.floor(n) - .5;
 };
-const scattered: Place[] = Array.from({ length: COUNT }, (_, i) => ({ side: noise(i, 4) * 2, x: noise(i, 1) * .6, y: noise(i, 2) * 2 }));
+const scattered: Place[] = Array.from({ length: COUNT }, (_, n) => { const i = n % HALF; return { side: noise(i, 4) * 2, x: noise(i, 1) * .6, y: noise(i, 2) * 2 }; }); // Both sides start from the same dots.
 /** A: rows that are easy to count. */
 const count: Place[] = Array.from({ length: HALF }, (_, i) => ({ side: -1, x: (i % 7 - 3) * .27, y: (2.5 - Math.floor(i / 7)) * .27 }));
 /** B: each dot waits on one dot closer to the middle. `links` holds that pair. */

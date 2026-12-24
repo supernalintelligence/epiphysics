@@ -203,7 +203,7 @@ export function ribosome(): Simulation {
       const place = (first: number, size: number, k: number, kind: number, tone: Tone, shape: (i: number) => Point) => {
         // RNA (0) starts at the DNA, a protein (2) at a ribosome, and a ribosome (1) at a protein that goes into it.
         const b = born(k, kind), to = spots[k * 3 + kind], from = kind ? spots[k % 2 * 3 + 3 - kind] : { x: 0, y: 0 };
-        for (let i = 0; i < size; i++) { const p = shape(i); dots[first + k * size + i] = { x: from.x + (to.x - from.x) * b + p.x, y: from.y + (to.y - from.y) * b + p.y, r: 3, tone, alpha: b }; }
+        for (let i = 0; i < size; i++) { const p = shape(i); dots[first + k * size + i] = { x: from.x + (to.x - from.x) * b + p.x, y: from.y + (to.y - from.y) * b + p.y, r: 3, tone, alpha: Math.min(1, b * 6) }; }
       };
       for (let k = 0; k < SETS; k++) {
         place(RNA, 6, k, 0, 'mark', i => ({ x: (i - 2.5) * .045, y: .03 * Math.sin(i * 1.6) }));
