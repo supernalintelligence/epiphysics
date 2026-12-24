@@ -198,7 +198,8 @@ export function ribosome(): Simulation {
         if (along > .35) labels.push({ x: at, y: level + 1.5, text: 'Protein' });
         return { dots, edges, labels, soft: .02 };
       }
-      for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2; dots[i] = { x: Math.cos(a) * .97, y: Math.sin(a) * .9, r: 3, tone: 'base', alpha: .9 }; edges.push({ a: i, b: (i + 1) % 60, alpha: .5 }); }
+      for (let i = 0; i < 52; i++) { const a = i / 52 * Math.PI * 2; dots[i] = { x: Math.cos(a) * .97, y: Math.sin(a) * .9, r: 3, tone: 'base', alpha: .9 }; edges.push({ a: i, b: (i + 1) % 52, alpha: .5 }); }
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; dots[52 + i] = { x: Math.cos(a) * .1, y: Math.sin(a) * .1, r: 3, tone: 'body', alpha: 1, soft: .035 }; }
       for (let i = 0; i < 28; i++) { const strand = i % 2 ? 1 : -1, k = Math.floor(i / 2) / 13, a = k * Math.PI * 3 + (strand > 0 ? Math.PI : 0) + t * 5; dots[60 + i] = { x: (k - .5) * .56, y: Math.cos(a) * .08, r: 2.8, tone: 'base', alpha: 1 }; if (i > 1) edges.push({ a: 58 + i, b: 60 + i, alpha: .5 }); }
       const place = (first: number, size: number, k: number, kind: number, tone: Tone, shape: (i: number) => Point) => {
         // RNA (0) starts at the DNA, a protein (2) at a ribosome, and a ribosome (1) at a protein that goes into it.
@@ -212,7 +213,7 @@ export function ribosome(): Simulation {
         place(BUILDER + 42, 5, k, 2, 'base', i => ({ x: .045 * Math.sin(i * 2.2), y: .045 * Math.cos(i * 1.7) }));
       }
       ['RNA', 'Ribosome', 'Protein'].forEach((text, kind) => labels.push({ x: spots[kind].x, y: spots[kind].y + (kind === 2 ? .1 : -.13), text, id: `${text} in a cell` }));
-      labels.push({ x: 0, y: -.19, text: 'DNA', id: 'DNA in a cell' });
+      labels.push({ x: .3, y: -.17, text: 'DNA', id: 'DNA in a cell' }, { x: 0, y: .19, text: 'RNA polymerase', id: 'RNA polymerase in a cell' });
       return { dots, edges, labels, soft: .022 };
     },
   };

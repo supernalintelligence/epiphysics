@@ -25,7 +25,7 @@ describe('each scene computes the outcome its line describes', () => {
     expect(play(scenes.flame(), ticksOf('flame'), .5).value!()).toBeGreaterThan(.9);
     expect(play(scenes.flame(), ticksOf('flame')).value!()).toBe(0);
   });
-  it('polymerase: opens the DNA only where it sits, and links one more unit of RNA at a time', () => {
+  it('polymerase: opens the DNA only where it sits, and links RNA unit by unit, never undoing a link', () => {
     const { frames } = record(scenes.polymerase, 160, false), linked = frames.map(f => f.edges.filter(e => e.a >= 88 && e.b < 136).length);
     expect(linked[0]).toBe(0); expect(linked.at(-1)).toBe(47);
     linked.slice(1).forEach((n, i) => { expect(n - linked[i]).toBeGreaterThanOrEqual(0); expect(n - linked[i]).toBeLessThan(3); });

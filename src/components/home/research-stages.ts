@@ -4,7 +4,7 @@ export const researchStages = [
     dots: 'Each dot stands for one task on the team’s list.', reads: null },
   { id: 'represent', label: 'Represent', title: 'Compare different descriptions.', description: 'Propose entities and relationships at different scales. Treat each representation as a hypothesis to test.',
     example: 'Describe the team two ways. A counts the open tasks. B maps who is waiting on whom.',
-    dots: 'Both sides show the same tasks. A lines them up to count them. B links each task to the one it waits on.', reads: { a: 'Counts the open tasks', b: 'Maps who is waiting on whom' } },
+    dots: 'Both sides show the same tasks. A lines them up to count them. B links each person’s task to the one it waits on.', reads: { a: 'Counts the open tasks', b: 'Maps who is waiting on whom' } },
   { id: 'predict', label: 'Predict', title: 'Register a prediction.', description: 'Record a probability, deadline, and resolution rule before the outcome is observed.',
     example: 'Before Friday, each description gives a chance that the update ships. A says 70%. B says 40%. Both guesses are saved with the date.',
     dots: 'The two descriptions haven’t changed. Each one now has a saved guess.', reads: { a: '70% chance it ships', b: '40% chance it ships' } },
