@@ -25,6 +25,22 @@ Owner's words, 2026-12-23, verbatim:
 
 > iti s pretty great. a little jerky you can take off the  bottom disclaimer during the presenttation please.  fix all that make it cleaner, transitions between are anot all perfect and there needs tob e scroll debouncing
 
+2026-12-24:
+
+> remove the pause motion' or other unecessary things.
+>
+> Epiphysics is a research project that investigates the application of the principles of physics at scales from atoms to society.  something like that.
+>
+> for linking molecules we probably need to have an actual rna polymerase or something like that in the diagram because this one is kind of odd.
+>
+> then those molecules work with other moleucels to make eevne mor emolecules in a cell etc....
+>
+> but this is really good.
+
+> then the step through the examples are kind of odd. i don't understand that. we should provide guide into how to use that and the step through an example probalby should be different page maybe
+
+Reading of 2026-12-24: the visible "Pause motion" and "Skip to the project" controls go. The skip link still shows for keyboard users, and the system setting for reduced motion still stops the motion. RNA polymerase and ribosomes replace the network of random links. The example leaves the home page for `/overview`, which already had the same five steps, and that page now opens with the question and a guide.
+
 Current reading: the story opens the home page. Scrolling plays it, moving dots draw each real thing, and one short line sits at the bottom. The earlier home page content stays below it. "Proper analogies" is read as a real example at each level, taken from the theory pages (candle, cell, body, company, country, religion), because this project adds no analogies of its own. The atom and molecule lines say what is left when each is taken apart, because "outlive" wrongly compares lifespans. No disclaimer shows during the story. The scroll position is eased, and dots, lines, labels and text fade from one scene to the next.
 
 First reading, since replaced: one page on the site that tells the whole story in order (assemble, survive, grow, then what has been tested), carried by moving dots and graphs the reader can operate.
@@ -37,7 +53,7 @@ Related words, 2026-12-23, EPI chat: "how hierarchcihal composition enables grea
 |---|---|---|
 | `src/components/home/RepresentationLattice.tsx` | Canvas of dots with stable identity that regroup by stage | Extend the pattern: same drawing rules, pause, reduced motion. A new component, because its five shapes are fixed and hold no model |
 | `src/components/home/ResearchExperience.module.css` | Colors, type and buttons of the research pages | Reuse |
-| `/overview` | Five steps of the test method | Keep. It covers method, not how things assemble |
+| `/overview` | Five steps of the test method | Extended 2026-12-24: holds the example that was on the home page, with a guide |
 | `/research-map` | Claims and evidence | Link to it |
 | `src/components/home/research-progress.json` | Published results | Linked from the sources list. The other results are listed in `evidence.ts` |
 | `src/components/story-graph` | Relations between articles | Not related |
@@ -53,7 +69,8 @@ Lines and links live in `src/components/story/script.ts`. Each scene is computed
 | Assemble | Atom | Electrons are stripped, the protons stay | `persistence_reversal.md` 49 |
 | Assemble | Molecule | Bonds break, the atoms drift off whole | `persistence_reversal.md` 50 |
 | Assemble | Flame | A candle burns down and goes out | `01_5_causors.md` 117-133 |
-| Assemble | Network | Links are added until most dots join | `01c_thermodynamic_emergence_of_life.md` 135-159 |
+| Assemble | RNA polymerase | It opens the DNA, moves along it and links loose units into RNA | Owner's request, 2026-12-24. `01_5_causors.md` 285 names DNA copying and protein synthesis |
+| Assemble | Ribosome | It builds a protein from the RNA, then a cell fills with more RNA, ribosomes and proteins | `01_5_causors.md` 285 |
 | Survive | Cell | Repair keeps pace with wear, then falls behind | `02_5_entity_interaction.md` 66-91 |
 | Survive | Heredity | One double strand becomes two, and gains add up | `01c_thermodynamic_emergence_of_life.md` 183-200 |
 | Survive | Body | Most dots in a figure are swapped | `persistence_reversal.md` 55-57 |

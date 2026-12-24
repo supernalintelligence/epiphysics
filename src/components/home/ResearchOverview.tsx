@@ -16,7 +16,6 @@ const notes = [
 
 export default function ResearchOverview() {
   const [stage, setStage] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [message, setMessage] = useState('');
   useEffect(() => {
     const read = () => {
@@ -38,14 +37,23 @@ export default function ResearchOverview() {
     catch { setMessage('Copy this page’s address to share this step.'); }
   };
   return <div className={s.site}><div className={s.container}>
-    <div className={s.topline}><Link href="/">Epiphysics</Link><span>A five-step introduction</span></div>
+    <div className={s.topline}><Link href="/">Epiphysics</Link><span>A five-step example</span></div>
+    <section className={s.guide} aria-labelledby="example-title">
+      <h1 id="example-title" className={s.title}>Will the team’s update ship by Friday?</h1>
+      <p className={s.lead}>This made-up case shows how Epiphysics runs a test. Two descriptions of the same team each make a prediction. Then you see which one came closer.</p>
+      <ol className={s.glance} aria-label="How to use this page">
+        <li>Read what happens at each step, from Monday to the next week.</li>
+        <li>Press Next step to move on, or pick any step by name.</li>
+        <li>Watch the dots. They stand for the same facts all the way through. Only the grouping changes.</li>
+      </ol>
+    </section>
     <section className={s.presentation}>
-      <div className={s.steps} aria-label="Presentation steps">{researchStages.map((item, i) => <button className={s.step} key={item.id} aria-pressed={stage === i} onClick={() => select(i)}><span>0{i + 1}</span>{item.label}</button>)}</div>
+      <div className={s.steps} role="group" aria-label="Steps in the example">{researchStages.map((item, i) => <button className={s.step} key={item.id} aria-pressed={stage === i} onClick={() => select(i)}>{i + 1}. {item.label}</button>)}</div>
       <div className={s.presentationGrid}>
-        <div aria-live="polite"><p className={s.eyebrow}>{researchStages[stage].label} · 0{stage + 1} / 05</p><h1 className={s.title}>{researchStages[stage].title}</h1><p className={s.lead}>{researchStages[stage].description}</p><p className={s.intro}>{notes[stage]}</p></div>
-        <div className={s.visual}><div className={s.visualTop}><span>Changing representations</span><button className={s.pause} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? 'Resume motion' : 'Pause motion'}</button></div><div className={s.canvas}><RepresentationLattice stage={stage} paused={paused} /></div><p className={s.caption}>Illustration only. Stable points; different relationships.</p></div>
+        <div aria-live="polite"><p className={s.eyebrow}>Step {stage + 1} of {researchStages.length}</p><h2>{researchStages[stage].title}</h2><p className={s.lead}>{researchStages[stage].example}</p><h3>Why this step matters</h3><p className={s.intro}>{researchStages[stage].description}</p><p className={s.intro}>{notes[stage]}</p></div>
+        <div className={s.visual}><div className={s.canvas}><RepresentationLattice stage={stage} /></div><p className={s.caption}>{researchStages[stage].dots} The picture is an illustration, not measured data.</p></div>
       </div>
-      <div className={s.actions}><button className={s.secondary} disabled={stage === 0} onClick={() => select(stage - 1)}>Previous</button>{stage < 4 ? <button className={s.primary} onClick={() => select(stage + 1)}>Next step</button> : <Link className={s.primary} href="/observatory">Inspect the example</Link>}<button className={s.secondary} onClick={share}>Copy step link</button><span className={s.fine} role="status">{message}</span></div>
+      <div className={s.actions}><button className={s.secondary} disabled={stage === 0} onClick={() => select(stage - 1)}>Previous</button>{stage < 4 ? <button className={s.primary} onClick={() => select(stage + 1)}>Next step</button> : <Link className={s.primary} href="/observatory">See a worked forecast record</Link>}<button className={s.secondary} onClick={share}>Copy step link</button><span className={s.fine} role="status">{message}</span></div>
     </section>
   </div></div>;
 }

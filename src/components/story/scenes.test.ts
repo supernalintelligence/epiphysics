@@ -25,9 +25,17 @@ describe('each scene computes the outcome its line describes', () => {
     expect(play(scenes.flame(), ticksOf('flame'), .5).value!()).toBeGreaterThan(.9);
     expect(play(scenes.flame(), ticksOf('flame')).value!()).toBe(0);
   });
-  it('network: small groups first, then most dots joined', () => {
-    expect(play(scenes.network(), 160, .25).value!()).toBeLessThan(.15);
-    expect(play(scenes.network(), 160).value!()).toBeGreaterThan(.75);
+  it('polymerase: opens the DNA only where it sits, and links one more unit of RNA at a time', () => {
+    const { frames } = record(scenes.polymerase, 160, false), linked = frames.map(f => f.edges.filter(e => e.a >= 88 && e.b < 136).length);
+    expect(linked[0]).toBe(0); expect(linked.at(-1)).toBe(47);
+    linked.slice(1).forEach((n, i) => { expect(n - linked[i]).toBeGreaterThanOrEqual(0); expect(n - linked[i]).toBeLessThan(3); });
+    const rungs = frames[80].edges.filter(e => e.b < 88 && e.b === e.a + 1), at = frames[80].labels[0].x;
+    rungs.forEach(e => { const gap = Math.abs(frames[80].dots[e.a].x - at); if (gap < .1) expect(e.alpha).toBe(0); if (gap > .5) expect(e.alpha).toBeGreaterThan(.3); });
+  });
+  it('ribosome: builds a protein from RNA, then the cell fills with more of all three', () => {
+    const { frames } = record(scenes.ribosome, 160, false), lit = (n: number, a: number, b: number) => frames[n].dots.slice(a, b).filter(d => d.alpha > .5).length;
+    expect(lit(5, 0, 88)).toBeLessThan(20); expect(lit(78, 0, 88)).toBe(88);
+    [[88, 130], [136, 178], [178, 213]].forEach(([a, b]) => expect(lit(frames.length - 1, a, b)).toBeGreaterThan(lit(84, a, b) * 3));
   });
   it('cell: holds while repair keeps up and is gone after it falls behind', () => {
     [1, 2, 3, 4, 11].forEach(seed => {

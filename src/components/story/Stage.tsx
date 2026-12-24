@@ -6,7 +6,7 @@ import { opening, script, screens, span, starts } from './script';
 
 const SWARM = 15; // Particles that follow each dot.
 const COUNT = DOTS * SWARM;
-const BASE = [72, 226, 190], MARK = [255, 142, 92];
+const BASE = [72, 226, 190], MARK = [255, 142, 92], BODY = [176, 172, 255];
 type Take = { frames: Frame[]; values: number[] };
 
 /** Plays a simulation once and keeps the frames, so scrolling can move through it either way. */
@@ -96,11 +96,8 @@ export function fade<T>(held: Fading<T>, wanted: [string | number, T][], step: n
 }
 
 /** Draws the scene at the current story position. `progress` counts screens scrolled. */
-export default function Stage({ progress, paused, className }: { progress: React.MutableRefObject<number>; paused: boolean; className: string }) {
+export default function Stage({ progress, className }: { progress: React.MutableRefObject<number>; className: string }) {
   const dotsRef = useRef<HTMLCanvasElement>(null), wordsRef = useRef<HTMLCanvasElement>(null);
-  const held = useRef(paused);
-  const wake = useRef(() => {});
-  useEffect(() => { held.current = paused; wake.current(); }, [paused]);
 
   useEffect(() => {
     const el = dotsRef.current, over = wordsRef.current, ctx = over?.getContext('2d');
@@ -115,7 +112,7 @@ export default function Stage({ progress, paused, className }: { progress: React
       speed[i] = (rng() - .5) * .9; pull[i] = .1 + rng() * .09; depth[i] = rng();
     }
     // Everything a dot has eases toward the scene, so nothing switches between frames.
-    const alpha = row(), size = row(), warm = row(), loose = row(), spread = row(), home = row(), points = new Float32Array(COUNT * 7);
+    const alpha = row(), size = row(), tint = [row(), row(), row()], loose = row(), spread = row(), home = row(), points = new Float32Array(COUNT * 7);
     let width = 0, height = 0, tall = false, visible = true, frame = 0, last = 0, clock = 0, zoom = 1, shown = -2, drawnAt = -1, settling = 0, ahead = 0, inked = false;
     const lines: Fading<Edge & { long: number }> = new Map(), labels: Fading<Label> = new Map(), curves: Fading<{ values: number[]; now: number }> = new Map();
     const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
@@ -150,9 +147,9 @@ export default function Stage({ progress, paused, className }: { progress: React
       for (let i = 0; i < DOTS; i++) {
         const d = f.dots[i], free = d.tone === 'field';
         alpha[i] += (d.alpha - alpha[i]) * near; size[i] += (d.r - size[i]) * near; loose[i] += (+free - loose[i]) * near;
-        warm[i] += (+(d.tone === 'mark') - warm[i]) * near; spread[i] += ((free ? .5 : f.soft ?? .016 + d.r * .0062) - spread[i]) * near;
+        const hue = d.tone === 'mark' ? MARK : d.tone === 'body' ? BODY : BASE; tint.forEach((c, k) => { c[i] += (hue[k] / 255 - c[i]) * near; }); spread[i] += ((free ? .5 : d.soft ?? f.soft ?? .016 + d.r * .0062) - spread[i]) * near;
         const lead = i * SWARM; home[i] = jump ? 1 : Math.max(0, 1 - Math.hypot(d.x - px[lead], d.y - py[lead]) * 6);
-        const gray = loose[i] * .55, w = warm[i], red = (BASE[0] + (MARK[0] - BASE[0]) * w) / 255, green = (BASE[1] + (MARK[1] - BASE[1]) * w) / 255, blue = (BASE[2] + (MARK[2] - BASE[2]) * w) / 255;
+        const gray = loose[i] * .55, [red, green, blue] = tint.map(c => c[i]);
         for (let j = 0; j < SWARM; j++) {
           const n = i * SWARM + j, a = angle[n] + clock * speed[n], tx = d.x + Math.cos(a) * reach[n] * spread[i], ty = d.y + Math.sin(a) * reach[n] * spread[i];
           if (jump) { px[n] = tx; py[n] = ty; vx[n] = vy[n] = 0; }
@@ -200,7 +197,7 @@ export default function Stage({ progress, paused, className }: { progress: React
     const loop = (time: number) => {
       frame = 0;
       if (!visible || document.hidden || !width) { last = 0; return; }
-      const still = reduced.matches || held.current, step = Math.min(3, last ? (time - last) / 16.7 : 1); last = time;
+      const still = reduced.matches, step = Math.min(3, last ? (time - last) / 16.7 : 1); last = time;
       if (!still) clock += step * .016;
       if (!still || drawnAt !== progress.current || settling > 0) { settling -= step * 16.7; paint(step); frame = requestAnimationFrame(loop); } else last = 0;
     };
@@ -216,15 +213,14 @@ export default function Stage({ progress, paused, className }: { progress: React
       fit();
     });
     const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); });
-    const move = (e: PointerEvent) => { if (e.pointerType !== 'mouse' || reduced.matches || held.current) return; mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; };
+    const move = (e: PointerEvent) => { if (e.pointerType !== 'mouse' || reduced.matches) return; mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; };
     const lost = (e: Event) => { e.preventDefault(); pen = null; }, restored = () => { pen = brush(el); fit(); };
     resize.observe(el); seen.observe(el);
     el.addEventListener('webglcontextlost', lost); el.addEventListener('webglcontextrestored', restored);
     window.addEventListener('scroll', start, { passive: true }); window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('visibilitychange', start); reduced.addEventListener('change', fit);
-    wake.current = start;
     return () => {
-      cancelAnimationFrame(frame); window.clearTimeout(ahead); resize.disconnect(); seen.disconnect(); wake.current = () => {};
+      cancelAnimationFrame(frame); window.clearTimeout(ahead); resize.disconnect(); seen.disconnect();
       el.removeEventListener('webglcontextlost', lost); el.removeEventListener('webglcontextrestored', restored);
       window.removeEventListener('scroll', start); window.removeEventListener('pointermove', move);
       document.removeEventListener('visibilitychange', start); reduced.removeEventListener('change', fit);

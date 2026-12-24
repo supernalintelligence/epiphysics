@@ -12,7 +12,6 @@ export default function Story() {
   const track = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
   const [shown, setShown] = useState('-1 0');
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -41,19 +40,16 @@ export default function Story() {
     <div ref={track} className={s.track} style={{ height: `calc(${screens} * 85vh + 100vh)` }}>
       {parts.map(p => <span key={p} id={p.toLowerCase()} className={s.anchor} style={{ top: `calc(${starts[script.findIndex(x => x.part === p)] + .35} * 85vh)` }} />)}
       <div className={s.stage}>
-        <Stage progress={progress} paused={paused} className={s.canvas} />
+        <Stage progress={progress} className={s.canvas} />
         <nav className={s.parts} aria-label="Parts of the story">{parts.map(p => <a key={p} href={`#${p.toLowerCase()}`} aria-current={p === part ? 'step' : undefined}>{p}</a>)}</nav>
         <div className={s.lines}>
           <div className={s.title} data-on={scene < 0 || undefined}>
             <h1 id="story-title">How things assemble, survive and grow</h1>
-            <p>Epiphysics is an open research project. Scroll from atoms to society.</p>
+            <p>Epiphysics is a research project that investigates how the principles of physics apply at scales from atoms to society.</p>
           </div>
           {script.map((x, i) => <div key={x.id}>{x.lines.map((words, k) => <p key={words} className={s.line} data-on={(i === scene && k === line) || undefined}>{words}</p>)}</div>)}
         </div>
-        <div className={s.controls}>
-          <a href="#home-title">Skip to the project</a>
-          <button type="button" className={s.pause} onClick={() => setPaused(!paused)}>{paused ? 'Resume motion' : 'Pause motion'}</button>
-        </div>
+        <a className={s.skip} href="#home-title">Skip to the project</a>
       </div>
     </div>
 

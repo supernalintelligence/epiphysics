@@ -1,8 +1,4 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import RepresentationLattice from './RepresentationLattice';
 import { researchStages } from './research-stages';
 import progress from './research-progress.json';
 import s from './ResearchExperience.module.css';
@@ -64,11 +60,9 @@ export const everydayUses = [
 ];
 
 export default function ResearchHome() {
-  const [stage, setStage] = useState(0);
-  const [paused, setPaused] = useState(false);
   return <div className={s.site}>
     <div className={s.container}>
-      <section className={s.hero} aria-labelledby="home-title">
+      <section className={s.opening} aria-labelledby="home-title">
         <div className={s.heroCopy}>
           <p className={s.eyebrow}>What is Epiphysics?</p>
           <h2 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h2>
@@ -80,27 +74,7 @@ export default function ResearchHome() {
             <li><strong>Keep the score, misses included.</strong></li>
           </ol>
           <p className={s.intro}>The work is early. The first tests are small, and no description has yet been shown to predict better than a simple one.</p>
-          <div className={s.actions}><a className={s.primary} href="#latest-evidence">Latest findings</a><Link className={s.secondary} href="/overview">An introduction</Link><Link className={s.secondary} href="/research-map">Explore the research map</Link></div>
-        </div>
-        <div className={s.kiosk} role="region" aria-labelledby="kiosk-heading">
-          <div className={s.visualTop}>
-            <h2 id="kiosk-heading" className={s.kioskHeading}>Step through an example</h2>
-            <button className={s.pause} onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Resume motion' : 'Pause motion'}</button>
-          </div>
-          <div className={s.kioskSteps} role="group" aria-label="Research stages">
-            {researchStages.map((item, i) => <button key={item.id} className={s.kioskStep} aria-pressed={stage === i} onClick={() => setStage(i)}><span>{i + 1}</span>{item.label}</button>)}
-          </div>
-          <div className={s.canvas}><RepresentationLattice stage={stage} paused={paused} /></div>
-          <div className={s.kioskText} aria-live="polite">
-            <p className={s.kioskTitle}>{stage + 1}. {researchStages[stage].title}</p>
-            <p>{researchStages[stage].example}</p>
-          </div>
-          <div className={s.kioskNav}>
-            <button className={s.secondary} onClick={() => setStage(stage - 1)} disabled={stage === 0}>Back</button>
-            <span>Step {stage + 1} of {researchStages.length}</span>
-            <button className={s.primary} onClick={() => setStage(stage + 1)} disabled={stage === researchStages.length - 1}>Next step</button>
-          </div>
-          <p className={s.caption}>An illustration with made-up numbers. The dots stand for the same facts, grouped differently at each step; they aren’t measured data.</p>
+          <div className={s.actions}><a className={s.primary} href="#latest-evidence">Latest findings</a><Link className={s.secondary} href="/overview">Step through an example</Link><Link className={s.secondary} href="/research-map">Explore the research map</Link></div>
         </div>
       </section>
       <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
@@ -137,7 +111,7 @@ export default function ResearchHome() {
         <h2>The research method</h2>
         <p className={s.intro}>Epimechanics proposes a mathematical language for change. Epiphysics tests its usefulness. A representation might describe a physical system, an organization, or an AI agent; its value depends on the question being asked.</p>
         <ol className={s.stageList}>{researchStages.map(item => <li key={item.id}><strong>{item.label}.</strong> {item.description}</li>)}</ol>
-        <Link href="/overview" className={s.secondary}>Follow the five steps</Link>
+        <Link href="/overview" className={s.secondary}>See the five steps in an example</Link>
       </section>
     </div>
     <section className={s.dark}><div className={`${s.container} ${s.split}`}>

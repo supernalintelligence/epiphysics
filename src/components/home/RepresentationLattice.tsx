@@ -21,13 +21,11 @@ const shapes: Point[][] = Array.from({ length: 5 }, (_, stage) => Array.from({ l
 }));
 
 /** Original procedural geometry: stable point identities, changing proposed groupings. */
-export default function RepresentationLattice({ stage, paused = false }: { stage: number; paused?: boolean }) {
+export default function RepresentationLattice({ stage }: { stage: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef(stage);
-  const pauseRef = useRef(paused);
   const wake = useRef<() => void>(() => {});
   useEffect(() => { stageRef.current = stage; wake.current(); }, [stage]);
-  useEffect(() => { pauseRef.current = paused; wake.current(); }, [paused]);
 
   useEffect(() => {
     const el = canvas.current;
@@ -52,12 +50,12 @@ export default function RepresentationLattice({ stage, paused = false }: { stage
       if (!visible || document.hidden) return;
       if (time - last < 32) { schedule(); return; }
       const dt = Math.min((time - last) / 1000, .05); last = time;
-      const moving = !pauseRef.current && !reduced.matches;
+      const moving = !reduced.matches;
       if (moving) rotation += dt * .12;
       const target = shapes[stageRef.current];
       for (let i = 0; i < COUNT; i++) for (let axis = 0; axis < 3; axis++) {
         const delta = target[i][axis] - positions[i][axis];
-        positions[i][axis] += delta * (reduced.matches || pauseRef.current ? 1 : .08);
+        positions[i][axis] += delta * (reduced.matches ? 1 : .08);
       }
       const scale = Math.min(width, height) * .35;
       const points = positions.map(([x, y, z]) => {
@@ -87,7 +85,7 @@ export default function RepresentationLattice({ stage, paused = false }: { stage
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); schedule();
     });
     const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); });
-    // Redraw when the site theme class changes, so a paused canvas recolours.
+    // Redraw when the site theme class changes, so a still canvas recolours.
     const theme = new MutationObserver(() => { colours = readColours(); schedule(); });
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     resize.observe(el); visibility.observe(el);

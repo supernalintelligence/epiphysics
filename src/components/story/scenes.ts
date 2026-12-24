@@ -9,11 +9,11 @@ export const DOTS = 216;
 export const SAMPLES = 160;
 export const SURVIVAL = .6;
 
-export type Tone = 'field' | 'base' | 'mark';
-export type Dot = { x: number; y: number; r: number; tone: Tone; alpha: number };
+export type Tone = 'field' | 'base' | 'mark' | 'body';
+export type Dot = { x: number; y: number; r: number; tone: Tone; alpha: number; soft?: number };
 export type Edge = { a: number; b: number; alpha: number };
 export type Label = { x: number; y: number; text: string; strong?: boolean };
-/** `soft` is how far particles spread around their dot, so solid shapes blend and separate things stay apart. */
+/** `soft` is how far particles spread around their dot, so solid shapes blend and separate things stay apart. A dot's own value wins. */
 export type Frame = { dots: Dot[]; edges: Edge[]; labels: Label[]; soft?: number };
 type Point = { x: number; y: number };
 /** `t` runs from 0 to 1 over the scene. `tall` asks for a layout that fits a phone. */
@@ -138,26 +138,80 @@ export function flame(): Simulation {
   };
 }
 
-const KINDS = 150;
-const LINKS = (() => {
-  const rng = random(41), pairs: [number, number][] = [], seen = new Set<number>();
-  while (pairs.length < KINDS * 1.5) {
-    const a = Math.floor(rng() * KINDS), b = Math.floor(rng() * KINDS), key = Math.min(a, b) * KINDS + Math.max(a, b);
-    if (a !== b && !seen.has(key)) { seen.add(key); pairs.push([a, b]); }
-  }
-  return pairs;
-})();
-/** Random links stand in for chemistry. The largest group stays small, then takes in most dots. */
-export function network(): Simulation {
-  const home = fill(KINDS, (x, y) => Math.hypot(x, y) < 1, [-1, 1, -1, 1], 5); let pairs: [number, number][] = [];
+// Molecules keep their dots across the two scenes below: 0-87 DNA then protein, 88-135 RNA, 136-215 the machine that builds.
+const RNA = 88, BUILDER = 136;
+
+/** RNA polymerase opens the DNA, moves along it, and links loose units into a strand of RNA. */
+export function polymerase(): Simulation {
+  const jaws = fill(80, (x, y) => Math.hypot(x / .46, y / .5) < 1 && Math.abs(y) > .06 + .1 * clamp((x + .1) * 2), [-.46, .46, -.5, .5], 13);
+  const loose = fill(48, (x, y) => Math.abs(y) > .3 || x > 1.1, [-1.5, 1.6, -.95, .95], 23); let t = 0;
   return {
-    step(t) { pairs = LINKS.slice(0, Math.round(clamp(t / .9) * 2.6 * KINDS / 2)); },
-    frame() {
-      const group = new Set(largestGroup(KINDS, pairs)), lit = (i: number) => group.size > 3 && group.has(i), dots = field();
-      home.forEach((p, i) => { dots[i] = { ...p, r: lit(i) ? 3.8 : 2, tone: lit(i) ? 'mark' : 'base', alpha: lit(i) ? 1 : .6 }; });
-      return { dots, edges: pairs.map(([a, b]) => ({ a, b, alpha: lit(a) ? .5 : .16 })), labels: [] };
+    step(now) { t = now; },
+    frame(tall) {
+      const dots = field(), edges: Edge[] = [], narrow = tall ? .66 : 1, along = ease(t / .95), at = (-1.05 + 2.1 * along) * narrow, made = 48 * along, level = .22;
+      for (let i = 0; i < 88; i++) {
+        const strand = i % 2 ? 1 : -1, x = (-1.62 + Math.floor(i / 2) / 43 * 3.24) * narrow, open = ease(1.5 - Math.abs(x - at) / .26), a = x * 7.5 + (strand > 0 ? Math.PI : 0);
+        dots[i] = { x, y: level + (Math.cos(a) * (1 - open) + strand * open) * .15, r: 2.7 + .8 * Math.sin(a) * (1 - open), tone: 'base', alpha: .8 + .2 * Math.sin(a) };
+        if (i > 1) edges.push({ a: i - 2, b: i, alpha: .45 }); if (i % 4 === 1) edges.push({ a: i - 1, b: i, alpha: .4 * (1 - open) });
+      }
+      for (let i = 0; i < 48; i++) {
+        const back = (made - i) * .045;
+        if (back <= 0) { dots[RNA + i] = { x: loose[i].x * narrow, y: loose[i].y, r: 2.2, tone: 'mark', alpha: .5 }; continue; }
+        // Out of the machine and down, then trailing behind it.
+        const drop = Math.min(back, .75), trail = back - drop;
+        dots[RNA + i] = { x: at - .06 - drop * drop * .5 - trail * narrow, y: level - .02 - .72 * Math.sin(drop / .75 * Math.PI / 2) - .06 * Math.sin(trail * 6), r: 3.4, tone: 'mark', alpha: 1 };
+        if (i && made > i) edges.push({ a: RNA + i - 1, b: RNA + i, alpha: .8 });
+      }
+      jaws.forEach((p, i) => { dots[BUILDER + i] = { x: at + p.x, y: level + p.y, r: 3, tone: 'body', alpha: .8, soft: .06 }; });
+      const labels: Label[] = [{ x: at, y: level + .63, text: 'RNA polymerase' }, { x: (at > 0 ? -1.4 : 1.4) * narrow, y: level + .32, text: 'DNA' }];
+      if (along > .3) labels.push({ x: at - .55 * narrow, y: level - .98, text: 'RNA' });
+      return { dots, edges, labels, soft: .02 };
     },
-    value: () => largestGroup(KINDS, pairs).length / KINDS,
+  };
+}
+
+/** A ribosome reads the RNA and builds a protein. Then, inside a cell, each kind of molecule helps make more of the others. */
+export function ribosome(): Simulation {
+  const large = fill(52, (x, y) => Math.hypot(x / .46, y / .36) < 1, [-.46, .46, -.12, .36], 17), small = fill(28, (x, y) => Math.hypot(x / .4, y / .17) < 1, [-.4, .4, -.17, .17], 19);
+  const loose = fill(88, (x, y) => Math.abs(y + .3) > .4, [-1.6, 1.6, -.95, .95], 31), SETS = 7; let t = 0;
+  const spots = fill(SETS * 3, (x, y) => Math.hypot(x, y / .92) < .8 && (Math.abs(x) > .46 || Math.abs(y) > .22), [-.8, .8, -.75, .75], 37);
+  const born = (k: number) => k < 2 ? 1 : ease((t - .56 - (k - 2) * .07) / .08);
+  return {
+    step(now) { t = now; },
+    frame(tall) {
+      const dots = field(), edges: Edge[] = [], labels: Label[] = [], narrow = tall ? .66 : 1;
+      if (t < .5) {
+        const along = ease(t / .46), at = (-.75 + 1.5 * along) * narrow, made = 88 * along, level = -.42;
+        for (let i = 0; i < 48; i++) { const x = (-1.5 + i / 47 * 3) * narrow; dots[RNA + i] = { x, y: level + .05 * Math.sin(x * 7) * clamp(Math.abs(x - at) * 3), r: 3.2, tone: 'mark', alpha: 1 }; if (i) edges.push({ a: RNA + i - 1, b: RNA + i, alpha: .8 }); }
+        large.forEach((p, i) => { dots[BUILDER + i] = { x: at + p.x, y: level + .2 + p.y, r: 3, tone: 'body', alpha: .8, soft: .06 }; });
+        small.forEach((p, i) => { dots[BUILDER + 52 + i] = { x: at + p.x, y: level - .23 + p.y, r: 3, tone: 'body', alpha: .8, soft: .06 }; });
+        for (let i = 0; i < 88; i++) {
+          const back = made - i;
+          if (back <= 0) { dots[i] = { x: loose[i].x * narrow, y: loose[i].y, r: 2, tone: 'base', alpha: .4 }; continue; }
+          // Up through the large part, then folding into a compact shape.
+          const out = ease((back - 6) / 10), up = Math.min(back, 10) * .065;
+          dots[i] = { x: at + out * (.27 * Math.sin(i * .61) + .1 * Math.sin(i * .23)), y: level + .12 + up * (1 - out) + out * (.98 + .24 * Math.cos(i * .47)), r: 3.2, tone: 'base', alpha: 1 };
+          if (i && back > 0) edges.push({ a: i - 1, b: i, alpha: .6 });
+        }
+        labels.push({ x: at + .72 * (at > 0 ? -1 : 1), y: level + .3, text: 'Ribosome' }, { x: (at > 0 ? -1.35 : 1.35) * narrow, y: level - .18, text: 'RNA' });
+        if (along > .35) labels.push({ x: at, y: level + 1.5, text: 'Protein' });
+        return { dots, edges, labels, soft: .02 };
+      }
+      for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2; dots[i] = { x: Math.cos(a) * .97, y: Math.sin(a) * .9, r: 3, tone: 'base', alpha: .9 }; edges.push({ a: i, b: (i + 1) % 60, alpha: .5 }); }
+      for (let i = 0; i < 28; i++) { const strand = i % 2 ? 1 : -1, k = Math.floor(i / 2) / 13, a = k * Math.PI * 3 + (strand > 0 ? Math.PI : 0) + t * 5; dots[60 + i] = { x: (k - .5) * .56, y: Math.cos(a) * .08, r: 2.8, tone: 'base', alpha: 1 }; if (i > 1) edges.push({ a: 58 + i, b: 60 + i, alpha: .5 }); }
+      const place = (first: number, size: number, k: number, kind: number, tone: Tone, shape: (i: number) => Point) => {
+        // A new one starts beside an earlier one.
+        const b = born(k), to = spots[k * 3 + kind], from = spots[k % 2 * 3 + kind];
+        for (let i = 0; i < size; i++) { const p = shape(i); dots[first + k * size + i] = { x: from.x + (to.x - from.x) * b + p.x, y: from.y + (to.y - from.y) * b + p.y, r: 3, tone, alpha: b }; }
+      };
+      for (let k = 0; k < SETS; k++) {
+        place(RNA, 6, k, 0, 'mark', i => ({ x: (i - 2.5) * .045, y: .03 * Math.sin(i * 1.6) }));
+        for (let i = 1; i < 6; i++) edges.push({ a: RNA + k * 6 + i - 1, b: RNA + k * 6 + i, alpha: .8 * born(k) });
+        place(BUILDER, 6, k, 1, 'body', i => ({ x: Math.cos(i * 2.4) * .05 * Math.sqrt(i / 2), y: Math.sin(i * 2.4) * .05 * Math.sqrt(i / 2) }));
+        place(BUILDER + 42, 5, k, 2, 'base', i => ({ x: .045 * Math.sin(i * 2.2), y: .045 * Math.cos(i * 1.7) }));
+      }
+      return { dots, edges, labels, soft: .022 };
+    },
   };
 }
 

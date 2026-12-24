@@ -1,12 +1,12 @@
 import fs from 'fs';
 import path from 'path';
 import React from 'react';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import Story from './Story';
 import { energyRates, otherResults, tests } from './evidence';
 import { parts, screens, script, span, starts } from './script';
 
-jest.mock('./Stage', () => ({ ...jest.requireActual('./Stage'), __esModule: true, default: ({ paused }: { paused: boolean }) => <div data-testid="stage" data-paused={paused} /> }));
+jest.mock('./Stage', () => ({ ...jest.requireActual('./Stage'), __esModule: true, default: () => <div data-testid="stage" /> }));
 
 const scrollTo = (screen: number) => act(() => {
   jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ top: -screen * 100, height: screens * 100 + window.innerHeight } as DOMRect);
@@ -46,16 +46,9 @@ it('marks the current part and links to each', () => {
   });
 });
 
-it('pauses and resumes the motion', () => {
+it('shows no buttons, and keeps a link past the story for keyboard users', () => {
   render(<Story />);
-  fireEvent.click(screen.getByRole('button', { name: 'Pause motion' }));
-  expect(screen.getByTestId('stage')).toHaveAttribute('data-paused', 'true');
-  fireEvent.click(screen.getByRole('button', { name: 'Resume motion' }));
-  expect(screen.getByTestId('stage')).toHaveAttribute('data-paused', 'false');
-});
-
-it('links past the story', () => {
-  render(<Story />);
+  expect(screen.queryByRole('button')).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Skip to the project' })).toHaveAttribute('href', '#home-title');
 });
 
@@ -72,7 +65,7 @@ it('lists the source and status of every scene, the caveats, the open tests and 
 
 it('cites lines that say what each scene shows', () => {
   const says: Record<string, RegExp> = {
-    atom: /Ionize an atom; the proton is fine/, molecule: /Break a bond; the atoms survive/, flame: /heat/, network: /network|catal/i, cell: /entity dissolves/,
+    atom: /Ionize an atom; the proton is fine/, molecule: /Break a bond; the atoms survive/, flame: /heat/, polymerase: /DNA copying, protein synthesis/, ribosome: /replication produces new copies of the metabolic machinery/, cell: /entity dissolves/,
     heredity: /heredit|template|cop(y|ies)/i, body: /Most cells are replaced/, company: /persists[^]*no knowledge management will fail when key people leave/, country: /imports it cheaper[^]*not an argument against trade/,
     religion: /practitioners[^]*textual canons[^]*narratives, rituals/, levels: /levels nest/, energy: /Galaxies \(Milky Way\)[^]*Modern human society[^]*crude metric/, known: /Correlates exist[^]*Unsolved/,
   };
