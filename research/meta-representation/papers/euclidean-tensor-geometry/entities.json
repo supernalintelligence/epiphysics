@@ -436,7 +436,501 @@
         "egt:theorem_1_2",
         "egt:theorem_5_3",
         "egt:theorem_6_1"
-      ]
+      ],
+      "representation": {
+        "schema": "epiphysics.reported_theorem.v1",
+        "source": {
+          "document": "egt:paper",
+          "pdf_sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+          "pdf_pages": [
+            2
+          ],
+          "locator": "Theorem 1.1 (Euclidean prices)"
+        },
+        "native_entities": [
+          "egt:field",
+          "egt:hilbert",
+          "egt:tensor",
+          "egt:leg",
+          "egt:site",
+          "egt:placement",
+          "egt:diagonal",
+          "egt:wire",
+          "egt:spectral_point",
+          "egt:price",
+          "egt:mean_width"
+        ],
+        "statement": {
+          "op": "forall",
+          "binders": [
+            {
+              "id": "k",
+              "type": {
+                "constructor": "field",
+                "arguments": []
+              }
+            },
+            {
+              "id": "K",
+              "type": {
+                "constructor": "real_hilbert_space",
+                "arguments": []
+              }
+            }
+          ],
+          "body": {
+            "op": "exists",
+            "binders": [
+              {
+                "id": "H",
+                "type": {
+                  "constructor": "compatible_tensor_price_assignment",
+                  "arguments": [
+                    {
+                      "ref": "k"
+                    },
+                    {
+                      "ref": "K"
+                    }
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "op": "all_of",
+              "args": [
+                {
+                  "op": "forall",
+                  "binders": [
+                    {
+                      "id": "S1",
+                      "type": {
+                        "constructor": "finite_nonempty_subset",
+                        "arguments": [
+                          {
+                            "ref": "K"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "q1",
+                      "type": {
+                        "constructor": "positive_integer",
+                        "arguments": []
+                      }
+                    }
+                  ],
+                  "body": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "price",
+                        "args": [
+                          {
+                            "ref": "H"
+                          },
+                          {
+                            "op": "diagonal_tensor",
+                            "args": [
+                              {
+                                "ref": "k"
+                              },
+                              {
+                                "ref": "S1"
+                              },
+                              {
+                                "ref": "q1"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "site_placement",
+                            "args": [
+                              {
+                                "ref": "S1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "mean_width",
+                            "args": [
+                              {
+                                "ref": "S1"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "log2",
+                            "args": [
+                              {
+                                "ref": "q1"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "clause_id": "shared_label_price"
+                },
+                {
+                  "op": "forall",
+                  "binders": [
+                    {
+                      "id": "S2",
+                      "type": {
+                        "constructor": "finite_positive_diameter_subset",
+                        "arguments": [
+                          {
+                            "ref": "K"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "body": {
+                    "op": "exists",
+                    "binders": [
+                      {
+                        "id": "F2",
+                        "type": {
+                          "constructor": "spectral_point",
+                          "arguments": [
+                            {
+                              "op": "tensor_semiring",
+                              "args": [
+                                {
+                                  "ref": "k"
+                                },
+                                {
+                                  "ref": "S2"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "body": {
+                      "op": "forall",
+                      "binders": [
+                        {
+                          "id": "T2",
+                          "type": {
+                            "constructor": "finite_tensor",
+                            "arguments": [
+                              {
+                                "ref": "k"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "id": "x2",
+                          "type": {
+                            "constructor": "placement",
+                            "arguments": [
+                              {
+                                "op": "indices",
+                                "args": [
+                                  {
+                                    "ref": "T2"
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "S2"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "body": {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "price",
+                            "args": [
+                              {
+                                "ref": "H"
+                              },
+                              {
+                                "ref": "T2"
+                              },
+                              {
+                                "ref": "x2"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "mean_width",
+                                "args": [
+                                  {
+                                    "ref": "S2"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "log2",
+                                "args": [
+                                  {
+                                    "op": "spectral_evaluation",
+                                    "args": [
+                                      {
+                                        "ref": "F2"
+                                      },
+                                      {
+                                        "op": "group_and_pad",
+                                        "args": [
+                                          {
+                                            "ref": "T2"
+                                          },
+                                          {
+                                            "ref": "x2"
+                                          },
+                                          {
+                                            "ref": "S2"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "clause_id": "spectral_realization"
+                },
+                {
+                  "op": "forall",
+                  "binders": [
+                    {
+                      "id": "T3",
+                      "type": {
+                        "constructor": "nonzero_finite_tensor",
+                        "arguments": [
+                          {
+                            "ref": "k"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "x3",
+                      "type": {
+                        "constructor": "placement",
+                        "arguments": [
+                          {
+                            "op": "indices",
+                            "args": [
+                              {
+                                "ref": "T3"
+                              }
+                            ]
+                          },
+                          {
+                            "ref": "K"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "y3",
+                      "type": {
+                        "constructor": "placement",
+                        "arguments": [
+                          {
+                            "op": "indices",
+                            "args": [
+                              {
+                                "ref": "T3"
+                              }
+                            ]
+                          },
+                          {
+                            "ref": "K"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "t3",
+                      "type": {
+                        "constructor": "nonnegative_real",
+                        "arguments": []
+                      }
+                    }
+                  ],
+                  "body": {
+                    "op": "all_of",
+                    "args": [
+                      {
+                        "op": "implies",
+                        "args": [
+                          {
+                            "op": "equal_labeled_distances",
+                            "args": [
+                              {
+                                "ref": "x3"
+                              },
+                              {
+                                "ref": "y3"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "price",
+                                "args": [
+                                  {
+                                    "ref": "H"
+                                  },
+                                  {
+                                    "ref": "T3"
+                                  },
+                                  {
+                                    "ref": "x3"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "price",
+                                "args": [
+                                  {
+                                    "ref": "H"
+                                  },
+                                  {
+                                    "ref": "T3"
+                                  },
+                                  {
+                                    "ref": "y3"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "price",
+                            "args": [
+                              {
+                                "ref": "H"
+                              },
+                              {
+                                "ref": "T3"
+                              },
+                              {
+                                "op": "scale_placement",
+                                "args": [
+                                  {
+                                    "ref": "t3"
+                                  },
+                                  {
+                                    "ref": "x3"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "ref": "t3"
+                              },
+                              {
+                                "op": "price",
+                                "args": [
+                                  {
+                                    "ref": "H"
+                                  },
+                                  {
+                                    "ref": "T3"
+                                  },
+                                  {
+                                    "ref": "x3"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "clause_id": "placement_invariance"
+                }
+              ]
+            }
+          }
+        },
+        "definitions": {
+          "compatible_tensor_price_assignment": "One assignment to every finite tensor over k and placement in K. Enlarging a finite ambient site set and adjoining trivial slots at unused sites leaves the price of an existing placed tensor unchanged.",
+          "diagonal_tensor": "Delta_S(q) = sum_{j=1}^q tensor_product_{s in S} e_j, one common basis label at every site.",
+          "group_and_pad": "Group the indices at each site and adjoin a one-dimensional factor at each unused site before evaluating F_S.",
+          "spectral_point": {
+            "zero": 0,
+            "unit": 1,
+            "tensor_product": "multiplicative",
+            "direct_sum": "additive",
+            "local_restrictions": "monotone"
+          },
+          "mean_width": "Normalized Gaussian mean width of the convex hull; a segment has its own length. For three planar points, half the sum of pairwise distances.",
+          "logarithm_base": 2,
+          "binary_wire_special_case": "For S={u,v} and q=2, the shared-label clause gives H=Euclidean distance(u,v).",
+          "quantifier_scope": "A single H is chosen after k,K and before all three clauses. F2 may depend on S2. The bound variables in each clause retain their distinct scope."
+        },
+        "proof_status": {
+          "source": "reported_theorem",
+          "local_proof_check": "not_run",
+          "trust_boundary": "Application assumes the reported theorem; structural checks do not prove its existence claim."
+        },
+        "application_rule": {
+          "id": "egt:theorem_1_1/shared_label_price",
+          "clause_id": "shared_label_price",
+          "checker_scope": {
+            "coefficient_field": "Q",
+            "placement_space": "R^2",
+            "metric": "euclidean",
+            "site_count": 3,
+            "distinct_site_positions": true,
+            "tensor_encoding": "binary-shared-label-product-over-Q",
+            "max_ports": 6
+          },
+          "premises": [
+            "selected_price_is_the_theorem_witness",
+            "supported_field_and_geometry",
+            "equal_grouped_dimensions",
+            "coefficients_match_diagonal_in_supplied_basis"
+          ],
+          "conclusion": "H(T;x) = W(S) log2(q), for the matched diagonal tensor and the selected theorem witness.",
+          "not_executed": [
+            "spectral_realization clause",
+            "placement_invariance clause",
+            "general-field or infinite-dimensional application",
+            "construction or proof checking of a price on arbitrary tensors"
+          ]
+        }
+      }
     },
     {
       "id": "egt:theorem_1_2",

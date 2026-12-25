@@ -16,7 +16,7 @@ describe('evidence origin on the retained public map', () => {
     for (const claim of claimsIn(data)) {
       expect(data.edges.some(edge => edge.source === claim.id && edge.type === 'cites')).toBe(true);
     }
-    expect(evidenceCounts(data)).toEqual({ local_observation: 2, published_research: 1, source_documentation: 3,
+    expect(evidenceCounts(data)).toEqual({ research_interpretation: 1, local_observation: 2, published_research: 2, source_documentation: 3,
       simulation: 5, hypothesis: 5, definition: 4, unclassified: 0 });
   });
 
@@ -29,7 +29,7 @@ describe('evidence origin on the retained public map', () => {
 
   it('discards origin annotations when the source export changes', () => {
     const changed = { ...data, payloadHash: 'unreviewed-export' };
-    expect(evidenceCounts(changed).unclassified).toBe(20);
+    expect(evidenceCounts(changed).unclassified).toBe(claimsIn(data).length);
     render(<ResearchMap data={changed} />);
     expect(screen.getByRole('combobox', { name: 'Evidence origin' }).textContent).not.toContain('Local observation');
     expect(screen.getAllByText('Origin not reviewed').length).toBeGreaterThan(0);
@@ -51,7 +51,7 @@ describe('evidence origin on the retained public map', () => {
     const browser = within(screen.getByRole('complementary', { name: 'Browse claims' }));
     expect(browser.getAllByRole('button', { pressed: false }).length + browser.getAllByRole('button', { pressed: true }).length).toBe(2);
     expect(browser.queryByText('Scripted simulation')).toBeNull();
-    expect(screen.getByRole('status').textContent).toBe('2 of 20 claims');
+    expect(screen.getByRole('status').textContent).toBe(`2 of ${claimsIn(data).length} claims`);
     const originButton = screen.getByRole('button', { name: '2 Local observation' });
     originButton.focus();
     fireEvent.click(originButton);

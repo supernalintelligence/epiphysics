@@ -4,7 +4,7 @@ hero:
   subtitle: "How should we model a changing world?"
   quick_links:
     - title: "The idea"
-      description: "A five-step introduction"
+      description: "A five-step example"
       link: "/overview"
       type: "writing"
     - title: "Worked example"

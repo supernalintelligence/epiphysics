@@ -912,6 +912,22 @@
       "statement": "The reviewed research proposes an offline verifier over exact retained bytes and a saved proof: under an accepted RFC 3161 authority policy and validated token with known accuracy, genTime plus accuracy at or before the cutoff is a sufficient pre-existence bound. A later upper bound leaves earlier existence unestablished, rather than proving late creation. This is an unimplemented proposal; no backend, library or provider is selected, and the current pilot's external witness remains null.",
       "status": "hypothesis",
       "basis": "inferred"
+    },
+    {
+      "id": "claim_euclidean_price",
+      "kind": "claim",
+      "title": "Shared labels and independent wires require different representations",
+      "statement": "Theorem 1.1 assigns compatible spectral prices to placed tensors. A binary label shared across a triangle costs half its perimeter; three independent edge wires cost the full perimeter. Preserving only pairwise site adjacency loses the label and port distinctions needed to justify these applications.",
+      "status": "reported_result",
+      "basis": "reported"
+    },
+    {
+      "id": "claim_tensor_transfer_limit",
+      "kind": "claim",
+      "title": "Spectral price does not establish a price for organizations or AI control",
+      "statement": "The tensor theorem concerns specified algebraic operations and Euclidean placements. Applying it to money, organizational control or AI capability would require an explicit mapping of entities and operations, a justified interpretation of the quantity, and domain evidence. This research record supplies no such validation.",
+      "status": "contested",
+      "basis": "inferred"
     }
   ],
   "edges": [
@@ -1864,6 +1880,36 @@
       "source": "claim_timestamp_cutoff_proposal",
       "target": "claim_witness",
       "type": "depends_on"
+    },
+    {
+      "source": "claim_euclidean_price",
+      "target": "src_euclidean_tensor",
+      "type": "cites"
+    },
+    {
+      "source": "claim_euclidean_price",
+      "target": "doc_research",
+      "type": "cites"
+    },
+    {
+      "source": "claim_euclidean_price",
+      "target": "claim_meta",
+      "type": "depends_on"
+    },
+    {
+      "source": "claim_tensor_transfer_limit",
+      "target": "claim_euclidean_price",
+      "type": "challenges"
+    },
+    {
+      "source": "claim_tensor_transfer_limit",
+      "target": "src_euclidean_tensor",
+      "type": "cites"
+    },
+    {
+      "source": "claim_tensor_transfer_limit",
+      "target": "doc_research",
+      "type": "cites"
     }
   ]
 }

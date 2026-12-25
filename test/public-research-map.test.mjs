@@ -7,6 +7,13 @@ import test from 'node:test';
 import { canonical, createPublicMap, MAX_PUBLIC_BYTES, POLICY_PATH, serializePublicMap, sha256, SNAPSHOT_PATH, verifyPublicMap, verifyPublicMapReport, writePublicMap } from '../scripts/public-research-map.mjs';
 
 const catalogFiles = ['registry.json', 'sources-control.json', 'sources-representation.json', 'sources-retrieval.json'];
+
+test('theorem application binding requires the exact approved claim and source citation', t => {
+  const f = fixture(t);
+  f.policy.theoremApplication = { claimId: 'claim_a', sourceId: 'source_owned' };
+  f.putJSON(POLICY_PATH, f.policy);
+  assert.throws(() => createPublicMap(f.root), /requires its approved claim and cited source/);
+});
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'public-map-owned-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -133,6 +140,42 @@ test('source date precision and bibliographic-only labels are checked', t => {
   f.sources[0].date = '2025-02-30'; f.commit(); assert.throws(() => createPublicMap(f.root), /Invalid source date/);
   f.sources[0].date = '2025'; f.sources[0].bibliographic_only = false; f.commit();
   assert.throws(() => createPublicMap(f.root), /bibliographic/);
+});
+
+test('source history preserves date roles, partial precision and reviewed version', t => {
+  const f = fixture(t);
+  Object.assign(f.sources[0], { date: '2025-02-19', date_type: 'arxiv_revision',
+    first_submitted: '2024-04-24', revision: '2025-02-19', reprint_date: '2026-03', version_reviewed: 'v2' });
+  f.commit();
+  const first = f.save().nodes.find(n => n.kind === 'source');
+  assert.equal(first.firstSubmitted, '2024-04-24');
+  assert.equal(first.date, '2025-02-19');
+  assert.equal(first.revision, '2025-02-19');
+  assert.equal(first.reprintDate, '2026-03');
+  assert.equal(first.versionReviewed, 'v2');
+  assert.equal(first.reviewedOn, '2026-11-26');
+  assert.deepEqual(verifyPublicMap(f.root).nodes.find(n => n.kind === 'source'), first);
+  // Before this fix both semantic source records were identical. Hash metadata
+  // could identify changed inputs but did not expose the missing date role.
+  f.sources[0].first_submitted = '2024-04-25'; f.commit();
+  const second = createPublicMap(f.root).nodes.find(n => n.kind === 'source');
+  assert.notDeepEqual(first, second);
+  const { firstSubmitted: a, ...restA } = first, { firstSubmitted: b, ...restB } = second;
+  assert.notEqual(a, b);
+  assert.deepEqual(restA, restB);
+  delete f.sources[0].first_submitted; f.commit();
+  assert.equal(Object.hasOwn(createPublicMap(f.root).nodes.find(n => n.kind === 'source'), 'firstSubmitted'), false);
+});
+
+test('optional source history rejects invalid dates and versions rather than dropping them', t => {
+  const f = fixture(t);
+  for (const key of ['first_submitted', 'revision', 'reprint_date']) {
+    f.sources[0][key] = '2025-02-30'; f.commit();
+    assert.throws(() => createPublicMap(f.root), /Invalid/);
+    delete f.sources[0][key];
+  }
+  f.sources[0].version_reviewed = ''; f.commit();
+  assert.throws(() => createPublicMap(f.root), /Invalid reviewed version/);
 });
 
 test('duplicate identifiers, duplicate edges and dangling or mistyped relationships fail', t => {

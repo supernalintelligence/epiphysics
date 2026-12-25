@@ -161,5 +161,17 @@
     "limitation": "The result does not imply that bounded program verification or useful scientific prediction is impossible; application to a proposed system requires establishing the relevant formal hypotheses.",
     "bibliographic_only": true,
     "reviewed_on": "2026-11-25"
+  },
+  {
+    "id": "src_euclidean_tensor",
+    "kind": "source",
+    "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+    "url": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+    "date": "2026-11-24",
+    "date_type": "declared_publication",
+    "reviewed_on": "2026-12-03",
+    "bibliographic_only": true,
+    "claim_supported": "Theorem 1.1 and Figure 1, PDF page 2: shared-label price and independent-wire costs.",
+    "limitation": "Public map retains bibliographic metadata and the local reading’s PDF identity. The reported theorem is assumed; no local Lean proof check or empirical cross-domain validation is claimed."
   }
 ]
