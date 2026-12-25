@@ -73,3 +73,11 @@ describe('preprocessor .md links', () => {
     expect(render('[Ext](https://example.org/x.md)')).toContain('<a href="https://example.org/x.md">Ext</a>');
   });
 });
+
+describe('preprocessor raw HTML', () => {
+  it('keeps text on the last line of a raw HTML block', () => {
+    const html = render('<div>\nHello\n\n<b>x</b> more');
+    expect(html).toContain('Hello');
+    expect(html).toContain('<b>x</b> more');
+  });
+});

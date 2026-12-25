@@ -20,7 +20,7 @@ export default function AboutPage() {
           to the test.
         </p>
         <p>
-          Start with the <Link href="/overview">overview</Link> or the{' '}
+          Start with the <Link href="/overview">five-step example</Link> or the{' '}
           <Link href="/theory/series_map">theory series map</Link>.
         </p>
       </article>

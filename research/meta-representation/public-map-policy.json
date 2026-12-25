@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25",
+  "sourceCommit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207",
   "catalogFiles": [
     "registry.json",
     "sources-control.json",
@@ -68,7 +68,10 @@
     "transform_encode",
     "transform_revise",
     "x402",
-    "zep"
+    "zep",
+    "claim_euclidean_price",
+    "claim_tensor_transfer_limit",
+    "src_euclidean_tensor"
   ],
   "documents": {
     "doc_dated_delivery_protocol": {
@@ -119,5 +122,9 @@
       "repoPath": "docs/experiments/retrieval-coverage.md",
       "href": "/experiments/retrieval-coverage"
     }
+  },
+  "theoremApplication": {
+    "claimId": "claim_euclidean_price",
+    "sourceId": "src_euclidean_tensor"
   }
 }

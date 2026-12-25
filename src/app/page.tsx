@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ResearchHome from '@/components/home/ResearchHome';
+import Story from '@/components/story/Story';
 import { loadSiteConfig } from '@/lib/server/config';
 
 export function generateMetadata(): Metadata {
@@ -14,4 +15,4 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function Home() { return <ResearchHome />; }
+export default function Home() { return <><Story /><ResearchHome /></>; }

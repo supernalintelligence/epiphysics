@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Neighborhood from './Neighborhood';
+import TheoremDetails from './TheoremDetails';
 import { EVIDENCE_ORIGINS, evidenceCounts, evidenceOrigin, startingClaim, type EvidenceOrigin } from './evidence';
 import { BASIS_LABELS, EDGE_LABELS, GROUPS, STATUS_LABELS, claimsIn, edgeKey, filterClaims,
   groupedEdges, immediateEdges, resolveClaim, selectionUrl, type ClaimStatus, type MapNode, type ResearchMapData } from './model';
@@ -19,6 +20,12 @@ const statusMeaning: Record<ClaimStatus, string> = {
 function NodeDetails({ node, data }: { node: MapNode; data: ResearchMapData }) {
   if (node.kind === 'source') return <div className={s.nodeDetails}>
     <p>{node.bibliographicOnly ? 'Bibliographic source' : 'Source'}{node.date ? <> · {node.dateType ? node.dateType.replace(/_/g, ' ') : 'Date'}: <time dateTime={node.date}>{node.date}</time></> : ' · Date not recorded'}{node.reviewedOn && <> · Reviewed <time dateTime={node.reviewedOn}>{node.reviewedOn}</time></>}</p>
+    {(node.firstSubmitted || node.revision || node.reprintDate || node.versionReviewed) && <p>
+      {node.firstSubmitted && <span>First submitted: <time dateTime={node.firstSubmitted}>{node.firstSubmitted}</time>. </span>}
+      {node.revision && <span>Revision: <time dateTime={node.revision}>{node.revision}</time>. </span>}
+      {node.reprintDate && <span>Reprint: <time dateTime={node.reprintDate}>{node.reprintDate}</time>. </span>}
+      {node.versionReviewed && <span>Version reviewed: {node.versionReviewed}.</span>}
+    </p>}
     {node.limitations.length > 0 && <ul>{node.limitations.map((limit, index) => <li key={index}>{limit}</li>)}</ul>}
   </div>;
   if (node.kind === 'document') return <div className={s.nodeDetails}>
@@ -135,6 +142,7 @@ export default function ResearchMap({ data }: { data: ResearchMapData }) {
             <p className={s.statement}>{selected.statement}</p>
             <p className={s.statusMeaning}>{statusMeaning[selected.status]}</p>
             <p className={s.claimId}>Claim ID: <code>{selected.id}</code></p>
+            {selected.theorem ? <TheoremDetails key={selected.id} theorem={selected.theorem} /> : <p className={s.statusMeaning}>No application checker is attached to this claim. Read its sources and assumptions before transferring it to a new use.</p>}
             <div className={s.relationshipHeading}><h3>Connected evidence and ideas</h3><button className={s.diagramButton} aria-expanded={showGraph} aria-controls={diagramId} onClick={() => setShowGraph(value => !value)}>{showGraph ? 'Hide diagram' : 'Show diagram'}</button></div>
             <div id={diagramId} hidden={!showGraph}>{showGraph && <Neighborhood nodes={data.nodes} edges={selectedEdges} selected={selected} claimLabels={claimLabels} />}</div>
             {groups.map(group => {

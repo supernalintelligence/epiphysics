@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25",
-  "catalogHash": "30669f50a053699130520a675b747333215a2ce42b3578fe020faf6eabf76815",
+  "sourceCommit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207",
+  "catalogHash": "2747698f7c2e9b3889fe4a6285495f3917e8f5b8c6cb529cf60f76e99a2865db",
   "nodes": [
     {
       "id": "beir",
@@ -10,6 +10,7 @@
       "href": "https://arxiv.org/abs/2104.08663v4",
       "date": "2021-10-21",
       "dateType": "arxiv_revision",
+      "firstSubmitted": "2021-04-17",
       "reviewedOn": "2026-11-25",
       "bibliographicOnly": true,
       "limitations": [
@@ -47,6 +48,792 @@
       "statement": "In one owned twelve-case simulation, both 2048-byte views completed four of five observable opportunities and four of seven world opportunities, but missed opposite storage-pressure cases. Both lossless controls completed five of five observable opportunities. This is an exposed development comparison of full retention/view systems, not graph superiority, broad predictive capability or live exchange evidence.",
       "status": "reported_result",
       "basis": "observed"
+    },
+    {
+      "id": "claim_euclidean_price",
+      "kind": "claim",
+      "title": "Shared labels and independent wires require different representations",
+      "statement": "Theorem 1.1 assigns compatible spectral prices to placed tensors. A binary label shared across a triangle costs half its perimeter; three independent edge wires cost the full perimeter. Preserving only pairwise site adjacency loses the label and port distinctions needed to justify these applications.",
+      "status": "reported_result",
+      "basis": "reported",
+      "theorem": {
+        "theoremId": "egt:theorem_1_1",
+        "title": "Theorem 1.1: Euclidean prices",
+        "source": {
+          "href": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+          "page": 2,
+          "pdfSha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+        },
+        "quantifiers": "For every coefficient field k and real Hilbert space K, there exists one compatible price assignment H satisfying all three clauses.",
+        "clauses": [
+          "Shared labels: H(Δ_S(q)) = W(S) log₂(q) for every finite nonempty S and integer q ≥ 1.",
+          "Spectral realization: on each finite positive-diameter site set, H is mean width times the logarithm of a spectral point, with grouping, padding and compatibility.",
+          "Placement invariance: for nonzero tensors, H depends only on labeled distances and scales linearly under nonnegative scaling."
+        ],
+        "statement": {
+          "op": "forall",
+          "binders": [
+            {
+              "id": "k",
+              "type": {
+                "constructor": "field",
+                "arguments": []
+              }
+            },
+            {
+              "id": "K",
+              "type": {
+                "constructor": "real_hilbert_space",
+                "arguments": []
+              }
+            }
+          ],
+          "body": {
+            "op": "exists",
+            "binders": [
+              {
+                "id": "H",
+                "type": {
+                  "constructor": "compatible_tensor_price_assignment",
+                  "arguments": [
+                    {
+                      "ref": "k"
+                    },
+                    {
+                      "ref": "K"
+                    }
+                  ]
+                }
+              }
+            ],
+            "body": {
+              "op": "all_of",
+              "args": [
+                {
+                  "op": "forall",
+                  "binders": [
+                    {
+                      "id": "S1",
+                      "type": {
+                        "constructor": "finite_nonempty_subset",
+                        "arguments": [
+                          {
+                            "ref": "K"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "q1",
+                      "type": {
+                        "constructor": "positive_integer",
+                        "arguments": []
+                      }
+                    }
+                  ],
+                  "body": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "price",
+                        "args": [
+                          {
+                            "ref": "H"
+                          },
+                          {
+                            "op": "diagonal_tensor",
+                            "args": [
+                              {
+                                "ref": "k"
+                              },
+                              {
+                                "ref": "S1"
+                              },
+                              {
+                                "ref": "q1"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "site_placement",
+                            "args": [
+                              {
+                                "ref": "S1"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "multiply",
+                        "args": [
+                          {
+                            "op": "mean_width",
+                            "args": [
+                              {
+                                "ref": "S1"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "log2",
+                            "args": [
+                              {
+                                "ref": "q1"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "clause_id": "shared_label_price"
+                },
+                {
+                  "op": "forall",
+                  "binders": [
+                    {
+                      "id": "S2",
+                      "type": {
+                        "constructor": "finite_positive_diameter_subset",
+                        "arguments": [
+                          {
+                            "ref": "K"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "body": {
+                    "op": "exists",
+                    "binders": [
+                      {
+                        "id": "F2",
+                        "type": {
+                          "constructor": "spectral_point",
+                          "arguments": [
+                            {
+                              "op": "tensor_semiring",
+                              "args": [
+                                {
+                                  "ref": "k"
+                                },
+                                {
+                                  "ref": "S2"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "body": {
+                      "op": "forall",
+                      "binders": [
+                        {
+                          "id": "T2",
+                          "type": {
+                            "constructor": "finite_tensor",
+                            "arguments": [
+                              {
+                                "ref": "k"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "id": "x2",
+                          "type": {
+                            "constructor": "placement",
+                            "arguments": [
+                              {
+                                "op": "indices",
+                                "args": [
+                                  {
+                                    "ref": "T2"
+                                  }
+                                ]
+                              },
+                              {
+                                "ref": "S2"
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "body": {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "price",
+                            "args": [
+                              {
+                                "ref": "H"
+                              },
+                              {
+                                "ref": "T2"
+                              },
+                              {
+                                "ref": "x2"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "op": "mean_width",
+                                "args": [
+                                  {
+                                    "ref": "S2"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "log2",
+                                "args": [
+                                  {
+                                    "op": "spectral_evaluation",
+                                    "args": [
+                                      {
+                                        "ref": "F2"
+                                      },
+                                      {
+                                        "op": "group_and_pad",
+                                        "args": [
+                                          {
+                                            "ref": "T2"
+                                          },
+                                          {
+                                            "ref": "x2"
+                                          },
+                                          {
+                                            "ref": "S2"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "clause_id": "spectral_realization"
+                },
+                {
+                  "op": "forall",
+                  "binders": [
+                    {
+                      "id": "T3",
+                      "type": {
+                        "constructor": "nonzero_finite_tensor",
+                        "arguments": [
+                          {
+                            "ref": "k"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "x3",
+                      "type": {
+                        "constructor": "placement",
+                        "arguments": [
+                          {
+                            "op": "indices",
+                            "args": [
+                              {
+                                "ref": "T3"
+                              }
+                            ]
+                          },
+                          {
+                            "ref": "K"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "y3",
+                      "type": {
+                        "constructor": "placement",
+                        "arguments": [
+                          {
+                            "op": "indices",
+                            "args": [
+                              {
+                                "ref": "T3"
+                              }
+                            ]
+                          },
+                          {
+                            "ref": "K"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "t3",
+                      "type": {
+                        "constructor": "nonnegative_real",
+                        "arguments": []
+                      }
+                    }
+                  ],
+                  "body": {
+                    "op": "all_of",
+                    "args": [
+                      {
+                        "op": "implies",
+                        "args": [
+                          {
+                            "op": "equal_labeled_distances",
+                            "args": [
+                              {
+                                "ref": "x3"
+                              },
+                              {
+                                "ref": "y3"
+                              }
+                            ]
+                          },
+                          {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "price",
+                                "args": [
+                                  {
+                                    "ref": "H"
+                                  },
+                                  {
+                                    "ref": "T3"
+                                  },
+                                  {
+                                    "ref": "x3"
+                                  }
+                                ]
+                              },
+                              {
+                                "op": "price",
+                                "args": [
+                                  {
+                                    "ref": "H"
+                                  },
+                                  {
+                                    "ref": "T3"
+                                  },
+                                  {
+                                    "ref": "y3"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "args": [
+                          {
+                            "op": "price",
+                            "args": [
+                              {
+                                "ref": "H"
+                              },
+                              {
+                                "ref": "T3"
+                              },
+                              {
+                                "op": "scale_placement",
+                                "args": [
+                                  {
+                                    "ref": "t3"
+                                  },
+                                  {
+                                    "ref": "x3"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "op": "multiply",
+                            "args": [
+                              {
+                                "ref": "t3"
+                              },
+                              {
+                                "op": "price",
+                                "args": [
+                                  {
+                                    "ref": "H"
+                                  },
+                                  {
+                                    "ref": "T3"
+                                  },
+                                  {
+                                    "ref": "x3"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "clause_id": "placement_invariance"
+                }
+              ]
+            }
+          }
+        },
+        "entities": [
+          {
+            "id": "egt:field",
+            "name": "Coefficient field k",
+            "definition": "Field containing tensor entries. Distinct from the real Hilbert placement space."
+          },
+          {
+            "id": "egt:hilbert",
+            "name": "Placement space K",
+            "definition": "Real Hilbert space in the manuscript main theorem."
+          },
+          {
+            "id": "egt:tensor",
+            "name": "Tensor T",
+            "definition": "A tensor over k with specified ordered local factors and a coefficient or support rule."
+          },
+          {
+            "id": "egt:leg",
+            "name": "Tensor leg",
+            "definition": "An indexed factor with its own dimension. Multiple legs may be grouped at a party or site."
+          },
+          {
+            "id": "egt:site",
+            "name": "Site",
+            "definition": "A position in the spectral or Hilbert space; not synonymous with a tensor or a social actor."
+          },
+          {
+            "id": "egt:placement",
+            "name": "Placement x",
+            "definition": "Assignment of the tensor indices to sites while keeping its coefficient array fixed."
+          },
+          {
+            "id": "egt:diagonal",
+            "name": "Diagonal tensor Delta_S(q)",
+            "definition": "Sum over j of the tensor product of e_j at all sites in S; carries one common q-valued label."
+          },
+          {
+            "id": "egt:wire",
+            "name": "Wire E_ab(q)",
+            "definition": "Two-site diagonal tensor. A binary wire is e_0 tensor e_0 plus e_1 tensor e_1."
+          },
+          {
+            "id": "egt:spectral_point",
+            "name": "Spectral point F",
+            "definition": "A normalized nonnegative tensor invariant additive on direct sums, multiplicative on tensor products and monotone under local restriction."
+          },
+          {
+            "id": "egt:price",
+            "name": "Spectral price H",
+            "definition": "Scaled base-two logarithm of a compatible spectral point; the scale on finite positive-diameter S is W(S) in Theorem 1.1."
+          },
+          {
+            "id": "egt:mean_width",
+            "name": "Normalized mean width W",
+            "definition": "Mean projected width normalized so a segment has its length; W(S)=sqrt(2*pi)*E[max_s <g,s>]."
+          }
+        ],
+        "scope": "This checker handles Q, three distinct sites in Euclidean R², and at most six binary ports. It checks exact coefficients in the supplied grouped basis. Only the shared-label clause is executed.",
+        "assurance": "The reported theorem is assumed. Its proof was not checked locally. Example coordinates are constructed; spectral price is not money or utility.",
+        "applications": [
+          {
+            "id": "egt:figure_1_shared",
+            "decision": "accepted",
+            "title": "Shared binary label",
+            "checks": [
+              {
+                "predicate": "reviewed_theorem_record",
+                "passed": true,
+                "detail": "Scoped statement, definitions and source binding match the reviewed rule."
+              },
+              {
+                "predicate": "selected_price_is_the_theorem_witness",
+                "passed": true,
+                "detail": "H must be the witness supplied by Theorem 1.1 for Q and Euclidean R^2, not an arbitrary cost function."
+              },
+              {
+                "predicate": "supported_field_and_geometry",
+                "passed": true,
+                "detail": "The current checker handles Q, three distinct sites in Euclidean R^2 and at most six binary ports. These are checker limits, not limits of the theorem."
+              },
+              {
+                "predicate": "equal_grouped_dimensions",
+                "passed": true,
+                "detail": {
+                  "local_dimensions": {
+                    "A": 2,
+                    "B": 2,
+                    "C": 2
+                  },
+                  "required": "Every site has the same basis dimension q."
+                }
+              },
+              {
+                "predicate": "coefficients_match_diagonal_in_supplied_basis",
+                "passed": true,
+                "detail": {
+                  "expected_nonzero_coefficients": 2,
+                  "actual_nonzero_coefficients": 2,
+                  "coefficient_domain": "Q",
+                  "nonzero_values": 1,
+                  "method": "Enumerated the complete binary-port tensor, grouped each site's ordered indices, and compared exact support to Delta_S(q)."
+                }
+              }
+            ],
+            "bindings": {
+              "k": {
+                "entity": "field:Q",
+                "value": "Q"
+              },
+              "K": {
+                "value": "R^2",
+                "metric": "euclidean"
+              },
+              "H": {
+                "kind": "chosen_existential_witness",
+                "theorem_id": "egt:theorem_1_1",
+                "coefficient_field": "Q",
+                "space": "R^2",
+                "metric": "euclidean",
+                "trust": "reported_theorem_assumed"
+              },
+              "S1": {
+                "entities": [
+                  "site:A",
+                  "site:B",
+                  "site:C"
+                ],
+                "coordinates": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ]
+              },
+              "matched_tensor": "tensor",
+              "q1": {
+                "type": "positive_integer",
+                "value": 2,
+                "derived_from": "grouped port dimensions"
+              }
+            },
+            "conclusion": {
+              "status": "derived_under_reported_theorem",
+              "subject_entity": "tensor",
+              "quantity": "H(T;x) for the selected theorem witness",
+              "symbolic": "W(S1) * log2(q1)",
+              "mean_width": 6,
+              "q": 2,
+              "numeric_value": 6,
+              "numeric_method": "IEEE-754 evaluation of the planar mean-width formula; coefficients checked exactly"
+            },
+            "counterexample": null,
+            "separateProductPrice": 6,
+            "dimensions": {
+              "A": 2,
+              "B": 2,
+              "C": 2
+            },
+            "ports": [
+              {
+                "id": "port:A.i",
+                "site": "site:A",
+                "label": "label:i",
+                "slot": 0
+              },
+              {
+                "id": "port:B.i",
+                "site": "site:B",
+                "label": "label:i",
+                "slot": 0
+              },
+              {
+                "id": "port:C.i",
+                "site": "site:C",
+                "label": "label:i",
+                "slot": 0
+              }
+            ]
+          },
+          {
+            "id": "egt:figure_1_independent",
+            "decision": "rejected",
+            "title": "Independent edge wires",
+            "checks": [
+              {
+                "predicate": "reviewed_theorem_record",
+                "passed": true,
+                "detail": "Scoped statement, definitions and source binding match the reviewed rule."
+              },
+              {
+                "predicate": "selected_price_is_the_theorem_witness",
+                "passed": true,
+                "detail": "H must be the witness supplied by Theorem 1.1 for Q and Euclidean R^2, not an arbitrary cost function."
+              },
+              {
+                "predicate": "supported_field_and_geometry",
+                "passed": true,
+                "detail": "The current checker handles Q, three distinct sites in Euclidean R^2 and at most six binary ports. These are checker limits, not limits of the theorem."
+              },
+              {
+                "predicate": "equal_grouped_dimensions",
+                "passed": true,
+                "detail": {
+                  "local_dimensions": {
+                    "A": 4,
+                    "B": 4,
+                    "C": 4
+                  },
+                  "required": "Every site has the same basis dimension q."
+                }
+              },
+              {
+                "predicate": "coefficients_match_diagonal_in_supplied_basis",
+                "passed": false,
+                "detail": {
+                  "expected_nonzero_coefficients": 4,
+                  "actual_nonzero_coefficients": 8,
+                  "coefficient_domain": "Q",
+                  "nonzero_values": 1,
+                  "method": "Enumerated the complete binary-port tensor, grouped each site's ordered indices, and compared exact support to Delta_S(q)."
+                }
+              }
+            ],
+            "bindings": {
+              "k": {
+                "entity": "field:Q",
+                "value": "Q"
+              },
+              "K": {
+                "value": "R^2",
+                "metric": "euclidean"
+              },
+              "H": {
+                "kind": "chosen_existential_witness",
+                "theorem_id": "egt:theorem_1_1",
+                "coefficient_field": "Q",
+                "space": "R^2",
+                "metric": "euclidean",
+                "trust": "reported_theorem_assumed"
+              },
+              "S1": {
+                "entities": [
+                  "site:A",
+                  "site:B",
+                  "site:C"
+                ],
+                "coordinates": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ]
+              },
+              "matched_tensor": "tensor",
+              "q1": {
+                "type": "positive_integer",
+                "value": 4,
+                "derived_from": "grouped port dimensions"
+              }
+            },
+            "conclusion": null,
+            "counterexample": {
+              "site_basis_indices": {
+                "A": 0,
+                "B": 1,
+                "C": 2
+              },
+              "tensor_coefficient": 1,
+              "required_diagonal_coefficient": 0,
+              "port_assignment": {
+                "port:A.ab": 0,
+                "port:A.ca": 0,
+                "port:B.ab": 0,
+                "port:B.bc": 1,
+                "port:C.bc": 1,
+                "port:C.ca": 0
+              }
+            },
+            "separateProductPrice": 12,
+            "dimensions": {
+              "A": 4,
+              "B": 4,
+              "C": 4
+            },
+            "ports": [
+              {
+                "id": "port:A.ab",
+                "site": "site:A",
+                "label": "label:i_AB",
+                "slot": 0
+              },
+              {
+                "id": "port:A.ca",
+                "site": "site:A",
+                "label": "label:k_CA",
+                "slot": 1
+              },
+              {
+                "id": "port:B.ab",
+                "site": "site:B",
+                "label": "label:i_AB",
+                "slot": 0
+              },
+              {
+                "id": "port:B.bc",
+                "site": "site:B",
+                "label": "label:j_BC",
+                "slot": 1
+              },
+              {
+                "id": "port:C.bc",
+                "site": "site:C",
+                "label": "label:j_BC",
+                "slot": 0
+              },
+              {
+                "id": "port:C.ca",
+                "site": "site:C",
+                "label": "label:k_CA",
+                "slot": 1
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "claim_exchange",
@@ -161,6 +948,14 @@
       "basis": "inferred"
     },
     {
+      "id": "claim_tensor_transfer_limit",
+      "kind": "claim",
+      "title": "Spectral price does not establish a price for organizations or AI control",
+      "statement": "The tensor theorem concerns specified algebraic operations and Euclidean placements. Applying it to money, organizational control or AI capability would require an explicit mapping of entities and operations, a justified interpretation of the quantity, and domain evidence. This research record supplies no such validation.",
+      "status": "contested",
+      "basis": "inferred"
+    },
+    {
       "id": "claim_transparency_scope",
       "kind": "claim",
       "title": "Receipt inclusion, statement accuracy and issuance order are separate",
@@ -182,7 +977,7 @@
       "title": "Fixed first-delivery and timing protocol",
       "href": "/experiments/dated-artifact-delivery",
       "contentHash": "0efe8bee9be819e47da68dd53045f2a67fa7ae2f42985fec37ecf05a93dc0451",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_decision_information_result",
@@ -190,7 +985,7 @@
       "title": "Verification claims, retention losses and dated evidence",
       "href": "/experiments/results/2026-11-26-decision-information-limits",
       "contentHash": "defa61e64c0a73400f47b5b6e5ff29370e15a31c4ccb0a74e30cd0f7fb7f955d",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_decision_pilot_protocol",
@@ -198,7 +993,7 @@
       "title": "Owned release-or-hold comparison protocol",
       "href": "/experiments/control-exchange-decision-pilot",
       "contentHash": "2fdd7fc31466b722fe639aaae77284dd1f5f71d67d5dd73662d5fe9b64e1d62c",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_decision_pilot_result",
@@ -206,7 +1001,7 @@
       "title": "Two compact records with opposite missed decisions",
       "href": "/experiments/results/2026-11-26-decision-pilot",
       "contentHash": "13242b1083a7ae94fb786f5af88137739b5e3f01ece87c3e5c90748f406f86dd",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_first_dated_delivery_result",
@@ -214,7 +1009,7 @@
       "title": "First registered maintenance delivery and independent check",
       "href": "/experiments/results/2026-11-26-first-dated-delivery",
       "contentHash": "192a4fdfee70024a083488cb6af9ffb061c31de4bdea79347f91633a159ee641",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_fixed_clause_probe_protocol",
@@ -222,7 +1017,7 @@
       "title": "Fixed two-clause development diagnostic",
       "href": "/experiments/retrieval-fixed-clause-probe",
       "contentHash": "08d57abf0af5631d3e5595aebf9614601b0522e01cd18076d8b1ca6ce0f41c84",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_fixed_clause_probe_run",
@@ -230,7 +1025,7 @@
       "title": "Fixed clause recovery with a larger retrieval budget",
       "href": "/experiments/results/2026-11-26-retrieval-probe",
       "contentHash": "c36b1091a7bee7dba41c9ecc98bf36412a39f14453d6432a2418c693db60a968",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_fresh_decision_protocol",
@@ -238,7 +1033,7 @@
       "title": "Fixed fresh decision comparison protocol",
       "href": "/experiments/control-exchange-fresh-comparison",
       "contentHash": "84acc2522e0b4e56b9708c57cced74763e59c3767f4dc684c6a410fbc2e21725",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_fresh_decision_result",
@@ -246,7 +1041,7 @@
       "title": "Equal fresh totals and invalid-delivery effects",
       "href": "/experiments/results/2026-11-26-fresh-decision-comparison",
       "contentHash": "21c9c9692913ca7e1af3b107d9b74f7d702fddccf3bca8b70d80b49f6151ca6b",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_protocol",
@@ -254,15 +1049,15 @@
       "title": "Prospective observatory protocol",
       "href": "/experiments/prospective-observatory",
       "contentHash": "1f7805302fea4dfb8c8822913c8f018f2c044712362b6d11f7b5a224d19b1f43",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_research",
       "kind": "document",
       "title": "Recursive research program",
       "href": "/research/recursive-research-program",
-      "contentHash": "f72ba5dec57c7862fc49bbddcbddf128297fed5218c7fc009beab66d8426c81f",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "contentHash": "e962433f1024097d7be310d59b805eea04138e70b450912d27f5afcfd105ba7b",
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "doc_retrieval_coverage_protocol",
@@ -270,7 +1065,7 @@
       "title": "Fresh complete-support and paired-question protocol",
       "href": "/experiments/retrieval-coverage",
       "contentHash": "73c25155e2e38584f908fae68a8de8ce9cc79200887ebb0c6ae90418eaae8906",
-      "commit": "85241ac5d6c76ff2fc7d029b3900c600a54b9f25"
+      "commit": "70bb36d7d87322d75d1fcd82176a8bf26fd79207"
     },
     {
       "id": "erc8004",
@@ -352,6 +1147,7 @@
       "href": "https://arxiv.org/abs/2404.16130v2",
       "date": "2025-02-19",
       "dateType": "arxiv_revision",
+      "firstSubmitted": "2024-04-24",
       "reviewedOn": "2026-11-25",
       "bibliographicOnly": true,
       "limitations": [
@@ -430,6 +1226,7 @@
       "href": "https://arxiv.org/html/2502.11371v4",
       "date": "2026-11-07",
       "dateType": "arxiv_revision",
+      "firstSubmitted": "2025-02-17",
       "reviewedOn": "2026-11-25",
       "bibliographicOnly": true,
       "limitations": [
@@ -505,6 +1302,19 @@
       "bibliographicOnly": true,
       "limitations": [
         "Conformance is not factual correctness or causal identification."
+      ]
+    },
+    {
+      "id": "src_euclidean_tensor",
+      "kind": "source",
+      "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+      "href": "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "date": "2026-11-24",
+      "dateType": "declared_publication",
+      "reviewedOn": "2026-12-03",
+      "bibliographicOnly": true,
+      "limitations": [
+        "Public map retains bibliographic metadata and the local reading’s PDF identity. The reported theorem is assumed; no local Lean proof check or empirical cross-domain validation is claimed."
       ]
     },
     {
@@ -601,6 +1411,21 @@
       "source": "claim_decision_retention_result",
       "target": "exp_fresh_decision_comparison",
       "type": "motivates"
+    },
+    {
+      "source": "claim_euclidean_price",
+      "target": "claim_meta",
+      "type": "depends_on"
+    },
+    {
+      "source": "claim_euclidean_price",
+      "target": "doc_research",
+      "type": "cites"
+    },
+    {
+      "source": "claim_euclidean_price",
+      "target": "src_euclidean_tensor",
+      "type": "cites"
     },
     {
       "source": "claim_exchange",
@@ -813,6 +1638,21 @@
       "type": "cites"
     },
     {
+      "source": "claim_tensor_transfer_limit",
+      "target": "claim_euclidean_price",
+      "type": "challenges"
+    },
+    {
+      "source": "claim_tensor_transfer_limit",
+      "target": "doc_research",
+      "type": "cites"
+    },
+    {
+      "source": "claim_tensor_transfer_limit",
+      "target": "src_euclidean_tensor",
+      "type": "cites"
+    },
+    {
       "source": "claim_transparency_scope",
       "target": "rfc9943_scitt",
       "type": "cites"
@@ -905,5 +1745,5 @@
     "Proposed experiment and representation nodes describe catalog concepts, not the completion status of associated runs. Challenges may describe qualifications or competing mechanisms.",
     "The source commit and document digests identify retained local bytes. They are not independent timestamps or evidence of historical availability."
   ],
-  "payloadHash": "c3c0b470963e7ce62a1701dea48e8e7ecb76f46a2f57397937b3903d721c2ab5"
+  "payloadHash": "4231a2e36129ae079debb086dc339f062e81abe1cd4a27a0af45e967a3eebf8a"
 }

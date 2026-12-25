@@ -1,0 +1,279 @@
+{
+  "theorem_id": "egt:theorem_1_1",
+  "rule_scope": {
+    "id": "egt:theorem_1_1/shared_label_price",
+    "clause_id": "shared_label_price",
+    "checker_scope": {
+      "coefficient_field": "Q",
+      "placement_space": "R^2",
+      "metric": "euclidean",
+      "site_count": 3,
+      "distinct_site_positions": true,
+      "tensor_encoding": "binary-shared-label-product-over-Q",
+      "max_ports": 6
+    },
+    "premises": [
+      "selected_price_is_the_theorem_witness",
+      "supported_field_and_geometry",
+      "equal_grouped_dimensions",
+      "coefficients_match_diagonal_in_supplied_basis"
+    ],
+    "conclusion": "H(T;x) = W(S) log2(q), for the matched diagonal tensor and the selected theorem witness.",
+    "not_executed": [
+      "spectral_realization clause",
+      "placement_invariance clause",
+      "general-field or infinite-dimensional application",
+      "construction or proof checking of a price on arbitrary tensors"
+    ]
+  },
+  "applications": [
+    {
+      "example_id": "egt:figure_1_shared",
+      "application": {
+        "theorem_id": "egt:theorem_1_1",
+        "clause_id": "shared_label_price",
+        "decision": "accepted",
+        "checks": [
+          {
+            "predicate": "reviewed_theorem_record",
+            "passed": true,
+            "detail": "Scoped statement, definitions and source binding match the reviewed rule."
+          },
+          {
+            "predicate": "selected_price_is_the_theorem_witness",
+            "passed": true,
+            "detail": "H must be the witness supplied by Theorem 1.1 for Q and Euclidean R^2, not an arbitrary cost function."
+          },
+          {
+            "predicate": "supported_field_and_geometry",
+            "passed": true,
+            "detail": "The current checker handles Q, three distinct sites in Euclidean R^2 and at most six binary ports. These are checker limits, not limits of the theorem."
+          },
+          {
+            "predicate": "equal_grouped_dimensions",
+            "passed": true,
+            "detail": {
+              "local_dimensions": {
+                "A": 2,
+                "B": 2,
+                "C": 2
+              },
+              "required": "Every site has the same basis dimension q."
+            }
+          },
+          {
+            "predicate": "coefficients_match_diagonal_in_supplied_basis",
+            "passed": true,
+            "detail": {
+              "expected_nonzero_coefficients": 2,
+              "actual_nonzero_coefficients": 2,
+              "coefficient_domain": "Q",
+              "nonzero_values": 1,
+              "method": "Enumerated the complete binary-port tensor, grouped each site's ordered indices, and compared exact support to Delta_S(q)."
+            }
+          }
+        ],
+        "bindings": {
+          "k": {
+            "entity": "field:Q",
+            "value": "Q"
+          },
+          "K": {
+            "value": "R^2",
+            "metric": "euclidean"
+          },
+          "H": {
+            "kind": "chosen_existential_witness",
+            "theorem_id": "egt:theorem_1_1",
+            "coefficient_field": "Q",
+            "space": "R^2",
+            "metric": "euclidean",
+            "trust": "reported_theorem_assumed"
+          },
+          "S1": {
+            "entities": [
+              "site:A",
+              "site:B",
+              "site:C"
+            ],
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          "matched_tensor": "tensor",
+          "q1": {
+            "type": "positive_integer",
+            "value": 2,
+            "derived_from": "grouped port dimensions"
+          }
+        },
+        "conclusion": {
+          "status": "derived_under_reported_theorem",
+          "subject_entity": "tensor",
+          "quantity": "H(T;x) for the selected theorem witness",
+          "symbolic": "W(S1) * log2(q1)",
+          "mean_width": 6.0,
+          "q": 2,
+          "numeric_value": 6.0,
+          "numeric_method": "IEEE-754 evaluation of the planar mean-width formula; coefficients checked exactly"
+        },
+        "assurance": "Application conditional on the reported theorem; no theorem proof was checked.",
+        "theorem_bundle_sha256": "c51490406e75bda7f56571a4fc9711392f50d5fdde937664c56d3b9a2d07649c",
+        "graph_sha256": "f0945bd5c3ffe3358aed2c1cd51c2041505f16308c30e1e646c6486cccb91dcd",
+        "source": {
+          "document": "egt:paper",
+          "pdf_sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+          "pdf_pages": [
+            2
+          ],
+          "locator": "Theorem 1.1 (Euclidean prices)"
+        },
+        "derivation": [
+          "Instantiate universal k,K by Q and Euclidean R^2.",
+          "Choose the single existential H supplied by the reported theorem.",
+          "Match the represented tensor to Delta_S(q) using its full coefficients in the supplied basis.",
+          "Instantiate shared_label_price at these sites and derived q.",
+          "Evaluate W(S) log2(q), with planar W equal to half the hull perimeter."
+        ]
+      },
+      "exact_serialization_replay": true,
+      "separate_tensor_product_evaluation": 6.0
+    },
+    {
+      "example_id": "egt:figure_1_independent",
+      "application": {
+        "theorem_id": "egt:theorem_1_1",
+        "clause_id": "shared_label_price",
+        "decision": "rejected",
+        "checks": [
+          {
+            "predicate": "reviewed_theorem_record",
+            "passed": true,
+            "detail": "Scoped statement, definitions and source binding match the reviewed rule."
+          },
+          {
+            "predicate": "selected_price_is_the_theorem_witness",
+            "passed": true,
+            "detail": "H must be the witness supplied by Theorem 1.1 for Q and Euclidean R^2, not an arbitrary cost function."
+          },
+          {
+            "predicate": "supported_field_and_geometry",
+            "passed": true,
+            "detail": "The current checker handles Q, three distinct sites in Euclidean R^2 and at most six binary ports. These are checker limits, not limits of the theorem."
+          },
+          {
+            "predicate": "equal_grouped_dimensions",
+            "passed": true,
+            "detail": {
+              "local_dimensions": {
+                "A": 4,
+                "B": 4,
+                "C": 4
+              },
+              "required": "Every site has the same basis dimension q."
+            }
+          },
+          {
+            "predicate": "coefficients_match_diagonal_in_supplied_basis",
+            "passed": false,
+            "detail": {
+              "expected_nonzero_coefficients": 4,
+              "actual_nonzero_coefficients": 8,
+              "coefficient_domain": "Q",
+              "nonzero_values": 1,
+              "method": "Enumerated the complete binary-port tensor, grouped each site's ordered indices, and compared exact support to Delta_S(q)."
+            }
+          }
+        ],
+        "bindings": {
+          "k": {
+            "entity": "field:Q",
+            "value": "Q"
+          },
+          "K": {
+            "value": "R^2",
+            "metric": "euclidean"
+          },
+          "H": {
+            "kind": "chosen_existential_witness",
+            "theorem_id": "egt:theorem_1_1",
+            "coefficient_field": "Q",
+            "space": "R^2",
+            "metric": "euclidean",
+            "trust": "reported_theorem_assumed"
+          },
+          "S1": {
+            "entities": [
+              "site:A",
+              "site:B",
+              "site:C"
+            ],
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          "matched_tensor": "tensor",
+          "q1": {
+            "type": "positive_integer",
+            "value": 4,
+            "derived_from": "grouped port dimensions"
+          }
+        },
+        "conclusion": null,
+        "assurance": "Application conditional on the reported theorem; no theorem proof was checked.",
+        "theorem_bundle_sha256": "c51490406e75bda7f56571a4fc9711392f50d5fdde937664c56d3b9a2d07649c",
+        "graph_sha256": "c232601ec8924a7dd2c590b07ce23da09cc7855ccbe04ba41bdd1e09d3040e4a",
+        "source": {
+          "document": "egt:paper",
+          "pdf_sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+          "pdf_pages": [
+            2
+          ],
+          "locator": "Theorem 1.1 (Euclidean prices)"
+        },
+        "reason": "coefficients_match_diagonal_in_supplied_basis",
+        "counterexample": {
+          "site_basis_indices": {
+            "A": 0,
+            "B": 1,
+            "C": 2
+          },
+          "tensor_coefficient": 1,
+          "required_diagonal_coefficient": 0,
+          "port_assignment": {
+            "port:A.ab": 0,
+            "port:A.ca": 0,
+            "port:B.ab": 0,
+            "port:B.bc": 1,
+            "port:C.bc": 1,
+            "port:C.ca": 0
+          }
+        }
+      },
+      "exact_serialization_replay": true,
+      "separate_tensor_product_evaluation": 12.0
+    }
+  ]
+}

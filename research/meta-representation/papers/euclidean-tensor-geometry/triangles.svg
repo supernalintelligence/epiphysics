@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1290" viewBox="0 0 1440 1290" role="img" aria-labelledby="title desc">
+<title id="title">Two triangle tensors and what a site-only view loses</title>
+<desc id="desc">Left: one binary label i connects ports A.i, B.i, C.i, with cost 6. Right: independent labels i_AB, j_BC, k_CA connect six ports, with cost 12. Both project to the same weighted triangle when ports and label identity are discarded, so that projection cannot determine the original cost.</desc>
+<rect width="1440" height="1290" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#182631">
+<text x="48" y="48" font-size="34" text-anchor="start" fill="#182631" font-weight="600">Two triangle tensors</text>
+<text x="48" y="84" font-size="21" text-anchor="start" fill="#182631" font-weight="400">Same sites: A=(0,0), B=(3,0), C=(0,4). Side lengths 3, 5, 4; perimeter P=12.</text>
+<text x="48" y="115" font-size="18" text-anchor="start" fill="#78858e" font-weight="400">Boxes = sites   •   circles = ports   •   diamonds = shared labels   •   colored lines = label membership</text>
+<line x1="720" y1="150" x2="720" y2="1090" stroke="#d7dfe4" stroke-width="1"/>
+<text x="48" y="170" font-size="27" text-anchor="start" fill="#182631" font-weight="600">One common label</text>
+<text x="48" y="202" font-size="20" text-anchor="start" fill="#182631" font-weight="400">1 binary label  ·  3 ports  ·  2 allowed assignments</text>
+<line x1="230" y1="513" x2="340" y2="405" stroke="#1766a4" stroke-width="3"/>
+<line x1="470" y1="513" x2="340" y2="405" stroke="#1766a4" stroke-width="3"/>
+<line x1="230" y1="297" x2="340" y2="405" stroke="#1766a4" stroke-width="3"/>
+<rect x="110" y="513" width="140" height="84" rx="8" fill="#f2f5f7" stroke="#c7d0d7"/>
+<text x="180" y="551" font-size="27" text-anchor="middle" fill="#182631" font-weight="600">A</text>
+<text x="180" y="578" font-size="17" text-anchor="middle" fill="#182631" font-weight="400">dimension 2</text>
+<rect x="450" y="513" width="140" height="84" rx="8" fill="#f2f5f7" stroke="#c7d0d7"/>
+<text x="520" y="551" font-size="27" text-anchor="middle" fill="#182631" font-weight="600">B</text>
+<text x="520" y="578" font-size="17" text-anchor="middle" fill="#182631" font-weight="400">dimension 2</text>
+<rect x="110" y="213" width="140" height="84" rx="8" fill="#f2f5f7" stroke="#c7d0d7"/>
+<text x="180" y="251" font-size="27" text-anchor="middle" fill="#182631" font-weight="600">C</text>
+<text x="180" y="278" font-size="17" text-anchor="middle" fill="#182631" font-weight="400">dimension 2</text>
+<circle cx="230" cy="513" r="7" fill="#ffffff" stroke="#1766a4" stroke-width="3"><title>port:A.i carries label:i</title></circle>
+<text x="215" y="503" font-size="18" text-anchor="end" fill="#182631" font-weight="400">A.i</text>
+<circle cx="470" cy="513" r="7" fill="#ffffff" stroke="#1766a4" stroke-width="3"><title>port:B.i carries label:i</title></circle>
+<text x="485" y="503" font-size="18" text-anchor="start" fill="#182631" font-weight="400">B.i</text>
+<circle cx="230" cy="297" r="7" fill="#ffffff" stroke="#1766a4" stroke-width="3"><title>port:C.i carries label:i</title></circle>
+<text x="258" y="305" font-size="18" text-anchor="start" fill="#182631" font-weight="400">C.i</text>
+<path d="M 288 405 L 340 375 L 392 405 L 340 435 Z" fill="#ffffff" stroke="#1766a4" stroke-width="2.5"/>
+<text x="340" y="411" font-size="18" text-anchor="middle" fill="#1766a4" font-weight="600">i</text>
+<text x="48" y="635" font-size="21" text-anchor="start" fill="#182631" font-weight="400">All three ports carry the same i ∈ {0,1}.</text>
+<rect x="48" y="657" width="624" height="113" rx="8" fill="#f2f5f7" stroke="none"/>
+<text x="68" y="686" font-size="20" text-anchor="start" fill="#182631" font-weight="400">Shared binary label: mean width × log₂(2)</text>
+<text x="68" y="727" font-size="29" text-anchor="start" fill="#182631" font-weight="600">H = (3 + 4 + 5) / 2 = 6</text>
+<text x="68" y="752" font-size="17" text-anchor="start" fill="#78858e" font-weight="400">Theorem 1.1: H(Δ) = W × 1</text>
+<text x="360" y="811" font-size="21" text-anchor="middle" fill="#182631" font-weight="400">↓  Keep only pairwise site connections</text>
+<line x1="180" y1="1025" x2="520" y2="1025" stroke="#78858e" stroke-width="2.5"/>
+<line x1="180" y1="1025" x2="180" y2="865" stroke="#78858e" stroke-width="2.5"/>
+<line x1="520" y1="1025" x2="180" y2="865" stroke="#78858e" stroke-width="2.5"/>
+<circle cx="180" cy="1025" r="23" fill="#ffffff" stroke="#78858e" stroke-width="2"/>
+<text x="180" y="1032" font-size="22" text-anchor="middle" fill="#182631" font-weight="400">A</text>
+<circle cx="520" cy="1025" r="23" fill="#ffffff" stroke="#78858e" stroke-width="2"/>
+<text x="520" y="1032" font-size="22" text-anchor="middle" fill="#182631" font-weight="400">B</text>
+<circle cx="180" cy="865" r="23" fill="#ffffff" stroke="#78858e" stroke-width="2"/>
+<text x="180" y="872" font-size="22" text-anchor="middle" fill="#182631" font-weight="400">C</text>
+<text x="350" y="1058" font-size="18" text-anchor="middle" fill="#182631" font-weight="400">AB = 3</text>
+<text x="120" y="950" font-size="18" text-anchor="middle" fill="#182631" font-weight="400">AC = 4</text>
+<text x="390" y="932" font-size="18" text-anchor="middle" fill="#182631" font-weight="400">BC = 5</text>
+<text x="768" y="170" font-size="27" text-anchor="start" fill="#182631" font-weight="600">Three independent labels</text>
+<text x="768" y="202" font-size="20" text-anchor="start" fill="#182631" font-weight="400">3 binary labels  ·  6 ports  ·  8 allowed assignments</text>
+<line x1="970" y1="555" x2="1070" y2="555" stroke="#1766a4" stroke-width="3"/>
+<line x1="870" y1="513" x2="870" y2="405" stroke="#197862" stroke-width="3"/>
+<line x1="1170" y1="555" x2="1070" y2="555" stroke="#1766a4" stroke-width="3"/>
+<line x1="1210" y1="513" x2="1090" y2="405" stroke="#ad501d" stroke-width="3"/>
+<line x1="930" y1="297" x2="1090" y2="405" stroke="#ad501d" stroke-width="3"/>
+<line x1="870" y1="297" x2="870" y2="405" stroke="#197862" stroke-width="3"/>
+<rect x="830" y="513" width="140" height="84" rx="8" fill="#f2f5f7" stroke="#c7d0d7"/>
+<text x="900" y="551" font-size="27" text-anchor="middle" fill="#182631" font-weight="600">A</text>
+<text x="900" y="578" font-size="17" text-anchor="middle" fill="#182631" font-weight="400">dimension 4</text>
+<rect x="1170" y="513" width="140" height="84" rx="8" fill="#f2f5f7" stroke="#c7d0d7"/>
+<text x="1240" y="551" font-size="27" text-anchor="middle" fill="#182631" font-weight="600">B</text>
+<text x="1240" y="578" font-size="17" text-anchor="middle" fill="#182631" font-weight="400">dimension 4</text>
+<rect x="830" y="213" width="140" height="84" rx="8" fill="#f2f5f7" stroke="#c7d0d7"/>
+<text x="900" y="251" font-size="27" text-anchor="middle" fill="#182631" font-weight="600">C</text>
+<text x="900" y="278" font-size="17" text-anchor="middle" fill="#182631" font-weight="400">dimension 4</text>
+<circle cx="970" cy="555" r="7" fill="#ffffff" stroke="#1766a4" stroke-width="3"><title>port:A.ab carries label:i_AB</title></circle>
+<text x="980" y="539" font-size="18" text-anchor="start" fill="#182631" font-weight="400">A.ab</text>
+<circle cx="870" cy="513" r="7" fill="#ffffff" stroke="#197862" stroke-width="3"><title>port:A.ca carries label:k_CA</title></circle>
+<text x="855" y="503" font-size="18" text-anchor="end" fill="#182631" font-weight="400">A.ca</text>
+<circle cx="1170" cy="555" r="7" fill="#ffffff" stroke="#1766a4" stroke-width="3"><title>port:B.ab carries label:i_AB</title></circle>
+<text x="1160" y="539" font-size="18" text-anchor="end" fill="#182631" font-weight="400">B.ab</text>
+<circle cx="1210" cy="513" r="7" fill="#ffffff" stroke="#ad501d" stroke-width="3"><title>port:B.bc carries label:j_BC</title></circle>
+<text x="1225" y="503" font-size="18" text-anchor="start" fill="#182631" font-weight="400">B.bc</text>
+<circle cx="930" cy="297" r="7" fill="#ffffff" stroke="#ad501d" stroke-width="3"><title>port:C.bc carries label:j_BC</title></circle>
+<text x="958" y="305" font-size="18" text-anchor="start" fill="#182631" font-weight="400">C.bc</text>
+<circle cx="870" cy="297" r="7" fill="#ffffff" stroke="#197862" stroke-width="3"><title>port:C.ca carries label:k_CA</title></circle>
+<text x="855" y="321" font-size="18" text-anchor="end" fill="#182631" font-weight="400">C.ca</text>
+<path d="M 1018 555 L 1070 525 L 1122 555 L 1070 585 Z" fill="#ffffff" stroke="#1766a4" stroke-width="2.5"/>
+<text x="1070" y="561" font-size="18" text-anchor="middle" fill="#1766a4" font-weight="600">i_AB</text>
+<path d="M 1038 405 L 1090 375 L 1142 405 L 1090 435 Z" fill="#ffffff" stroke="#ad501d" stroke-width="2.5"/>
+<text x="1090" y="411" font-size="18" text-anchor="middle" fill="#ad501d" font-weight="600">j_BC</text>
+<path d="M 818 405 L 870 375 L 922 405 L 870 435 Z" fill="#ffffff" stroke="#197862" stroke-width="2.5"/>
+<text x="870" y="411" font-size="18" text-anchor="middle" fill="#197862" font-weight="600">k_CA</text>
+<text x="768" y="635" font-size="21" text-anchor="start" fill="#182631" font-weight="400">i_AB, j_BC and k_CA vary independently.</text>
+<rect x="768" y="657" width="624" height="113" rx="8" fill="#f2f5f7" stroke="none"/>
+<text x="788" y="686" font-size="20" text-anchor="start" fill="#182631" font-weight="400">Independent wires: add their three costs</text>
+<text x="788" y="727" font-size="29" text-anchor="start" fill="#182631" font-weight="600">H = 3 + 5 + 4 = 12</text>
+<text x="788" y="752" font-size="17" text-anchor="start" fill="#78858e" font-weight="400">i_AB costs 3; j_BC costs 5; k_CA costs 4</text>
+<text x="1080" y="811" font-size="21" text-anchor="middle" fill="#182631" font-weight="400">↓  Keep only pairwise site connections</text>
+<line x1="900" y1="1025" x2="1240" y2="1025" stroke="#78858e" stroke-width="2.5"/>
+<line x1="900" y1="1025" x2="900" y2="865" stroke="#78858e" stroke-width="2.5"/>
+<line x1="1240" y1="1025" x2="900" y2="865" stroke="#78858e" stroke-width="2.5"/>
+<circle cx="900" cy="1025" r="23" fill="#ffffff" stroke="#78858e" stroke-width="2"/>
+<text x="900" y="1032" font-size="22" text-anchor="middle" fill="#182631" font-weight="400">A</text>
+<circle cx="1240" cy="1025" r="23" fill="#ffffff" stroke="#78858e" stroke-width="2"/>
+<text x="1240" y="1032" font-size="22" text-anchor="middle" fill="#182631" font-weight="400">B</text>
+<circle cx="900" cy="865" r="23" fill="#ffffff" stroke="#78858e" stroke-width="2"/>
+<text x="900" y="872" font-size="22" text-anchor="middle" fill="#182631" font-weight="400">C</text>
+<text x="1070" y="1058" font-size="18" text-anchor="middle" fill="#182631" font-weight="400">AB = 3</text>
+<text x="840" y="950" font-size="18" text-anchor="middle" fill="#182631" font-weight="400">AC = 4</text>
+<text x="1110" y="932" font-size="18" text-anchor="middle" fill="#182631" font-weight="400">BC = 5</text>
+<line x1="48" y1="1090" x2="1392" y2="1090" stroke="#d7dfe4" stroke-width="1"/>
+<text x="720" y="1133" font-size="25" text-anchor="middle" fill="#182631" font-weight="600">Identical simplified graphs. The original cost can no longer be determined.</text>
+<text x="720" y="1170" font-size="21" text-anchor="middle" fill="#182631" font-weight="400">Kept: sites, pairwise connections and distances.</text>
+<text x="720" y="1202" font-size="21" text-anchor="middle" fill="#182631" font-weight="400">Lost: label identities, port grouping, local dimensions and allowed assignments.</text>
+<text x="48" y="1250" font-size="17" text-anchor="start" fill="#78858e" font-weight="400">Source: paper Figure 1 and Theorem 1.1, p. 2; executable triangle-demo.json. Layouts are schematic, not to scale.</text>
+<text x="48" y="1276" font-size="17" text-anchor="start" fill="#78858e" font-weight="400">Both tensors have coefficients over Q. Displayed costs are mathematical spectral prices.</text>
+</g></svg>

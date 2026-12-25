@@ -27,7 +27,7 @@ export interface NavLink {
 }
 
 /** The first stop for a new visitor. Shown before the section tabs. */
-export const START_LINK: NavLink = { href: '/overview', title: 'Start here', hint: 'A five-step introduction' };
+export const START_LINK: NavLink = { href: '/overview', title: 'Start here', hint: 'A five-step example' };
 
 /** Pages outside the four sections. Listed in the mobile menu and the footer. */
 export const MORE_LINKS: NavLink[] = [

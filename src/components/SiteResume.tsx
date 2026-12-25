@@ -26,10 +26,10 @@ export default function SiteResume() {
   useEffect(() => {
     if (!pathname) return;
 
-    // Auto-return to last page only on a fresh load (not when user clicks Home intentionally)
+    // Auto-return to last page only on a fresh load (not when user clicks Home intentionally, or follows a link to a part of the page)
     if (pathname === '/') {
       const cameFromInternal = prevPathname.current !== null;
-      if (!cameFromInternal) {
+      if (!cameFromInternal && !window.location.hash) {
         const lastPath = getCookie(PATH_COOKIE);
         if (lastPath && lastPath !== '/' && !lastPath.startsWith('/api')) {
           prevPathname.current = '/';
