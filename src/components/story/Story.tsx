@@ -45,8 +45,8 @@ export default function Story() {
         <nav className={s.parts} aria-label="Parts of the story">{parts.map(p => <a key={p} href={`#${p.toLowerCase()}`} aria-current={p === part ? 'step' : undefined}>{p}</a>)}</nav>
         <div className={s.lines}>
           <div className={s.title} data-on={scene < 0 || undefined}>
-            <h1 id="story-title">How things assemble, survive and grow</h1>
-            <p>Epiphysics is a research project that investigates how the principles of physics apply at scales from atoms to society.</p>
+            <h1 id="story-title">Things Assemble, Survive, and Grow.</h1>
+            <p>Epiphysics works to observe, understand, and represent how all things do it (the same and differently).</p>
           </div>
           {script.map((x, i) => <div key={x.id}>{x.lines.map((words, k) => <p key={words} className={s.line} data-on={(i === scene && k === line) || undefined}>{words}</p>)}</div>)}
         </div>

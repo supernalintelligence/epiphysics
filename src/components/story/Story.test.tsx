@@ -21,13 +21,13 @@ it('glides to a new scroll position when motion is allowed', async () => {
   motion(false);
   const { container } = render(<Story />);
   scrollTo(1.6);
-  expect(shown(container)).toEqual([expect.stringContaining('How things')]);
+  expect(shown(container)).toEqual([expect.stringContaining('Things Assemble')]);
   await waitFor(() => expect(shown(container)).toEqual(script[0].lines), { timeout: 3000 });
 });
 
 it('shows one line at a time, in order, as the page scrolls', () => {
   const { container } = render(<Story />);
-  expect(shown(container)).toEqual([expect.stringContaining('How things assemble, survive and grow')]);
+  expect(shown(container)).toEqual([expect.stringContaining('Things Assemble, Survive, and Grow.Epiphysics works to observe, understand, and represent how all things do it (the same and differently).')]);
   script.forEach((s, i) => s.lines.forEach((line, k) => { scrollTo(starts[i] + (k + .5) / s.lines.length * span(s)); expect(shown(container)).toEqual([line]); }));
 });
 
@@ -36,7 +36,7 @@ it('ignores a last scroll that arrives while the page is being left', () => {
   const { unmount } = render(<Story />);
   // The browser can deliver a scroll after the story is gone and before its listener is.
   const late: EventListener[] = [], remove = window.removeEventListener.bind(window);
-  jest.spyOn(window, 'removeEventListener').mockImplementation((type: string, listener: unknown) => { if (type === 'scroll') late.push(listener as EventListener); });
+  jest.spyOn(window, 'removeEventListener').mockImplementation((type: string, listener: unknown) => { if (type === 'scroll') late.push(listener as EventListener); else remove(type, listener as EventListener); });
   unmount(); window.dispatchEvent(new Event('scroll'));
   late.forEach(x => remove('scroll', x)); remove('error', failed);
   expect(late).toHaveLength(1); expect(failed).not.toHaveBeenCalled();
