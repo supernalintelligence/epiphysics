@@ -13,7 +13,7 @@ export type Tone = 'field' | 'base' | 'mark' | 'body';
 export type Dot = { x: number; y: number; r: number; tone: Tone; alpha: number; soft?: number };
 export type Edge = { a: number; b: number; alpha: number };
 /** A label is known by its `id`, or else its text. One that moves to another place gets a new id, so it fades there and never jumps. */
-export type Label = { x: number; y: number; text: string; strong?: boolean; id?: string; /** Widest the text may be drawn, in scene units. */ fit?: number };
+export type Label = { x: number; y: number; text: string; strong?: boolean; id?: string; /** Widest the text may be drawn on a short screen, in scene units. */ fit?: number };
 /** `soft` is how far particles spread around their dot, so solid shapes blend and separate things stay apart. A dot's own value wins. */
 export type Frame = { dots: Dot[]; edges: Edge[]; labels: Label[]; soft?: number };
 type Point = { x: number; y: number };

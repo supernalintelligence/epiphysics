@@ -34,7 +34,8 @@ afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks(); });
 it('draws without WebGL, stops while the context is lost, and draws again once it is back', () => {
   const { container } = setup(false), canvas = container.querySelector('canvas')!;
   tick(3); expect(dotsDrawn).toBeGreaterThan(3000);
-  canvas.dispatchEvent(new Event('webglcontextlost')); dotsDrawn = 0;
+  const loss = new Event('webglcontextlost', { cancelable: true }); canvas.dispatchEvent(loss); dotsDrawn = 0;
+  expect(loss.defaultPrevented).toBe(true); // Otherwise the browser never gives the context back.
   tick(3); expect(dotsDrawn).toBe(0);
   canvas.dispatchEvent(new Event('webglcontextrestored'));
   tick(3); expect(dotsDrawn).toBeGreaterThan(3000);
