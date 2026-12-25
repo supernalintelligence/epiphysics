@@ -16,6 +16,8 @@ const customJestConfig = {
     '**/__tests__/**/*.[jt]s?(x)',
     '**/?(*.)+(spec|test).[jt]s?(x)'
   ],
+  // Git-ignored scratch copies and other work copies are not this checkout's tests.
+  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/.supernal-local/', '<rootDir>/.worktrees/'],
   collectCoverageFrom: [
     'src/**/*.{js,jsx,ts,tsx}',
     '!src/**/*.d.ts',
