@@ -25,7 +25,8 @@ export default function Story() {
       frame = progress.current === target ? 0 : requestAnimationFrame(follow);
     };
     const read = () => {
-      const box = track.current!.getBoundingClientRect(), room = box.height - window.innerHeight;
+      if (!track.current) return; // A last scroll can arrive while the page is being left.
+      const box = track.current.getBoundingClientRect(), room = box.height - window.innerHeight;
       target = Math.max(0, Math.min(1, room > 0 ? -box.top / room : 0)) * screens;
       if (reduced.matches) { cancelAnimationFrame(frame); frame = 0; progress.current = target; show(); }
       else if (!frame && progress.current !== target) { last = performance.now(); frame = requestAnimationFrame(follow); }

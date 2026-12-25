@@ -75,7 +75,7 @@ it('holds the saved place while the page grows, then lets go', () => {
   expect(window.scrollY).toBe(5000); expect(cookie('ep_last_scroll')).toBe('5000');
 });
 
-it.each(['wheel', 'touchstart', 'pointerdown', 'keydown'])('stops moving the page as soon as the visitor does: %s', move => {
+it.each(['wheel', 'touchstart', 'pointerdown', 'keydown', 'click'])('stops moving the page as soon as the visitor does: %s', move => {
   left('/theory', 4200); at('/theory'); tall = 300;
   render(<SiteResume />);
   window.dispatchEvent(new Event(move)); scroll(120); tall = 20000;

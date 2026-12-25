@@ -66,8 +66,8 @@ export default function SiteResume() {
     };
     settle();
 
-    // The visitor's own movement always wins.
-    const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    // The visitor's own movement always wins. Screen readers and voice control can click without a press or a key.
+    const moves = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'click'];
     moves.forEach(m => window.addEventListener(m, stop, { passive: true }));
     window.addEventListener('scroll', save, { passive: true });
     window.addEventListener('pagehide', save);
