@@ -13,7 +13,7 @@ export type Tone = 'field' | 'base' | 'mark' | 'body';
 export type Dot = { x: number; y: number; r: number; tone: Tone; alpha: number; soft?: number };
 export type Edge = { a: number; b: number; alpha: number };
 /** A label is known by its `id`, or else its text. One that moves to another place gets a new id, so it fades there and never jumps. */
-export type Label = { x: number; y: number; text: string; strong?: boolean; id?: string };
+export type Label = { x: number; y: number; text: string; strong?: boolean; id?: string; /** Widest the text may be drawn, in scene units. */ fit?: number };
 /** `soft` is how far particles spread around their dot, so solid shapes blend and separate things stay apart. A dot's own value wins. */
 export type Frame = { dots: Dot[]; edges: Edge[]; labels: Label[]; soft?: number };
 type Point = { x: number; y: number };
@@ -262,7 +262,7 @@ export function heredity(accuracy = .98, seed = 5): Simulation {
     frame(tall) {
       const split = ease((t - .25) / .45) * (tall ? .64 : .62);
       return { labels: [], dots: Array.from({ length: DOTS }, (_, i): Dot => {
-        const side = i < 108 ? -1 : 1, strand = i % 2, k = Math.floor(i % 108 / 2) / 53, a = k * Math.PI * 4 + strand * Math.PI + t * 4;
+        const side = i < 108 ? -1 : 1, strand = i % 2, k = Math.floor(i % 108 / 2) / 53, a = -k * Math.PI * 4 + strand * Math.PI + t * 4; // Minus: DNA turns right-handed.
         return { x: side * split + Math.cos(a) * .3, y: (k - .5) * 1.95, r: 2.4 + 1.3 * Math.sin(a), tone: strand ? 'mark' : 'base', alpha: .75 + .25 * Math.sin(a) };
       }), edges: Array.from({ length: 36 }, (_, i) => { const a = (i % 18) * 6 + (i < 18 ? 0 : 108); return { a, b: a + 1, alpha: .4 }; }) };
     },
@@ -404,7 +404,7 @@ export function energy(): Simulation {
       energyRates.forEach(([, value, short], k) => {
         const grown = ease(.25 + t * 4), height = (Math.log10(value) + 1) / 7 * 1.6 * grown, along = -1.4 + k * .4;
         for (let i = 0; i < 27; i++) { const up = i / 26 * height; dots[k * 27 + i] = { x: tall ? -.45 + up * .75 : along, y: tall ? 1 - k * .27 : -.5 + up, r: i === 26 ? 6 : 2.2, tone: k === 7 ? 'mark' : 'base', alpha: 1 }; }
-        labels.push(tall ? { x: -.78, y: 1 - k * .27, text: short } : { x: along, y: -.64, text: short, strong: true });
+        labels.push(tall ? { x: -.78, y: 1 - k * .27, text: short } : { x: along, y: -.64, text: short, strong: true, fit: .35 });
         labels.push({ x: tall ? -.26 + height * .75 : along, y: tall ? 1 - k * .27 : -.77, text: value.toLocaleString('en-US') });
       });
       return { dots, edges: [], labels };

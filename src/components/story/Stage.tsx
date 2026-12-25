@@ -179,7 +179,7 @@ export default function Stage({ progress, className }: { progress: React.Mutable
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       labels.forEach(({ item: l, shown }) => {
         ctx.globalAlpha = shown; ctx.font = `${l.strong ? 600 : 400} ${low ? 10 : tall ? 13 : 15}px Inter, sans-serif`; ctx.fillStyle = l.strong ? '#f1f7f4' : '#a9bab3';
-        ctx.fillText(l.text, X(l.x), Y(l.y));
+        ctx.fillText(l.text, X(l.x), Y(l.y), l.fit && l.fit * unit);
       });
       if (!low) curves.forEach(({ item, shown }, name) => curve(item.values, item.now, String(name), shown));
       drawnAt = progress.current;

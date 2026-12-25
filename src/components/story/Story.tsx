@@ -36,7 +36,7 @@ export default function Story() {
   }, []);
 
   const [scene, line] = shown.split(' ').map(Number), part = scene < 0 ? null : script[scene].part;
-  return <section className={s.story} aria-labelledby="story-title">
+  return <section id="story" className={s.story} aria-labelledby="story-title">
     <div ref={track} className={s.track} style={{ height: `calc(${screens} * 85vh + 100vh)` }}>
       {parts.map(p => <span key={p} id={p.toLowerCase()} className={s.anchor} style={{ top: `calc(${starts[script.findIndex(x => x.part === p)] + .35} * 85vh)` }} />)}
       <div className={s.stage}>

@@ -61,6 +61,12 @@ describe('each scene computes the outcome its line describes', () => {
   it('heredity: gains build up only when copying is accurate', () => {
     expect(play(scenes.heredity(), 600).value!()).toBeGreaterThan(play(scenes.heredity(.1), 600).value!() + .3);
   });
+  it('heredity: the DNA is right-handed', () => {
+    const { dots } = play(scenes.heredity(), 600).frame(false); let nearer = 0;
+    // Along a strand, the near (larger) half of a right-handed vertical helix climbs from left to right.
+    for (let i = 0; i + 2 < 108; i++) if (dots[i].r > 2.9 && dots[i + 2].r > 2.9) { nearer++; expect((dots[i + 2].x - dots[i].x) * (dots[i + 2].y - dots[i].y)).toBeGreaterThan(0); }
+    expect(nearer).toBeGreaterThan(20);
+  });
   it('body: most original cells are gone and the figure is still whole, unless replacement stops', () => {
     const kept = scenes.body(), lost = scenes.body(false); play(kept, ticksOf('body')); play(lost, ticksOf('body'));
     expect(kept.value!()).toBeLessThan(.25); expect(kept.value!()).toBeGreaterThan(.02); expect(kept.filled()).toBeGreaterThan(.9); expect(lost.filled()).toBeLessThan(.25);
