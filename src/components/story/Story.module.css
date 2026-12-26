@@ -36,9 +36,12 @@
   .story .parts { left: 20px; gap: 16px; } .story .skip { right: 20px; top: calc(var(--header-height) + 48px); }
   .lines { left: 20px; right: 20px; bottom: 19vh; }
 }
+/* On a small upright phone the opening words sit lower, clear of the links above them. */
+@media (max-width: 499px) and (max-height: 660px) { .title { bottom: min(16vh, 60vh - 250px); } }
+/* The page opens with the site header above the story, so the opening words are lifted by its height. */
 @media (min-width: 500px) and (max-height: 500px) {
-  .lines { bottom: 7vh; } .title { bottom: 6vh; }
-  .story .title h1 { max-width: none; margin-bottom: 10px !important; font-size: 2.25rem !important; }
+  .lines { bottom: 7vh; } .title { bottom: calc(6vh + var(--header-height)); }
+  .story .title h1 { max-width: none; margin-bottom: 10px !important; font-size: min(2.25rem, 5.6vw) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .story .line, .title, .story .lines [data-on] { transition: none; transform: none; } }
 @media print { .track { display: none; } }
