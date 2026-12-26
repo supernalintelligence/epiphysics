@@ -75,10 +75,11 @@ it('holds the saved place while the page grows, then lets go', () => {
   expect(window.scrollY).toBe(5000); expect(cookie('ep_last_scroll')).toBe('5000');
 });
 
-it.each(['wheel', 'touchstart', 'pointerdown', 'keydown'])('stops moving the page as soon as the visitor does: %s', move => {
+it.each(['wheel', 'touchstart', 'pointerdown', 'keydown', 'click'])('stops moving the page as soon as the visitor does: %s', move => {
   left('/theory', 4200); at('/theory'); tall = 300;
   render(<SiteResume />);
-  window.dispatchEvent(new Event(move)); scroll(120); tall = 20000;
+  const menu = document.body.appendChild(document.createElement('div')); menu.addEventListener(move, e => e.stopPropagation());
+  menu.dispatchEvent(new Event(move, { bubbles: true })); menu.remove(); scroll(120); tall = 20000;
   act(() => { jest.advanceTimersByTime(100); });
   expect(window.scrollY).toBe(120); expect(cookie('ep_last_scroll')).toBe('120');
 });
