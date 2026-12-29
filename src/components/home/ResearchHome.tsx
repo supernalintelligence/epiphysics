@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { questionTree, rootQuestion } from './question-tree';
 import { researchStages } from './research-stages';
 import progress from './research-progress.json';
 import s from './ResearchExperience.module.css';
@@ -8,57 +9,6 @@ const recordDate = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(`${progress.recordDate}T00:00:00Z`));
 
-// Everyday examples. Each one restates a published page in plain words; none claims a result the page lacks.
-export const everydayUses = [
-  {
-    id: 'belief-mass',
-    status: 'Idea, not yet tested',
-    title: 'Why a deeply held belief is hard to change',
-    body: 'In physics, a body with more mass needs more force to speed up, slow down or turn at the same rate. In Epimechanics, a force is any influence that changes the momentum of a system, its tendency to continue along its current trajectory. An argument that shifts someone’s rate of belief revision is a force. Epimechanics gives a deeply held belief a high mass, because it’s tied to many other things: a person’s identity, memories, emotional ties, habits and social commitments. To change the belief, all of those links have to change at once. “Institutional inertia” maps to high mass too: an institution resists state change because its auto-causal events, the ones that keep it going, are dense and tightly coupled. A new startup has low mass and can change course quickly. As it grows, it gets harder to redirect.',
-    href: '/theory/01_generalized_mechanics',
-    linkLabel: 'Read about mass and resistance to change',
-  },
-  {
-    id: 'changing-person',
-    status: 'Idea, not yet tested',
-    title: 'How a person changes',
-    body: 'A person deeply committed to a career identity has a peaked belief state (high confidence around a particular state) that is hard to shift. In Epimechanics, that belief state has mass. Epimechanics predicts that a belief’s mass decomposes into components that can be measured independently, such as identity integration, social reinforcement and emotional valence. It predicts that an intervention targeting the dominant component produces a larger change than an equally intense one targeting a minor component.',
-    href: '/applications/decision_and_trajectory',
-    linkLabel: 'Read about career choices',
-    moreLinks: [
-      { href: '/theory/05_ontology_and_open_questions', label: 'Read the prediction about parts of a belief' },
-    ],
-  },
-  {
-    id: 'team-effort',
-    status: 'Idea, not yet tested',
-    title: 'Where a team’s effort goes',
-    body: 'Knowledge that nobody shares, two teams doing the same job, and meetings, approvals and status updates all use up effort. The project compares these losses to heat that escapes, to disorder piling up, and to friction. It also proposes that a team needs some coordination. With too little, work gets chaotic. With too much, it slows down.',
-    href: '/applications/efficiency_limits',
-    linkLabel: 'Read about limits on team efficiency',
-  },
-  {
-    id: 'choosing',
-    status: 'Idea, not yet tested',
-    title: 'Choosing before you know everything',
-    body: 'A person, an institution or an AI system often has to act before it can see the whole picture. The project describes a choice as acting on a belief: a set of odds about what’s going on. The belief is then updated as new observations arrive.',
-    href: '/applications/decision_and_trajectory',
-    linkLabel: 'Read about decisions with partial information',
-  },
-  {
-    id: 'payment',
-    status: 'Tested twice, on made-up cases',
-    title: 'Should an automated helper pay for finished work?',
-    body: 'An automated helper must decide whether to release a payment for a delivered job or hold it. Permission to pay can be withdrawn, and the notice can arrive late. The test compares two compact ways of keeping the same records, using pretend credits and no real money. It ran twice, first on twelve made-up cases and then on 24 new ones. Both runs ended level: neither method did better.',
-    href: '/experiments/control-exchange-decision-pilot',
-    linkLabel: 'Read how the test works',
-    moreLinks: [
-      { href: '/experiments/results/2026-11-26-decision-pilot', label: 'First run: twelve cases' },
-      { href: '/experiments/results/2026-11-26-fresh-decision-comparison', label: 'Second run: 24 new cases' },
-    ],
-  },
-];
-
 export default function ResearchHome() {
   return <div className={s.site}>
     <div className={s.container}>
@@ -67,7 +17,7 @@ export default function ResearchHome() {
           <p className={s.eyebrow}>What is Epiphysics?</p>
           <h2 id="home-title" className={s.title}>Which description of a changing thing predicts it best?</h2>
           <p className={s.lead}>You can describe the same team, company or machine in many ways. Epiphysics is an open research project that tests which description helps predict what happens next.</p>
-          <p className={s.intro}>It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team’s effort goes. <a href="#everyday-uses">See five everyday examples</a>.</p>
+          <p className={s.intro}>It uses representations guided by physics to look at things such as why a deeply held belief is hard to change or where a team’s effort goes. <a href="#everyday-uses">See where these ideas apply</a>.</p>
           <ol className={s.glance} aria-label="How a test works">
             <li><strong>Write the prediction down first.</strong></li>
             <li><strong>Wait for the real outcome.</strong></li>
@@ -79,14 +29,32 @@ export default function ResearchHome() {
       </section>
       <section className={s.uses} id="everyday-uses" aria-labelledby="uses-heading">
         <h2 id="uses-heading">Where these ideas apply</h2>
-        <p className={s.intro}>Epimechanics uses representations guided by physics. A representation is a model of the state a thing is in. It uses the same math as physics, applied to things that aren’t physical objects, such as a belief, an institution or a team. Then it asks whether those representations help describe everyday things. Whether the match reflects a deeper identity or a useful formal analogy that captures real but limited structure is still an open question. Here are five examples. Each one is an idea to test or a test in progress.</p>
-        <div className={s.useGrid}>
-          {everydayUses.map(use => <article className={s.useCard} key={use.id}>
-            <span className={s.workStatus}>{use.status}</span>
-            <h3>{use.title}</h3>
-            <p>{use.body}</p>
-            <div className={s.useLinks}><Link href={use.href}>{use.linkLabel}</Link>{use.moreLinks?.map(r => <Link key={r.href} href={r.href}>{r.label}</Link>)}</div>
-          </article>)}
+        <p className={s.intro}>Epimechanics uses representations guided by physics. A representation is a model of the state a thing is in. It uses the same math as physics, applied to things that aren’t physical objects, such as a belief, an institution or a team. Then it asks whether those representations help describe everyday things. Whether the match reflects a deeper identity or a useful formal analogy that captures real but limited structure is still an open question.</p>
+        <p className={s.intro}>All of it starts from one question. Each question below names something that might help predict what happens next. They are ideas. This project has tested only one of them, on made-up cases.</p>
+        <div className={s.tree}>
+          <p className={s.treeRoot}>{rootQuestion}</p>
+          <div className={s.treeGroups}>
+            {questionTree.map(group => <section className={s.treeGroup} key={group.id} aria-labelledby={`tree-${group.id}`}>
+              <h3 id={`tree-${group.id}`}>{group.title}</h3>
+              <ul role="list" className={s.treeBranches}>
+                {group.branches.map(branch => <li key={branch.id}>
+                  <h4>{branch.question}</h4>
+                  {branch.note && <p>{branch.note}</p>}
+                  <ul role="list" className={s.treeLeaves}>
+                    {branch.leaves.map(leaf => <li key={leaf.id}>
+                      {leaf.href ? <Link href={leaf.href}>{leaf.question}</Link> : leaf.question}
+                      {leaf.status && <span className={s.leafStatus}>{leaf.status}</span>}
+                      {leaf.more && <details>
+                        <summary aria-label={`More about: ${leaf.question}`}>More</summary>
+                        <p>{leaf.more.body}</p>
+                        {leaf.more.links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+                      </details>}
+                    </li>)}
+                  </ul>
+                </li>)}
+              </ul>
+            </section>)}
+          </div>
         </div>
         <Link className={s.secondary} href="/applications">See every application</Link>
       </section>
